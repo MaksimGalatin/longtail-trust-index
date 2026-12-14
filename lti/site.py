@@ -174,6 +174,7 @@ el.oninput=()=>{{const v=el.value.trim().toLowerCase();if(v.length<3){{out.textC
 const r=rows.find(x=>x.mint.toLowerCase()===v)||rows.find(x=>(x.name||"").toLowerCase().includes(v));
 out.textContent=r?(r.name+" · trust "+r.trust+"/100 · mint authority "+(r.mint_authority?"ACTIVE":"revoked")+" · freeze "+(r.freeze_authority?"ACTIVE":"revoked")+" · liquidity $"+Math.round(r.reserve_usd||0).toLocaleString()+" · "+r.dex):"not in this snapshot";}};}});
 </script>
+<p>Embed the headline numbers on your site or in an article: <code>&lt;iframe src="{SITE}embed.html" width="100%" height="300" style="border:0" title="Long-Tail Trust Index"&gt;&lt;/iframe&gt;</code> (<a href="embed.html">preview</a>).</p>
 <p>All rows as CSV: <a href="data/tokens.csv">data/tokens.csv</a> (one line per token, with the survival result) · field reference: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/DATA.md">DATA.md</a>.</p>
 <div id="pqv" class="pqv"></div>
 <script src="pqverify.js"></script>
@@ -197,6 +198,16 @@ CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/
     (out / "data" / "latest.json").write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
     from .extra import tokens_csv
     (out / "data" / "tokens.csv").write_text(tokens_csv(snap, survival), encoding="utf-8")
+    # встраиваемая карточка: маленькая самостоятельная страница для <iframe> на чужих сайтах и в статьях
+    from .card import headline
+    cells = "".join(f'<div class="c"><b>{_e(a)}</b><span>{_e(b)}</span></div>' for a, b in headline(snap, survival))
+    (out / "embed.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long-Tail Trust Index — embed</title><style>body{{margin:0;font:14px/1.4 system-ui,sans-serif;background:#0b0f14;color:#e6edf3}}
+.w{{padding:14px}}.h{{font-weight:700;font-size:16px}}.m{{color:#9fb0c3;font-size:12px}}.g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}}
+.c{{background:#141b24;border-radius:8px;padding:10px}}.c b{{display:block;font-size:22px;color:#f85149}}a{{color:#58a6ff}}</style></head><body><div class="w">
+<div class="h">Long-Tail Trust Index — Solana</div><div class="m">snapshot {_e(snap['taken_at'][:16].replace('T', ' '))} UTC · signed Ed25519 + ML-DSA-87</div>
+<div class="g">{cells}</div><div class="m">Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · On-chain data provided by
+<a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a> · <a href="{SITE}" target="_blank" rel="noopener">full index and raw data</a></div></div></body></html>""", encoding="utf-8")
     # подписанные байты и подпись отдельно — их проверяет браузер читателя (static/pqverify.js)
     from .sign import canonical as _canonical
     (out / "data" / "latest.canonical.json").write_bytes(_canonical(snap))

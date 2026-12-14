@@ -117,6 +117,18 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
 """
     sig = snap["signature"]
     share = _share(snap, survival)
+    cmp_p = Path(__file__).resolve().parents[1] / "data" / "compare" / "top250_latest.json"
+    compare_html = ""
+    if cmp_p.exists():
+        cmpd = json.loads(cmp_p.read_text(encoding="utf-8"))
+        (out / "data" / "top250_latest.json").write_text(json.dumps(cmpd, ensure_ascii=False), encoding="utf-8")
+        ex = ", ".join(r["symbol"].upper() for r in cmpd["rows"] if r.get("mint_authority") and r.get("rank"))[:120]
+        compare_html = f"""<h2>The standard safety check works backwards</h2>
+<p>The same authority check on the {cmpd['top_tokens_with_solana_mint']} largest Solana tokens on CoinGecko
+(signed, {_e(cmpd['taken_at'][:16].replace('T', ' '))} UTC): <b>{cmpd['share_mint_authority_active']:g}%</b> still have an active mint authority and
+<b>{cmpd['share_freeze_authority_active']:g}%</b> a freeze authority — {_e(ex)}… Among the newest tokens both shares are
+{nt['share_mint_authority_active']:g}% and {nt['share_freeze_authority_active']:g}%. A scanner that flags active authorities calls USDC dangerous and a two-hour-old memecoin safe.
+Raw rows: <a href="data/top250_latest.json">data/top250_latest.json</a>.</p>"""
     posts = _thread(snap, survival, SITE)
     _card(snap, survival, out / "card.png")
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -175,6 +187,7 @@ Of the top {cg['top_tokens']} Solana-ecosystem tokens by market cap, <b>{cg['tok
 that are not the real mint trade under the same ticker on Solana right now.</p>
 <div class="tw"><table><thead><tr><th>ticker</th><th>impostor tokens in live pools</th><th>real mint</th></tr></thead><tbody>{live_rows}</tbody></table></div>
 
+{compare_html}
 <h2>Verify it yourself</h2>
 <p>Download the snapshot: <a href="data/latest.json">data/latest.json</a>. It contains every raw answer from CoinGecko,
 GeckoTerminal and Solana RPC, the computed numbers and a hybrid signature: <b>{_e(sig.get('scheme'))}</b>,

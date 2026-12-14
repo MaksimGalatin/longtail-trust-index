@@ -106,6 +106,14 @@ def thread(snap: dict[str, Any], surv: dict[str, Any] | None, url: str) -> list[
         if hot and hot["pools"] >= 5:
             posts.append(f"Hype is a warning sign too: {hot['dead']} of {hot['pools']} pools with 100+ buys in their first minutes were dead "
                          f"{surv['hours_later']:g} h later ({hot['dead_pct']:g}%, 95% CI {hot['ci_low']:g}–{hot['ci_high']:g}%).")
+    try:
+        from pathlib import Path as _P
+        import json as _j
+        cmpd = _j.loads((_P(__file__).resolve().parents[1] / "data" / "compare" / "top250_latest.json").read_text(encoding="utf-8"))
+        posts.append(f"The standard check works backwards: {cmpd['share_mint_authority_active']:g}% of the {cmpd['top_tokens_with_solana_mint']} largest Solana tokens "
+                     f"(USDC, USDT…) still have an active mint authority, vs {nt['share_mint_authority_active']:g}% of brand-new ones. Authorities don't measure safety.")
+    except (OSError, ValueError, KeyError):
+        pass
     posts.append(f"{nt['share_liquidity_under_10k']:g}% of new tokens sit under $10k of liquidity; median ${nt['median_liquidity_usd']:,.0f}. "
                  f"{nt['share_token2022']:g}% are Token-2022 mints.")
     if live.get("impostor_tokens_total") is not None:

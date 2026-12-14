@@ -24,5 +24,5 @@ def test_thread_posts_fit_x_and_carry_attribution():
     snap = json.loads((ROOT / "data" / "latest.json").read_text(encoding="utf-8"))
     surv = json.loads(sorted((ROOT / "data" / "survival").glob("*.json"))[-1].read_text(encoding="utf-8"))
     posts = thread(snap, surv, "https://maksimgalatin.github.io/longtail-trust-index/")
-    assert 4 <= len(posts) <= 7 and all(len(p) <= 280 for p in posts)
+    assert 4 <= len(posts) <= 10 and all(len(p) <= 280 for p in posts)
     assert "@coingecko_api" in posts[-1] and f"{surv['share_dead']:g}%" in posts[1]

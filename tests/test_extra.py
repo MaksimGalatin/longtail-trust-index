@@ -57,3 +57,10 @@ def test_model_reports_honest_out_of_sample_numbers():
     from lti.model import evaluate
     m = evaluate(SNAP, SURV)
     assert m["pools"] == len(SURV["rows"]) and 0.5 <= m["auc_leave_one_out"] <= 1.0 and "re-tested" in m["caveat"]
+
+
+def test_top250_comparison_is_signed_and_sane():
+    from lti import sign as S
+    p = ROOT / "data" / "compare" / "top250_latest.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    assert S.verify(d) and d["top_tokens_with_solana_mint"] >= 200 and 0 <= d["share_mint_authority_active"] <= 100

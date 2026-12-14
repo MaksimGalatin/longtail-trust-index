@@ -1,0 +1,146 @@
+# SPDX-License-Identifier: MIT
+"""Статический сайт индекса из подписанного снимка: один index.html + копия снимка, без сборщиков и JS-библиотек."""
+from __future__ import annotations
+
+import html
+import json
+import shutil
+from pathlib import Path
+from typing import Any
+
+CSS = """
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mute:#9da7b3;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--acc:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:32px 20px 64px}a{color:var(--acc)}h1{font-size:2rem;margin:.2em 0}
+h2{margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:.3em}.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.big{font-size:2.1rem;font-weight:700}.small{font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}.bar{height:14px;background:var(--acc);border-radius:3px}
+code{background:#1f2630;padding:.1em .35em;border-radius:4px;font-size:.9em}.pill{display:inline-block;padding:.1em .5em;border-radius:99px;font-size:.85em}
+.p0{background:#3d1416;color:#ffa198}.p50{background:#3a2a0b;color:#f2cc60}.p100{background:#12301a;color:#7ee787}
+footer{margin-top:48px;color:var(--mute);font-size:.9rem}
+"""
+
+
+def _e(x: Any) -> str:
+    return html.escape(str(x))
+
+
+def _pct(x: Any) -> str:
+    return "—" if x is None else f"{x}%"
+
+
+def _usd(x: Any) -> str:
+    if x is None:
+        return "—"
+    return f"${x:,.0f}"
+
+
+def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path) -> Path:
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "data").mkdir(exist_ok=True)
+    nt, cg, live = snap["new_tokens"], snap["clone_pressure_coingecko"], snap["clone_pressure_live"]
+    hist = nt["trust_histogram"]
+    total = max(1, sum(hist.values()))
+    hist_rows = "".join(
+        f'<tr><td>{_e(k)}/100</td><td style="width:70%"><div class="bar" style="width:{100 * v / total:.1f}%" '
+        f'role="img" aria-label="{v} tokens"></div></td><td>{v}</td></tr>' for k, v in hist.items())
+    cloned = "".join(
+        f"<tr><td><b>{_e(x['symbol'])}</b></td><td>{_e(x['id'])}</td><td>{_e(x['impostors'])}</td>"
+        f"<td class='small mute'>{_e(', '.join(x['examples']))}</td></tr>" for x in cg["most_cloned"][:12])
+    live_rows = "".join(
+        f"<tr><td><b>{_e(x['symbol'])}</b></td><td>{_e(x['impostor_tokens_in_live_pools'])}</td>"
+        f"<td class='small mute'><code>{_e(x['real_address'][:6])}…{_e(x['real_address'][-4:])}</code></td></tr>"
+        for x in live["by_symbol"][:15])
+    worst = sorted(snap["new_token_rows"], key=lambda r: (r["trust"], -(r.get("volume_24h_usd") or 0)))[:12]
+    worst_rows = "".join(
+        f"<tr><td>{_e((r.get('name') or '')[:32])}</td><td><span class='pill {'p0' if r['trust'] <= 25 else 'p50' if r['trust'] < 75 else 'p100'}'>{r['trust']}</span></td>"
+        f"<td>{'yes' if r['mint_authority'] else 'no'}</td><td>{'yes' if r['freeze_authority'] else 'no'}</td>"
+        f"<td>{_usd(r.get('reserve_usd'))}</td><td>{_e(r.get('buys_24h'))}/{_e(r.get('sells_24h'))}</td></tr>"
+        for r in worst)
+    surv_html = ""
+    if survival:
+        surv_html = f"""
+<h2>Survival after {survival['hours_later']} hours</h2>
+<p>The same {survival['pools_checked']} pools from snapshot <code>{_e(survival['snapshot'])}</code> were read again at
+{_e(survival['checked_at'])}.</p>
+<div class="grid">
+<div class="card"><div class="big">{_pct(survival['share_dead'])}</div>lost ≥ 90% of liquidity or fell under $100</div>
+<div class="card"><div class="big">{_pct(survival['share_alive'])}</div>still hold ≥ $1,000 of liquidity</div>
+<div class="card"><div class="big">{_e(survival['trust_dead_vs_alive'])}</div>mean trust score: dead vs alive pools</div>
+</div>"""
+    sig = snap["signature"]
+    page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long-Tail Trust Index — Solana</title>
+<meta name="description" content="How safe are freshly listed Solana tokens? A signed, reproducible index built on CoinGecko, GeckoTerminal and Solana RPC.">
+<style>{CSS}</style></head><body><main>
+<p class="mute small">Snapshot taken {_e(snap['taken_at'])} · {_e(snap['data_attribution'])}</p>
+<h1>Long-Tail Trust Index — Solana</h1>
+<p>How safe is the newest corner of Solana? Every new token in the snapshot gets four plain checks anyone can repeat:
+mint authority revoked, freeze authority revoked, at least $10,000 of liquidity, and sells seen when there were buys.
+The index is the share of checks passed. The whole snapshot is signed, so the numbers cannot be changed afterwards.</p>
+
+<div class="grid">
+<div class="card"><div class="big">{_e(nt['trust_index_mean'])}</div>mean trust score of {nt['tokens_measured']} new tokens (0–100)</div>
+<div class="card"><div class="big">{_pct(nt['share_mint_authority_active'])}</div>can still mint more supply</div>
+<div class="card"><div class="big">{_pct(nt['share_freeze_authority_active'])}</div>can freeze holders' wallets</div>
+<div class="card"><div class="big">{_pct(nt['share_liquidity_under_1k'])}</div>have under $1,000 of liquidity</div>
+<div class="card"><div class="big">{_pct(nt['share_buys_without_sells'])}</div>show buys but no sells (≥ 15 buys)</div>
+<div class="card"><div class="big">{_pct(nt['share_token2022'])}</div>are Token-2022 mints</div>
+</div>
+
+<h2>What this snapshot says</h2>
+<ul>
+<li><b>Authority checks no longer separate good from bad.</b> {_pct(100 - (nt['share_mint_authority_active'] or 0))} of new tokens have the mint authority revoked and
+{_pct(100 - (nt['share_freeze_authority_active'] or 0))} the freeze authority — launchpads do it by default. A scanner that only checks authorities calls almost everything "safe".</li>
+<li><b>The risk moved to liquidity.</b> {_pct(nt['share_liquidity_under_10k'])} of new tokens sit in pools with less than $10,000, {_pct(nt['share_liquidity_under_1k'])} under $1,000;
+median liquidity {_usd(nt['median_liquidity_usd'])}. Exiting a position is the real problem.</li>
+<li><b>And to copies of famous tickers.</b> {live['impostor_tokens_total']} different tokens trade under the tickers of {live['symbols_checked']} top Solana tokens right now.</li>
+</ul>
+
+<h2>Trust score distribution</h2>
+<table aria-label="Trust score distribution"><thead><tr><th>score</th><th>share</th><th>tokens</th></tr></thead><tbody>{hist_rows}</tbody></table>
+
+<h2>Lowest-trust new tokens right now</h2>
+<table><thead><tr><th>pool</th><th>trust</th><th>mint authority</th><th>freeze authority</th><th>liquidity</th><th>buys/sells 24h</th></tr></thead>
+<tbody>{worst_rows}</tbody></table>
+{surv_html}
+<h2>Clone pressure: how many coins copy a top Solana ticker</h2>
+<p>CoinGecko lists <b>{cg['coingecko_total_coins']:,}</b> coins; <b>{cg['coingecko_solana_coins']:,}</b> have a Solana address.
+Of the top {cg['top_tokens']} Solana-ecosystem tokens by market cap, <b>{cg['tokens_with_impostors']}</b> share their ticker
+(after Unicode look-alike folding) with at least one other coin — <b>{cg['impostors_total']}</b> namesakes in total.</p>
+<table><thead><tr><th>ticker</th><th>real coin</th><th>namesakes</th><th>examples</th></tr></thead><tbody>{cloned}</tbody></table>
+
+<h2>Live impostors in trading pools</h2>
+<p>GeckoTerminal pool search for {live['symbols_checked']} top tickers: <b>{live['impostor_tokens_total']}</b> different tokens
+that are not the real mint trade under the same ticker on Solana right now.</p>
+<table><thead><tr><th>ticker</th><th>impostor tokens in live pools</th><th>real mint</th></tr></thead><tbody>{live_rows}</tbody></table>
+
+<h2>Verify it yourself</h2>
+<p>Download the snapshot: <a href="data/latest.json">data/latest.json</a>. It contains every raw answer from CoinGecko,
+GeckoTerminal and Solana RPC, the computed numbers and a hybrid signature: <b>{_e(sig.get('scheme'))}</b>,
+sha256 <code>{_e(sig.get('sha256', '')[:16])}…</code>.</p>
+<pre><code>git clone https://github.com/MaksimGalatin/longtail-trust-index
+cd longtail-trust-index && pip install -r requirements.txt
+python -m lti.verify docs/data/latest.json   # both Ed25519 and ML-DSA-87 must verify
+python run.py                                 # take your own snapshot</code></pre>
+
+<h2>Method and limits</h2>
+<ul>
+<li>New tokens: base tokens of the newest Solana pools on GeckoTerminal ({snap['method']['pages_of_new_pools']} pages).</li>
+<li>Authorities come from <code>getAccountInfo</code> on the mint (Solana JSON-RPC), not from any third-party label.</li>
+<li>Four checks are simple on purpose: a high score is not a guarantee, a low score is a reason to look closer.</li>
+<li>Ticker folding maps look-alikes (Cyrillic, Greek, zero-for-O, full-width) to one skeleton before comparing.</li>
+<li>Public endpoints have rate limits; tokens whose data did not arrive are left out, never guessed.</li>
+</ul>
+<footer>{_e(snap['data_attribution'])} · Solana JSON-RPC · Built by Maksim Galatin (CODE Eternal LLC) for the
+CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/MaksimGalatin/longtail-trust-index">source (MIT)</a></footer>
+</main></body></html>
+"""
+    (out / "index.html").write_text(page, encoding="utf-8")
+    (out / "data" / "latest.json").write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
+    shutil.copyfile(out / "index.html", out / "404.html")
+    return out / "index.html"

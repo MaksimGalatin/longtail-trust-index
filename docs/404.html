@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long-Tail Trust Index — Solana</title>
+<meta name="description" content="How safe are freshly listed Solana tokens? A signed, reproducible index built on CoinGecko, GeckoTerminal and Solana RPC.">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mute:#9da7b3;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--acc:#58a6ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1060px;margin:0 auto;padding:32px 20px 64px}a{color:var(--acc)}h1{font-size:2rem;margin:.2em 0}
+h2{margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:.3em}.mute{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.big{font-size:2.1rem;font-weight:700}.small{font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}.bar{height:14px;background:var(--acc);border-radius:3px}
+code{background:#1f2630;padding:.1em .35em;border-radius:4px;font-size:.9em}.pill{display:inline-block;padding:.1em .5em;border-radius:99px;font-size:.85em}
+.p0{background:#3d1416;color:#ffa198}.p50{background:#3a2a0b;color:#f2cc60}.p100{background:#12301a;color:#7ee787}
+footer{margin-top:48px;color:var(--mute);font-size:.9rem}
+</style></head><body><main>
+<p class="mute small">Snapshot taken 2026-12-14T15:29:16+00:00 · Data by CoinGecko (CoinGecko API and GeckoTerminal)</p>
+<h1>Long-Tail Trust Index — Solana</h1>
+<p>How safe is the newest corner of Solana? Every new token in the snapshot gets four plain checks anyone can repeat:
+mint authority revoked, freeze authority revoked, at least $10,000 of liquidity, and sells seen when there were buys.
+The index is the share of checks passed. The whole snapshot is signed, so the numbers cannot be changed afterwards.</p>
+
+<div class="grid">
+<div class="card"><div class="big">77.7</div>mean trust score of 111 new tokens (0–100)</div>
+<div class="card"><div class="big">0.0%</div>can still mint more supply</div>
+<div class="card"><div class="big">0.0%</div>can freeze holders' wallets</div>
+<div class="card"><div class="big">21.6%</div>have under $1,000 of liquidity</div>
+<div class="card"><div class="big">0.0%</div>show buys but no sells (≥ 15 buys)</div>
+<div class="card"><div class="big">89.2%</div>are Token-2022 mints</div>
+</div>
+
+<h2>What this snapshot says</h2>
+<ul>
+<li><b>Authority checks no longer separate good from bad.</b> 100% of new tokens have the mint authority revoked and
+100% the freeze authority — launchpads do it by default. A scanner that only checks authorities calls almost everything "safe".</li>
+<li><b>The risk moved to liquidity.</b> 89.2% of new tokens sit in pools with less than $10,000, 21.6% under $1,000;
+median liquidity $1,488. Exiting a position is the real problem.</li>
+<li><b>And to copies of famous tickers.</b> 142 different tokens trade under the tickers of 24 top Solana tokens right now.</li>
+</ul>
+
+<h2>Trust score distribution</h2>
+<table aria-label="Trust score distribution"><thead><tr><th>score</th><th>share</th><th>tokens</th></tr></thead><tbody><tr><td>75/100</td><td style="width:70%"><div class="bar" style="width:89.2%" role="img" aria-label="99 tokens"></div></td><td>99</td></tr><tr><td>100/100</td><td style="width:70%"><div class="bar" style="width:10.8%" role="img" aria-label="12 tokens"></div></td><td>12</td></tr></tbody></table>
+
+<h2>Lowest-trust new tokens right now</h2>
+<table><thead><tr><th>pool</th><th>trust</th><th>mint authority</th><th>freeze authority</th><th>liquidity</th><th>buys/sells 24h</th></tr></thead>
+<tbody><tr><td>STEVE / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$4,037</td><td>936/703</td></tr><tr><td>ALHALUD / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$2,989</td><td>165/113</td></tr><tr><td>STEVE / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$3,256</td><td>83/67</td></tr><tr><td>Cypurr / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,299</td><td>112/135</td></tr><tr><td>GOTALIGHT / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$4,632</td><td>113/31</td></tr><tr><td>STEVECOIN / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,371</td><td>76/78</td></tr><tr><td>PHANTOM / PSOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$2,669</td><td>36/39</td></tr><tr><td>BITBOY / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,428</td><td>69/65</td></tr><tr><td>Nixy / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$8,134</td><td>84/58</td></tr><tr><td>STEVECOIN / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,812</td><td>28/47</td></tr><tr><td>PANIC / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,300</td><td>17/10</td></tr><tr><td>STEVECOIN / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,557</td><td>26/26</td></tr></tbody></table>
+
+<h2>Clone pressure: how many coins copy a top Solana ticker</h2>
+<p>CoinGecko lists <b>20,827</b> coins; <b>6,878</b> have a Solana address.
+Of the top 250 Solana-ecosystem tokens by market cap, <b>37</b> share their ticker
+(after Unicode look-alike folding) with at least one other coin — <b>58</b> namesakes in total.</p>
+<table><thead><tr><th>ticker</th><th>real coin</th><th>namesakes</th><th>examples</th></tr></thead><tbody><tr><td><b>DOG</b></td><td>dog-go-to-the-moon-rune</td><td>5</td><td class='small mute'>it-s-just-a-dog, its-just-a-dog, just-a-dog, the-crypto-dog, the-doge-nft</td></tr><tr><td><b>NPC</b></td><td>non-playable-coin</td><td>4</td><td class='small mute'>non-playable-character, npc, npc-2, npcs</td></tr><tr><td><b>META</b></td><td>meta-2-2</td><td>4</td><td class='small mute'>meta-2, meta-platforms-backpack-securities, meta-platforms-securitize-tokenized-stock, wpphmrmbdtrsj2p0eb69i</td></tr><tr><td><b>SI</b></td><td>super-inu-2</td><td>4</td><td class='small mute'>sealwifhat, stupid-inu-2, super-intelligence, super-intelligence-2</td></tr><tr><td><b>AVA</b></td><td>concierge-io</td><td>3</td><td class='small mute'>ansem-vs-alon, ava-ai, ava-chiang-mai-night-safari-ava</td></tr><tr><td><b>BP</b></td><td>backpack</td><td>2</td><td class='small mute'>barking-puppy, blackpill</td></tr><tr><td><b>WIF</b></td><td>dogwifcoin</td><td>2</td><td class='small mute'>what-if-4, wif-secondchance</td></tr><tr><td><b>HOLO</b></td><td>holoworld</td><td>2</td><td class='small mute'>holo, holozone</td></tr><tr><td><b>PNUT</b></td><td>peanut-the-squirrel</td><td>2</td><td class='small mute'>pnut, pnut-the-squirrel</td></tr><tr><td><b>LION</b></td><td>loaded-lions</td><td>2</td><td class='small mute'>li-auto-ondo-tokenized, the-lion</td></tr><tr><td><b>USDP</b></td><td>paxos-standard</td><td>2</td><td class='small mute'>privacy-usd, united-states-dominant-peg</td></tr><tr><td><b>USDT</b></td><td>tether</td><td>1</td><td class='small mute'>tether-usd-wormhole-from-ethereum</td></tr></tbody></table>
+
+<h2>Live impostors in trading pools</h2>
+<p>GeckoTerminal pool search for 24 top tickers: <b>142</b> different tokens
+that are not the real mint trade under the same ticker on Solana right now.</p>
+<table><thead><tr><th>ticker</th><th>impostor tokens in live pools</th><th>real mint</th></tr></thead><tbody><tr><td><b>USYC</b></td><td>18</td><td class='small mute'><code>7LWanZ…RQGn</code></td></tr><tr><td><b>BUIDL</b></td><td>16</td><td class='small mute'><code>GyWgeq…6phr</code></td></tr><tr><td><b>OUSD</b></td><td>14</td><td class='small mute'><code>ousd2m…tYHB</code></td></tr><tr><td><b>WSOL</b></td><td>14</td><td class='small mute'><code>So1111…1112</code></td></tr><tr><td><b>SOFID</b></td><td>14</td><td class='small mute'><code>APhcqt…EHfS</code></td></tr><tr><td><b>USDE</b></td><td>9</td><td class='small mute'><code>DEkqHy…EonT</code></td></tr><tr><td><b>PAXG</b></td><td>9</td><td class='small mute'><code>5GgRAE…wSwW</code></td></tr><tr><td><b>GT</b></td><td>9</td><td class='small mute'><code>GThUuv…JTub</code></td></tr><tr><td><b>USDY</b></td><td>8</td><td class='small mute'><code>A1KLoB…Eto6</code></td></tr><tr><td><b>LINK</b></td><td>7</td><td class='small mute'><code>LinkhB…Q23L</code></td></tr><tr><td><b>USDS</b></td><td>6</td><td class='small mute'><code>USDSwr…TwcA</code></td></tr><tr><td><b>ENA</b></td><td>6</td><td class='small mute'><code>72QvBV…TwD1</code></td></tr><tr><td><b>AAVE</b></td><td>4</td><td class='small mute'><code>AavE1k…Dfc1</code></td></tr><tr><td><b>USTB</b></td><td>4</td><td class='small mute'><code>CCz3SG…cjo2</code></td></tr><tr><td><b>PYUSD</b></td><td>2</td><td class='small mute'><code>2b1kV6…4GXo</code></td></tr></tbody></table>
+
+<h2>Verify it yourself</h2>
+<p>Download the snapshot: <a href="data/latest.json">data/latest.json</a>. It contains every raw answer from CoinGecko,
+GeckoTerminal and Solana RPC, the computed numbers and a hybrid signature: <b>ed25519+ML-DSA-87</b>,
+sha256 <code>4d5fc00fbe7de75f…</code>.</p>
+<pre><code>git clone https://github.com/MaksimGalatin/longtail-trust-index
+cd longtail-trust-index && pip install -r requirements.txt
+python -m lti.verify docs/data/latest.json   # both Ed25519 and ML-DSA-87 must verify
+python run.py                                 # take your own snapshot</code></pre>
+
+<h2>Method and limits</h2>
+<ul>
+<li>New tokens: base tokens of the newest Solana pools on GeckoTerminal (10 pages).</li>
+<li>Authorities come from <code>getAccountInfo</code> on the mint (Solana JSON-RPC), not from any third-party label.</li>
+<li>Four checks are simple on purpose: a high score is not a guarantee, a low score is a reason to look closer.</li>
+<li>Ticker folding maps look-alikes (Cyrillic, Greek, zero-for-O, full-width) to one skeleton before comparing.</li>
+<li>Public endpoints have rate limits; tokens whose data did not arrive are left out, never guessed.</li>
+</ul>
+<footer>Data by CoinGecko (CoinGecko API and GeckoTerminal) · Solana JSON-RPC · Built by Maksim Galatin (CODE Eternal LLC) for the
+CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/MaksimGalatin/longtail-trust-index">source (MIT)</a></footer>
+</main></body></html>

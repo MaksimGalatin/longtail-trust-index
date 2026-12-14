@@ -1,0 +1,20 @@
+{
+ "mint": "JPTNzNTwp6vuBhEeqfL1dHyNpkZtSFJqiJuq8qopump",
+ "name": "INUX / SOL",
+ "dex": "pump-fun",
+ "pool": "6XkkwMRbNTL2Kyfvucb2Tyu669imjATjVPnCpyhTqE4p",
+ "created": "2026-12-14T23:05:21Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1297.7566,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-14T23:08:35+00:00",
+ "snapshot_sha256": "35e96c0f8b74c9142c25190be811555b5a63607da643f2608ef0d1147ee1fd60",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

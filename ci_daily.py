@@ -30,6 +30,21 @@ def checkpoint_due() -> Path | None:
     return None
 
 
+def survivals_due(min_age_h: float = 18.0, window_h: float = 72.0) -> list[Path]:
+    """Все снимки последних трёх суток, которым уже не меньше 18 часов и у которых ещё нет замера в 18 часов и старше.
+    Так ежедневный прогон перечитывает и вчерашний, и ночной снимок, а не только самый последний."""
+    out = []
+    now = dt.datetime.now(dt.timezone.utc)
+    for snap in sorted((ROOT / "data" / "snapshots").glob("*.json")):
+        taken = dt.datetime.fromisoformat(json.loads(snap.read_text(encoding="utf-8"))["taken_at"])
+        age_h = (now - taken).total_seconds() / 3600
+        done = [json.loads(p.read_text(encoding="utf-8")).get("hours_later", 0) for p in (ROOT / "data" / "survival").glob(f"{snap.stem}_after_*.json")]
+        if min_age_h <= age_h <= window_h and not any(h >= min_age_h for h in done):
+            out.append(snap)
+    print(f"survival: due {[p.name for p in out]}")
+    return out
+
+
 def survival_due() -> Path | None:
     snaps = sorted((ROOT / "data" / "snapshots").glob("*.json"))
     if not snaps:
@@ -45,6 +60,6 @@ def survival_due() -> Path | None:
 
 
 if __name__ == "__main__" and sys.argv[1:] in (["survival"], ["checkpoint"]):
-    s = survival_due() if sys.argv[1] == "survival" else checkpoint_due()
-    if s:
+    due = survivals_due() if sys.argv[1] == "survival" else [s for s in [checkpoint_due()] if s]
+    for s in due:
         subprocess.run([sys.executable, "-X", "utf8", "-m", "lti.survival", str(s.relative_to(ROOT))], cwd=ROOT, check=True)

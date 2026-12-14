@@ -111,7 +111,10 @@ def mint_facts(mint: str) -> dict[str, Any] | None:
 def token_card(mint: str) -> dict[str, Any] | None:
     """Карточка безопасности токена CoinGecko onchain (GeckoTerminal /info) на момент снимка:
     GT Score, держатели, доля 10 крупнейших, доля разработчика, признак honeypot."""
-    d = get(f"{GT}/networks/solana/tokens/{mint}/info")
+    try:   # карточка — дополнение: её отказ (лимит 429) не должен ронять весь снимок
+        d = get(f"{GT}/networks/solana/tokens/{mint}/info", tries=2, pause=10)
+    except Exception:
+        return None
     a = ((d or {}).get("data") or {}).get("attributes") or {}
     if not a:
         return None

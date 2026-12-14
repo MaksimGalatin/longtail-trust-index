@@ -83,7 +83,7 @@ cd longtail-trust-index
 pip install -r requirements.txt               # `cryptography` (>= 50 for ML-DSA) and Pillow for the share card
 python -m lti.verify docs/data/latest.json    # sha256 + Ed25519 + ML-DSA-87; keys must match keys/PUBLIC_KEYS.json
 python run.py                                 # take your own snapshot (about 10–15 min on public rate limits)
-python -m pytest -q                           # 21 offline tests
+python -m pytest -q                           # 22 offline tests
 ```
 
 No API key is needed. `.env.example` lists the optional settings.

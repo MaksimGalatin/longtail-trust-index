@@ -64,3 +64,12 @@ def test_top250_comparison_is_signed_and_sane():
     p = ROOT / "data" / "compare" / "top250_latest.json"
     d = json.loads(p.read_text(encoding="utf-8"))
     assert S.verify(d) and d["top_tokens_with_solana_mint"] >= 200 and 0 <= d["share_mint_authority_active"] <= 100
+
+
+def test_publish_outputs(tmp_path):
+    from lti.publish import day_over_day, json_feed, launchpad_ranking, token_page
+    assert day_over_day([SNAP]) is None
+    two = day_over_day([SNAP, {**SNAP, "new_tokens": {**SNAP["new_tokens"], "trust_index_mean": SNAP["new_tokens"]["trust_index_mean"] + 1}}])
+    assert two["changes"]["trust_index_mean"]["delta"] == 1.0
+    assert json_feed([SNAP], [SURV])["items"] and all(x["pools"] >= 5 for x in launchpad_ranking(SNAP, SURV))
+    assert "Trust" in token_page(SNAP["new_token_rows"][0], SNAP, True)

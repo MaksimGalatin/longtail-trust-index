@@ -69,6 +69,7 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
         f"<td>{_usd(r.get('reserve_usd'))}</td><td>{_e(r.get('buys_24h'))}/{_e(r.get('sells_24h'))}</td></tr>"
         for r in worst)
     surv_html = ""
+    rank_html = model_html = curve_html = ""
     if survival:
         surv_html = f"""
 <h2>Survival after {survival['hours_later']} hours</h2>
@@ -94,6 +95,11 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 leave-one-out AUC of <b>{mdl['auc_leave_one_out']:g}</b> on these {mdl['pools']} pools; buys alone reach {sf['log10 buys']:g},
 liquidity alone {sf['log10 liquidity (USD)']:g}, the trust score alone {sf['trust score']:g}. This is <b>one {mdl['hours_later']:g}-hour window</b>:
 the daily workflow re-tests it on the next snapshot before anyone should rely on it. Code: <code>lti/model.py</code>.</p>"""
+        from .publish import launchpad_ranking as _rank
+        rk = _rank(snap, survival)
+        rank_html = ("<h3>Launchpad ranking (groups with 5+ pools, safest first by the upper bound of the death rate)</h3><ol>" +
+                     "".join(f"<li><b>{_e(x['group'])}</b> — {x['dead_pct']:g}% dead of {x['pools']} (95% CI {x['ci_low']:g}–{x['ci_high']:g}%)</li>" for x in rk) +
+                     "</ol>") if rk else ""
         curve_html = ""
         if pts:
             rows_c = "".join(f"<tr><td>{d['hours_later']:g} h</td><td>{d['pools_checked']}</td><td><b>{d['share_dead']:g}%</b></td><td>{d['share_alive']:g}%</td><td class='small mute'>{_e(d['checked_at'][:16].replace('T', ' '))} UTC</td></tr>" for d in pts)
@@ -108,6 +114,7 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
 <p>Share dead: <b>{survival['share_dead']:g}%</b>, 95% confidence interval <b>{lo:g}–{hi:g}%</b> (Wilson). Intervals are shown next to every share below, because some groups are small.</p>
 {"" if not top else f"<p class='callout'><b>A perfect score was the strongest warning sign.</b> {top['dead']} of the {top['pools']} pools that passed all four checks (trust 100) were dead {survival['hours_later']:g} hours later — {top['dead_pct']:g}% ({top['ci_low']:g}–{top['ci_high']:g}%), against {next((x['dead_pct'] for x in tb if x['group'] == '75–99'), 0):g}% for pools scoring 75–99. Revoked authorities plus $10k of liquidity is exactly what a fresh rug looks like before the liquidity is pulled.</p>"}
 {curve_html}
+{rank_html}
 <h3>Where pools die: by launchpad and DEX</h3>
 <div class="tw"><table><thead><tr><th>launchpad / DEX</th><th>pools</th><th>dead</th><th>share dead (95% CI)</th></tr></thead><tbody>{rows_lp}</tbody></table></div>
 {model_html}
@@ -211,6 +218,8 @@ const r=rows.find(x=>x.mint.toLowerCase()===v)||rows.find(x=>(x.name||"").toLowe
 out.textContent=r?(r.name+" · trust "+r.trust+"/100 · mint authority "+(r.mint_authority?"ACTIVE":"revoked")+" · freeze "+(r.freeze_authority?"ACTIVE":"revoked")+" · liquidity $"+Math.round(r.reserve_usd||0).toLocaleString()+" · "+r.dex):"not in this snapshot";}};}});
 </script>
 <p>Embed the headline numbers on your site or in an article: <code>&lt;iframe src="{SITE}embed.html" width="100%" height="300" style="border:0" title="Long-Tail Trust Index"&gt;&lt;/iframe&gt;</code> (<a href="embed.html">preview</a>).</p>
+<p>Every token has its own page: <code>t/&lt;mint&gt;.html</code> (for example <a href="t/{_e(snap['new_token_rows'][0]['mint'])}.html">the first one</a>).
+Subscribe: <a href="feed.json">JSON Feed</a> · the X thread as text: <a href="thread.md">thread.md</a> · methodology: <a href="METHODOLOGY.pdf">PDF</a> · <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/METHODOLOGY.md">Markdown</a>.</p>
 <p>All rows as CSV: <a href="data/tokens.csv">data/tokens.csv</a> (one line per token, with the survival result) · field reference: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/DATA.md">DATA.md</a>.</p>
 <div id="pqv" class="pqv"></div>
 <script src="pqverify.js"></script>
@@ -237,6 +246,8 @@ CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/
     # встраиваемая карточка: маленькая самостоятельная страница для <iframe> на чужих сайтах и в статьях
     from .card import headline
     cells = "".join(f'<div class="c"><b>{_e(a)}</b><span>{_e(b)}</span></div>' for a, b in headline(snap, survival))
+    from .publish import write_all, launchpad_ranking, day_over_day
+    write_all(snap, survival, out, posts)
     (out / "embed.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Long-Tail Trust Index — embed</title><style>body{{margin:0;font:14px/1.4 system-ui,sans-serif;background:#0b0f14;color:#e6edf3}}
 .w{{padding:14px}}.h{{font-weight:700;font-size:16px}}.m{{color:#9fb0c3;font-size:12px}}.g{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}}

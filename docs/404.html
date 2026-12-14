@@ -87,6 +87,7 @@ median liquidity $1,488. Exiting a position is the real problem.</li>
 <h3>Death curve of one snapshot</h3>
 <p class="small mute">The same pools re-read after the snapshot; each point is a signed file in <code>data/survival/</code>.</p>
 <div class="tw"><table><thead><tr><th>after</th><th>pools</th><th>dead</th><th>still ≥ $1,000</th><th>checked</th></tr></thead><tbody><tr><td>2.6 h</td><td>111</td><td><b>18.9%</b></td><td>61.3%</td><td class='small mute'>2026-12-14 18:06 UTC</td></tr></tbody></table></div>
+<h3>Launchpad ranking (groups with 5+ pools, safest first by the upper bound of the death rate)</h3><ol><li><b>pump-fun</b> — 8.2% dead of 85 (95% CI 4–16%)</li><li><b>bags-fm</b> — 0% dead of 8 (95% CI 0–32.4%)</li><li><b>pumpswap</b> — 80% dead of 10 (95% CI 49–94.3%)</li><li><b>meteora-damm-v2</b> — 100% dead of 5 (95% CI 56.6–100%)</li></ol>
 <h3>Where pools die: by launchpad and DEX</h3>
 <div class="tw"><table><thead><tr><th>launchpad / DEX</th><th>pools</th><th>dead</th><th>share dead (95% CI)</th></tr></thead><tbody><tr><td>pump-fun</td><td>85</td><td>7</td><td><b>8.2%</b> <span class='mute small'>(4–16%)</span></td></tr><tr><td>pumpswap</td><td>10</td><td>8</td><td><b>80%</b> <span class='mute small'>(49–94.3%)</span></td></tr><tr><td>bags-fm</td><td>8</td><td>0</td><td><b>0%</b> <span class='mute small'>(0–32.4%)</span></td></tr><tr><td>meteora-damm-v2</td><td>5</td><td>5</td><td><b>100%</b> <span class='mute small'>(56.6–100%)</span></td></tr><tr><td>meteora-dbc</td><td>2</td><td>1</td><td><b>50%</b> <span class='mute small'>(9.5–90.5%)</span></td></tr><tr><td>raydium-launchlab</td><td>1</td><td>0</td><td><b>0%</b> <span class='mute small'>(0–79.3%)</span></td></tr></tbody></table></div>
 <h3>An early-warning score (to be re-tested)</h3>
@@ -138,6 +139,8 @@ const r=rows.find(x=>x.mint.toLowerCase()===v)||rows.find(x=>(x.name||"").toLowe
 out.textContent=r?(r.name+" · trust "+r.trust+"/100 · mint authority "+(r.mint_authority?"ACTIVE":"revoked")+" · freeze "+(r.freeze_authority?"ACTIVE":"revoked")+" · liquidity $"+Math.round(r.reserve_usd||0).toLocaleString()+" · "+r.dex):"not in this snapshot";};});
 </script>
 <p>Embed the headline numbers on your site or in an article: <code>&lt;iframe src="https://maksimgalatin.github.io/longtail-trust-index/embed.html" width="100%" height="300" style="border:0" title="Long-Tail Trust Index"&gt;&lt;/iframe&gt;</code> (<a href="embed.html">preview</a>).</p>
+<p>Every token has its own page: <code>t/&lt;mint&gt;.html</code> (for example <a href="t/G5fDhcAoifikHkiKQWaC1tfUiJmLAY3eyCrnP3YNpump.html">the first one</a>).
+Subscribe: <a href="feed.json">JSON Feed</a> · the X thread as text: <a href="thread.md">thread.md</a> · methodology: <a href="METHODOLOGY.pdf">PDF</a> · <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/METHODOLOGY.md">Markdown</a>.</p>
 <p>All rows as CSV: <a href="data/tokens.csv">data/tokens.csv</a> (one line per token, with the survival result) · field reference: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/DATA.md">DATA.md</a>.</p>
 <div id="pqv" class="pqv"></div>
 <script src="pqverify.js"></script>

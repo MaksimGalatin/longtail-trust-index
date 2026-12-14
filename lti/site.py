@@ -86,6 +86,14 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
         sv_dir = Path(__file__).resolve().parents[1] / "data" / "survival"
         pts = sorted((_json.loads(p.read_text(encoding="utf-8")) for p in sv_dir.glob(Path(survival["snapshot"]).stem + "_after_*.json")),
                      key=lambda d: d["hours_later"])
+        from .model import evaluate as _model
+        mdl = _model(snap, survival)
+        sf = mdl["auc_single_feature"]
+        model_html = f"""<h3>An early-warning score (to be re-tested)</h3>
+<p>A three-feature logistic model (liquidity, buys, trust score) separates the pools that died from the survivors with a
+leave-one-out AUC of <b>{mdl['auc_leave_one_out']:g}</b> on these {mdl['pools']} pools; buys alone reach {sf['log10 buys']:g},
+liquidity alone {sf['log10 liquidity (USD)']:g}, the trust score alone {sf['trust score']:g}. This is <b>one {mdl['hours_later']:g}-hour window</b>:
+the daily workflow re-tests it on the next snapshot before anyone should rely on it. Code: <code>lti/model.py</code>.</p>"""
         curve_html = ""
         if pts:
             rows_c = "".join(f"<tr><td>{d['hours_later']:g} h</td><td>{d['pools_checked']}</td><td><b>{d['share_dead']:g}%</b></td><td>{d['share_alive']:g}%</td><td class='small mute'>{_e(d['checked_at'][:16].replace('T', ' '))} UTC</td></tr>" for d in pts)
@@ -102,6 +110,7 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 {curve_html}
 <h3>Where pools die: by launchpad and DEX</h3>
 <div class="tw"><table><thead><tr><th>launchpad / DEX</th><th>pools</th><th>dead</th><th>share dead (95% CI)</th></tr></thead><tbody>{rows_lp}</tbody></table></div>
+{model_html}
 <h3>Hype before the pull: by number of buys</h3>
 <p class="small mute">Buys in the snapshot (24 h counter of a pool that is minutes old). A pool nobody trades keeps its liquidity, so "0 dead" there means "untouched", not "safe".</p>
 <div class="charts">{svg_bars(tb, "Share dead by trust score")}{svg_bars(lp, "Share dead by launchpad / DEX")}{svg_bars(by_activity(snap, survival), "Share dead by buys")}</div>

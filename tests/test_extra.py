@@ -51,3 +51,9 @@ def test_activity_cut_adds_up():
     from lti.extra import by_activity
     cut = by_activity(SNAP, SURV)
     assert sum(x["pools"] for x in cut) == len(SURV["rows"])
+
+
+def test_model_reports_honest_out_of_sample_numbers():
+    from lti.model import evaluate
+    m = evaluate(SNAP, SURV)
+    assert m["pools"] == len(SURV["rows"]) and 0.5 <= m["auc_leave_one_out"] <= 1.0 and "re-tested" in m["caveat"]

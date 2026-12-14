@@ -73,3 +73,10 @@ def test_publish_outputs(tmp_path):
     assert two["changes"]["trust_index_mean"]["delta"] == 1.0
     assert json_feed([SNAP], [SURV])["items"] and all(x["pools"] >= 5 for x in launchpad_ranking(SNAP, SURV))
     assert "Trust" in token_page(SNAP["new_token_rows"][0], SNAP, True)
+
+
+def test_name_copies_and_extensions():
+    from lti.extra import by_name_copy, name_clusters, risky_extensions_share
+    nc = name_clusters(SNAP)
+    assert 0 <= nc["share_sharing_a_name"] <= 100 and sum(x["pools"] for x in by_name_copy(SNAP, SURV)) == len(SURV["rows"])
+    assert risky_extensions_share(SNAP)["tokens"] == len(SNAP["raw"]["mint_facts"])

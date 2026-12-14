@@ -99,3 +99,33 @@ def tokens_csv(snap: dict[str, Any], surv: dict[str, Any] | None) -> str:
         s = dead.get(r["pool"])
         w.writerow([r.get(c) for c in cols[:-1]] + [("" if s is None else bool(s.get("dead")))])
     return buf.getvalue()
+
+
+def _base_name(r: dict[str, Any]) -> str:
+    return (r.get("name") or "").split(" / ")[0].strip().lower()
+
+
+def name_clusters(snap: dict[str, Any]) -> dict[str, Any]:
+    """Копии хайпа: сколько новых токенов делят одно имя в одном окне наблюдения."""
+    from collections import Counter
+    c = Counter(_base_name(r) for r in snap["new_token_rows"] if _base_name(r))
+    dup = {n: k for n, k in c.items() if k > 1}
+    n_dup = sum(dup.values())
+    return {"tokens": len(snap["new_token_rows"]), "tokens_sharing_a_name": n_dup,
+            "share_sharing_a_name": round(100 * n_dup / max(1, len(snap["new_token_rows"])), 1),
+            "top": sorted(dup.items(), key=lambda x: -x[1])[:8]}
+
+
+def by_name_copy(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, Any]]:
+    from collections import Counter
+    base = _snapshot_of(snap, surv)
+    c = Counter(_base_name(r) for r in base["new_token_rows"])
+    return _group(_join(snap, surv), lambda r: "copied name" if c.get(_base_name(r), 0) > 1 else "unique name")
+
+
+def risky_extensions_share(snap: dict[str, Any]) -> dict[str, Any]:
+    from collections import Counter
+    mf = (snap.get("raw") or {}).get("mint_facts") or {}
+    ext = Counter(e for v in mf.values() if v for e in (v.get("extensions") or []))
+    risky = ("permanentDelegate", "transferHook", "transferFeeConfig", "nonTransferable", "defaultAccountState", "pausableConfig")
+    return {"tokens": len(mf), "counts": {k: ext.get(k, 0) for k in risky}}

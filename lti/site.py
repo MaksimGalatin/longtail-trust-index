@@ -87,6 +87,9 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
         sv_dir = Path(__file__).resolve().parents[1] / "data" / "survival"
         pts = sorted((_json.loads(p.read_text(encoding="utf-8")) for p in sv_dir.glob(Path(survival["snapshot"]).stem + "_after_*.json")),
                      key=lambda d: d["hours_later"])
+        from .extra import name_clusters, by_name_copy, risky_extensions_share
+        nc, rx = name_clusters(snap), risky_extensions_share(snap)
+        cp_dead = "; ".join(f"{x['group']} {x['dead_pct']:g}% of {x['pools']} (95% CI {x['ci_low']:g}–{x['ci_high']:g}%)" for x in by_name_copy(snap, survival))
         from .model import evaluate as _model
         mdl = _model(snap, survival)
         sf = mdl["auc_single_feature"]
@@ -118,6 +121,11 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
 <h3>Where pools die: by launchpad and DEX</h3>
 <div class="tw"><table><thead><tr><th>launchpad / DEX</th><th>pools</th><th>dead</th><th>share dead (95% CI)</th></tr></thead><tbody>{rows_lp}</tbody></table></div>
 {model_html}
+<h3>Copies of the hype</h3>
+<p>{nc['share_sharing_a_name']:g}% of the new tokens in this window share their name with another new token ({_e(", ".join(f"{n} ×{k}" for n, k in nc['top'][:5]))}).
+Copied names died more often: {cp_dead}. The intervals overlap, so this is a lead, not a law. Dangerous Token-2022 extensions were rare in this window:
+{_e(", ".join(f"{k} {v}" for k, v in rx['counts'].items()))} of {rx['tokens']} tokens. Painted market caps (FDV over 100× the pool's liquidity):
+{sum(1 for r in snap['new_token_rows'] if (r.get('fdv_usd') or 0) > 100 * max(1.0, r.get('reserve_usd') or 0))} of {len(snap['new_token_rows'])}.</p>
 <h3>Hype before the pull: by number of buys</h3>
 <p class="small mute">Buys in the snapshot (24 h counter of a pool that is minutes old). A pool nobody trades keeps its liquidity, so "0 dead" there means "untouched", not "safe".</p>
 <div class="charts">{svg_bars(tb, "Share dead by trust score")}{svg_bars(lp, "Share dead by launchpad / DEX")}{svg_bars(by_activity(snap, survival), "Share dead by buys")}</div>

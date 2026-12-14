@@ -31,3 +31,15 @@ def test_series_migration_badge():
     assert {x["group"] for x in mig} <= {"on the pump.fun curve", "migrated to PumpSwap"}
     svg = badge_svg("LTI", "5/10", "#000")
     assert svg.startswith("<svg") and "LTI: 5/10" in svg
+
+
+def test_auc_and_gt_vs_trust():
+    from lti.extra import auc, gt_vs_trust
+    assert auc([3, 4], [1, 2]) == 1.0 and auc([1], [1]) == 0.5 and auc([], [1]) is None
+    s = copy.deepcopy(SNAP)
+    for i, r in enumerate(s["new_token_rows"]):
+        r["cg_gt_score"] = float(i % 7) * 10
+        r["cg_top10_pct"] = 50.0
+    v = SURVS[-1]
+    g = gt_vs_trust(s, v)
+    assert g is None or (0 <= g["auc_gt_score"] <= 1 and 0 <= g["auc_trust"] <= 1)

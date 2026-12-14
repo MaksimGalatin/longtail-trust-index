@@ -108,6 +108,19 @@ def mint_facts(mint: str) -> dict[str, Any] | None:
             "extensions": [e.get("extension") for e in info.get("extensions") or []]}
 
 
+def token_card(mint: str) -> dict[str, Any] | None:
+    """Карточка безопасности токена CoinGecko onchain (GeckoTerminal /info) на момент снимка:
+    GT Score, держатели, доля 10 крупнейших, доля разработчика, признак honeypot."""
+    d = get(f"{GT}/networks/solana/tokens/{mint}/info")
+    a = ((d or {}).get("data") or {}).get("attributes") or {}
+    if not a:
+        return None
+    h = a.get("holders") or {}
+    return {"gt_score": _f(a.get("gt_score")), "holders": h.get("count"),
+            "top10_pct": _f((h.get("distribution_percentage") or {}).get("top_10")),
+            "developer_pct": _f(a.get("developer_holding_percentage")), "honeypot": a.get("is_honeypot")}
+
+
 def search_symbol_pools(symbol: str) -> list[dict[str, Any]]:
     """Пулы Solana, где у базового токена тот же символ — кандидаты в самозванцы."""
     d = get(f"{GT}/search/pools?query={urllib.request.quote(symbol)}&network=solana&page=1") or {}

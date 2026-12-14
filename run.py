@@ -45,6 +45,14 @@ def snapshot(pages: int, symbols: int) -> dict:
         searches[sym] = {"real_address": real, "pools": C.search_symbol_pools(sym)}
         time.sleep(3.5)
     nt = I.new_token_metrics(pools, facts)
+    cards = {}   # карточка CoinGecko снимается сейчас, до исхода: иначе сравнение с выживаемостью было бы нечестным
+    for r in nt["rows"]:
+        c = C.token_card(r["mint"])
+        if c:
+            cards[r["mint"]] = c
+        time.sleep(2.1)
+    for r in nt["rows"]:
+        r.update({f"cg_{k}": v for k, v in (cards.get(r["mint"]) or {}).items()})
     snap = {
         "name": "Long-Tail Trust Index — Solana",
         "version": 1,
@@ -53,7 +61,7 @@ def snapshot(pages: int, symbols: int) -> dict:
         "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)",
         "sources": {
             "coingecko": ["/coins/list?include_platform=true", "/coins/markets?category=solana-ecosystem"],
-            "geckoterminal": ["/networks/solana/new_pools", "/search/pools?network=solana"],
+            "geckoterminal": ["/networks/solana/new_pools", "/search/pools?network=solana", "/networks/solana/tokens/{mint}/info"],
             "solana_rpc": ["getAccountInfo (jsonParsed)"],
         },
         "method": {
@@ -64,11 +72,12 @@ def snapshot(pages: int, symbols: int) -> dict:
         "new_tokens": {k: v for k, v in nt.items() if k != "rows"},
         "new_token_rows": [{k: r.get(k) for k in ("mint", "name", "dex", "created", "reserve_usd", "fdv_usd",
                                                    "volume_24h_usd", "buys_24h", "sells_24h", "program",
-                                                   "mint_authority", "freeze_authority", "trust", "pool")}
+                                                   "mint_authority", "freeze_authority", "trust", "pool",
+                                                   "cg_gt_score", "cg_holders", "cg_top10_pct", "cg_developer_pct", "cg_honeypot")}
                            for r in nt["rows"]],
         "clone_pressure_coingecko": I.clone_pressure_coingecko(cg),
         "clone_pressure_live": I.clone_pressure_live(searches),
-        "raw": {"pools": pools, "mint_facts": facts, "searches": searches},
+        "raw": {"pools": pools, "mint_facts": facts, "searches": searches, "token_cards": cards},
     }
     snap["signature"] = S.sign(snap)
     return snap

@@ -98,6 +98,13 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
                          + ("Every death in this window happened in the first hours; nothing died later and nothing came back." if st['newly_dead'] == 0 and ser['resurrected'] == 0 else ""))
         else:
             when_html = "One survival check so far; the daily workflow adds the next one."
+        from .extra import gt_vs_trust
+        g = gt_vs_trust(snap, survival)
+        gt_html = (f"Both scores were taken at the snapshot, before the outcome. Which one separates the {g['dead']} dead pools from the living among {g['pools']}? "
+                   f"AUC (0.5 = coin flip, 1.0 = perfect): CoinGecko GT Score <b>{g['auc_gt_score']}</b>, our four checks <b>{g['auc_trust']}</b>, "
+                   f"top-10 holders' share <b>{g['auc_top10']}</b>.") if g else (
+                   "From the snapshot of 14 Dec 23:00 UTC on, every token's CoinGecko on-chain card (GT Score, holders, top-10 share, developer holding, honeypot flag) "
+                   "is recorded at snapshot time, so it can be compared with survival without hindsight. Values read after a pool died would be unfair and are not used.")
         mig_html = "; ".join(f"{x['group']}: {x['dead_pct']:g}% of {x['pools']} dead (95% CI {x['ci_low']:g}–{x['ci_high']:g}%)" for x in pump_migration(snap, survival)) + "."
         from .extra import name_clusters, by_name_copy, risky_extensions_share
         nc, rx = name_clusters(snap), risky_extensions_share(snap)
@@ -135,6 +142,8 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
 {model_html}
 <h3>When they die</h3>
 <p>{when_html}</p>
+<h3>CoinGecko's GT Score against our four checks</h3>
+<p>{gt_html}</p>
 <h3>pump.fun: before and after migration</h3>
 <p>{mig_html} A token that "graduates" from the pump.fun curve to its own PumpSwap pool is not safer: in this window it was the most dangerous moment.</p>
 <h3>Copies of the hype</h3>

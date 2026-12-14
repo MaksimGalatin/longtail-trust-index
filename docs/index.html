@@ -98,6 +98,8 @@ liquidity alone 0.717, the trust score alone 0.756. This is <b>one 7-hour window
 the daily workflow re-tests it on the next snapshot before anyone should rely on it. Code: <code>lti/model.py</code>.</p>
 <h3>When they die</h3>
 <p>The same pools were read at 2.6 h, 7 h. Dead at 2.6 h: 21 of 111; dead at 7 h: 21. Died in between: <b>0</b>; came back to ≥ $1,000: <b>0</b>. Every death in this window happened in the first hours; nothing died later and nothing came back.</p>
+<h3>CoinGecko's GT Score against our four checks</h3>
+<p>From the snapshot of 14 Dec 23:00 UTC on, every token's CoinGecko on-chain card (GT Score, holders, top-10 share, developer holding, honeypot flag) is recorded at snapshot time, so it can be compared with survival without hindsight. Values read after a pool died would be unfair and are not used.</p>
 <h3>pump.fun: before and after migration</h3>
 <p>on the pump.fun curve: 8.2% of 85 dead (95% CI 4–16%); migrated to PumpSwap: 80% of 10 dead (95% CI 49–94.3%). A token that "graduates" from the pump.fun curve to its own PumpSwap pool is not safer: in this window it was the most dangerous moment.</p>
 <h3>Copies of the hype</h3>

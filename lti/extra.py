@@ -175,3 +175,26 @@ def trust_color(score: float | None) -> str:
     if score is None:
         return "#6e7681"
     return "#1a7f37" if score >= 75 else "#9a6700" if score >= 50 else "#cf222e"
+
+
+
+def auc(scores_pos: list[float], scores_neg: list[float]) -> float | None:
+    """Площадь под ROC через Манна–Уитни: доля пар (умерший, живой), где у умершего оценка выше (ничья — половина)."""
+    if not scores_pos or not scores_neg:
+        return None
+    s = sum((1.0 if a > b else 0.5 if a == b else 0.0) for a in scores_pos for b in scores_neg)
+    return round(s / (len(scores_pos) * len(scores_neg)), 3)
+
+
+def gt_vs_trust(snap: dict[str, Any], surv: dict[str, Any]) -> dict[str, Any] | None:
+    """Что лучше отделяет умершие пулы от живых: GT Score CoinGecko или четыре наши проверки.
+    Оценки сняты в момент снимка, исход — в замере выживаемости. AUC 0,5 — не лучше монетки.
+    Для «риска» берём обратную величину: низкая оценка должна означать смерть."""
+    rows = [r for r in _join(snap, surv) if r.get("cg_gt_score") is not None]
+    if len(rows) < 10:
+        return None
+    dead = [r for r in rows if r["dead"]]; live = [r for r in rows if not r["dead"]]
+    return {"pools": len(rows), "dead": len(dead),
+            "auc_gt_score": auc([-r["cg_gt_score"] for r in dead], [-r["cg_gt_score"] for r in live]),
+            "auc_trust": auc([-r["trust"] for r in dead], [-r["trust"] for r in live]),
+            "auc_top10": auc([r.get("cg_top10_pct") or 0 for r in dead], [r.get("cg_top10_pct") or 0 for r in live])}

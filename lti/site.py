@@ -16,7 +16,7 @@ h2{margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:.3em}.mut
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .big{font-size:2.1rem;font-weight:700}.small{font-size:.9rem}
-table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--mute);font-weight:600}.bar{height:14px;background:var(--acc);border-radius:3px}
 code{background:#1f2630;padding:.1em .35em;border-radius:4px;font-size:.9em}.pill{display:inline-block;padding:.1em .5em;border-radius:99px;font-size:.85em}
 .p0{background:#3d1416;color:#ffa198}.p50{background:#3a2a0b;color:#f2cc60}.p100{background:#12301a;color:#7ee787}
@@ -102,22 +102,22 @@ median liquidity {_usd(nt['median_liquidity_usd'])}. Exiting a position is the r
 </ul>
 
 <h2>Trust score distribution</h2>
-<table aria-label="Trust score distribution"><thead><tr><th>score</th><th>share</th><th>tokens</th></tr></thead><tbody>{hist_rows}</tbody></table>
+<div class="tw"><table aria-label="Trust score distribution"><thead><tr><th>score</th><th>share</th><th>tokens</th></tr></thead><tbody>{hist_rows}</tbody></table></div>
 
 <h2>Lowest-trust new tokens right now</h2>
-<table><thead><tr><th>pool</th><th>trust</th><th>mint authority</th><th>freeze authority</th><th>liquidity</th><th>buys/sells 24h</th></tr></thead>
-<tbody>{worst_rows}</tbody></table>
+<div class="tw"><table><thead><tr><th>pool</th><th>trust</th><th>mint authority</th><th>freeze authority</th><th>liquidity</th><th>buys/sells 24h</th></tr></thead>
+<tbody>{worst_rows}</tbody></table></div>
 {surv_html}
 <h2>Clone pressure: how many coins copy a top Solana ticker</h2>
 <p>CoinGecko lists <b>{cg['coingecko_total_coins']:,}</b> coins; <b>{cg['coingecko_solana_coins']:,}</b> have a Solana address.
 Of the top {cg['top_tokens']} Solana-ecosystem tokens by market cap, <b>{cg['tokens_with_impostors']}</b> share their ticker
 (after Unicode look-alike folding) with at least one other coin — <b>{cg['impostors_total']}</b> namesakes in total.</p>
-<table><thead><tr><th>ticker</th><th>real coin</th><th>namesakes</th><th>examples</th></tr></thead><tbody>{cloned}</tbody></table>
+<div class="tw"><table><thead><tr><th>ticker</th><th>real coin</th><th>namesakes</th><th>examples</th></tr></thead><tbody>{cloned}</tbody></table></div>
 
 <h2>Live impostors in trading pools</h2>
 <p>GeckoTerminal pool search for {live['symbols_checked']} top tickers: <b>{live['impostor_tokens_total']}</b> different tokens
 that are not the real mint trade under the same ticker on Solana right now.</p>
-<table><thead><tr><th>ticker</th><th>impostor tokens in live pools</th><th>real mint</th></tr></thead><tbody>{live_rows}</tbody></table>
+<div class="tw"><table><thead><tr><th>ticker</th><th>impostor tokens in live pools</th><th>real mint</th></tr></thead><tbody>{live_rows}</tbody></table></div>
 
 <h2>Verify it yourself</h2>
 <p>Download the snapshot: <a href="data/latest.json">data/latest.json</a>. It contains every raw answer from CoinGecko,

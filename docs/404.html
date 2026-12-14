@@ -89,6 +89,7 @@ The second button corrupts one byte of the post-quantum signature to show that t
 <div id="pqv" class="pqv"></div>
 <script src="pqverify.js"></script>
 <script>PQVerify.mount(document.getElementById("pqv"), {canonical: "data/latest.canonical.json", signature: "data/latest.sig.json",
+  pinned: "https://raw.githubusercontent.com/MaksimGalatin/longtail-trust-index/main/keys/PUBLIC_KEYS.json", pinnedLabel: "keys/PUBLIC_KEYS.json in the GitHub repository",
   fields: ["taken_at", "new_tokens.tokens_measured", "new_tokens.share_liquidity_under_10k", "clone_pressure_live.impostor_tokens_total"]});</script>
 
 <h2>Method and limits</h2>

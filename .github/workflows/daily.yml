@@ -28,6 +28,8 @@ jobs:
         run: python -X utf8 ci_daily.py survival
       - name: New snapshot
         run: python -X utf8 run.py
+      - name: Top-250 comparison (same authority check on the largest Solana tokens)
+        run: python -X utf8 -m lti.compare && python -X utf8 run.py --site-only
       - name: Verify before publishing
         run: python -X utf8 -m lti.verify data/latest.json && python -m pytest -q
       - name: Commit

@@ -100,6 +100,12 @@ def thread(snap: dict[str, Any], surv: dict[str, Any] | None, url: str) -> list[
         else:
             posts.append(f"The surprise: the pools that died had passed MORE of the usual safety checks than the survivors "
                          f"({dead} vs {alive} trust score). Revoked authorities are now the launchpad default.")
+    if surv:
+        from .extra import by_activity
+        hot = next((x for x in by_activity(snap, surv) if x["group"] == "100+ buys"), None)
+        if hot and hot["pools"] >= 5:
+            posts.append(f"Hype is a warning sign too: {hot['dead']} of {hot['pools']} pools with 100+ buys in their first minutes were dead "
+                         f"{surv['hours_later']:g} h later ({hot['dead_pct']:g}%, 95% CI {hot['ci_low']:g}–{hot['ci_high']:g}%).")
     posts.append(f"{nt['share_liquidity_under_10k']:g}% of new tokens sit under $10k of liquidity; median ${nt['median_liquidity_usd']:,.0f}. "
                  f"{nt['share_token2022']:g}% are Token-2022 mints.")
     if live.get("impostor_tokens_total") is not None:

@@ -59,7 +59,7 @@ A high score is not a guarantee; a low score is a reason to look closer. Tokens 
 
 ## Where pools die, with error bars
 
-The site cuts the survival check by trust score and by launchpad / DEX and shows a Wilson 95 % interval next to every share ([`lti/extra.py`](lti/extra.py)). In the first check (2.6 h after the 14 Dec 15:29 UTC snapshot) the strongest warning sign was a **perfect** score: 11 of the 12 pools that passed all four checks were dead (91.7 %, 95 % CI 64.6–98.5 %), against 10.1 % for pools scoring 75–99. By venue: 8.2 % of pump.fun pools died, 80 % of PumpSwap pools and 5 of 5 Meteora DAMM v2 pools. The groups are small, so read the intervals, not just the points. Every row is downloadable as [`docs/data/tokens.csv`](docs/data/tokens.csv); fields are described in [`DATA.md`](DATA.md). A box on the site looks up any token of the snapshot by mint or name.
+The site cuts the survival check by trust score and by launchpad / DEX and shows a Wilson 95 % interval next to every share ([`lti/extra.py`](lti/extra.py)). In the first check (2.6 h after the 14 Dec 15:29 UTC snapshot) the strongest warning sign was a **perfect** score: 11 of the 12 pools that passed all four checks were dead (91.7 %, 95 % CI 64.6–98.5 %), against 10.1 % for pools scoring 75–99. By venue: 8.2 % of pump.fun pools died, 80 % of PumpSwap pools and 5 of 5 Meteora DAMM v2 pools. Hype is a warning sign too: 12 of the 15 pools with 100+ buys in their first minutes were dead (80 %, CI 54.8–93 %), against 0 of 55 pools with fewer than 15 buys — an untraded pool keeps its liquidity, so that zero means "untouched", not "safe". The groups are small, so read the intervals, not just the points. Every row is downloadable as [`docs/data/tokens.csv`](docs/data/tokens.csv); fields are described in [`DATA.md`](DATA.md). A box on the site looks up any token of the snapshot by mint or name.
 
 ## It keeps measuring by itself
 
@@ -75,7 +75,7 @@ cd longtail-trust-index
 pip install -r requirements.txt               # `cryptography` (>= 50 for ML-DSA) and Pillow for the share card
 python -m lti.verify docs/data/latest.json    # sha256 + Ed25519 + ML-DSA-87; keys must match keys/PUBLIC_KEYS.json
 python run.py                                 # take your own snapshot (about 10–15 min on public rate limits)
-python -m pytest -q                           # 18 offline tests
+python -m pytest -q                           # 19 offline tests
 ```
 
 No API key is needed. `.env.example` lists the optional settings.

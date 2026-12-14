@@ -62,6 +62,15 @@ def by_trust(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, Any]]
     return sorted(_group(_join(snap, surv), b), key=lambda x: order[x["group"]])
 
 
+def by_activity(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, Any]]:
+    """Активность пула в момент снимка (покупки за 24 ч): живой спрос против пустых пулов."""
+    def b(r):
+        n = r.get("buys_24h") or 0
+        return "0–14 buys" if n < 15 else ("15–99 buys" if n < 100 else "100+ buys")
+    order = {"0–14 buys": 0, "15–99 buys": 1, "100+ buys": 2}
+    return sorted(_group(_join(snap, surv), b), key=lambda x: order[x["group"]])
+
+
 def svg_bars(rows: list[dict[str, Any]], title: str) -> str:
     """Горизонтальные столбцы «доля умерших» с полосой доверительного интервала; без внешних библиотек."""
     w, rh, left = 640, 30, 170

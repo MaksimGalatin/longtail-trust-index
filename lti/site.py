@@ -79,7 +79,7 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 <div class="card"><div class="big">{_pct(survival['share_alive'])}</div>still hold ≥ $1,000 of liquidity</div>
 <div class="card"><div class="big">{_e(survival['trust_dead_vs_alive'])}</div>mean trust score: dead vs alive pools</div>
 </div>"""
-        from .extra import by_launchpad, by_trust, svg_bars, wilson
+        from .extra import by_activity, by_launchpad, by_trust, svg_bars, wilson
         lp, tb = by_launchpad(snap, survival), by_trust(snap, survival)
         # кривая смерти: все проверки того же снимка (1, 2.6, 6, 24 ч…), каждая подписана
         import json as _json
@@ -102,7 +102,9 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 {curve_html}
 <h3>Where pools die: by launchpad and DEX</h3>
 <div class="tw"><table><thead><tr><th>launchpad / DEX</th><th>pools</th><th>dead</th><th>share dead (95% CI)</th></tr></thead><tbody>{rows_lp}</tbody></table></div>
-<div class="charts">{svg_bars(tb, "Share dead by trust score")}{svg_bars(lp, "Share dead by launchpad / DEX")}</div>
+<h3>Hype before the pull: by number of buys</h3>
+<p class="small mute">Buys in the snapshot (24 h counter of a pool that is minutes old). A pool nobody trades keeps its liquidity, so "0 dead" there means "untouched", not "safe".</p>
+<div class="charts">{svg_bars(tb, "Share dead by trust score")}{svg_bars(lp, "Share dead by launchpad / DEX")}{svg_bars(by_activity(snap, survival), "Share dead by buys")}</div>
 """
     sig = snap["signature"]
     share = _share(snap, survival)

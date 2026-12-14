@@ -45,3 +45,9 @@ def test_checkpoint_logic_picks_the_right_point(monkeypatch, tmp_path):
     assert C.checkpoint_due() is not None                       # 6.5 h: точка 6 h ещё не снята
     (surv / "S_after_6.5h.json").write_text(json.dumps({"hours_later": 6.5}), encoding="utf-8")
     assert C.checkpoint_due() is None                           # снята — повторно не снимаем
+
+
+def test_activity_cut_adds_up():
+    from lti.extra import by_activity
+    cut = by_activity(SNAP, SURV)
+    assert sum(x["pools"] for x in cut) == len(SURV["rows"])

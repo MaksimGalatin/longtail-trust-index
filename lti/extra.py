@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: MIT
+"""Разрезы и точность: выживаемость по площадкам запуска и по корзинам оценки, доверительные интервалы Уилсона,
+простые SVG-графики и выгрузка CSV. Всё считается из подписанного снимка и подписанной проверки выживаемости."""
+from __future__ import annotations
+
+import csv
+import io
+import math
+from typing import Any
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95 % доверительный интервал доли k/n (Уилсон): честная погрешность на малых выборках."""
+    if n == 0:
+        return (0.0, 0.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (round(100 * max(0.0, c - h), 1), round(100 * min(1.0, c + h), 1))
+
+
+def _join(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, Any]]:
+    by_pool = {r["pool"]: r for r in snap["new_token_rows"]}
+    return [{**by_pool[s["pool"]], **s} for s in surv["rows"] if s["pool"] in by_pool]
+
+
+def _group(rows: list[dict[str, Any]], key) -> list[dict[str, Any]]:
+    g: dict[str, list] = {}
+    for r in rows:
+        g.setdefault(key(r), []).append(r)
+    out = []
+    for k, rs in g.items():
+        n, dead = len(rs), sum(1 for r in rs if r.get("dead"))
+        lo, hi = wilson(dead, n)
+        out.append({"group": k, "pools": n, "dead": dead, "dead_pct": round(100 * dead / n, 1), "ci_low": lo, "ci_high": hi})
+    return sorted(out, key=lambda x: -x["pools"])
+
+
+def by_launchpad(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, Any]]:
+    return _group(_join(snap, surv), lambda r: r.get("dex") or "unknown")
+
+
+def by_trust(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, Any]]:
+    def b(r):
+        t = r.get("trust") or 0
+        return "100" if t >= 100 else ("75–99" if t >= 75 else ("50–74" if t >= 50 else "0–49"))
+    order = {"100": 0, "75–99": 1, "50–74": 2, "0–49": 3}
+    return sorted(_group(_join(snap, surv), b), key=lambda x: order[x["group"]])
+
+
+def svg_bars(rows: list[dict[str, Any]], title: str) -> str:
+    """Горизонтальные столбцы «доля умерших» с полосой доверительного интервала; без внешних библиотек."""
+    w, rh, left = 640, 30, 170
+    h = 40 + rh * len(rows)
+    sx = (w - left - 60) / 100
+    parts = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{title}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">',
+             f'<text x="0" y="18" fill="currentColor" font-size="14" font-weight="600">{title}</text>']
+    for i, r in enumerate(rows):
+        y = 34 + i * rh
+        parts.append(f'<text x="0" y="{y + 15}" fill="currentColor" font-size="13">{r["group"]} ({r["pools"]})</text>')
+        parts.append(f'<rect x="{left}" y="{y + 4}" width="{r["dead_pct"] * sx:.1f}" height="14" fill="#f85149" rx="3"/>')
+        parts.append(f'<line x1="{left + r["ci_low"] * sx:.1f}" x2="{left + r["ci_high"] * sx:.1f}" y1="{y + 11}" y2="{y + 11}" stroke="currentColor" stroke-width="2"/>')
+        parts.append(f'<text x="{left + max(r["dead_pct"], r["ci_high"]) * sx + 6:.1f}" y="{y + 15}" fill="currentColor" font-size="12">{r["dead_pct"]:g}%</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def tokens_csv(snap: dict[str, Any], surv: dict[str, Any] | None) -> str:
+    dead = {s["pool"]: s for s in (surv or {}).get("rows", [])}
+    cols = ["mint", "name", "dex", "pool", "created", "trust", "mint_authority", "freeze_authority", "reserve_usd",
+            "fdv_usd", "volume_24h_usd", "buys_24h", "sells_24h", "program", "dead_after_survival_check"]
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(cols)
+    for r in snap["new_token_rows"]:
+        s = dead.get(r["pool"])
+        w.writerow([r.get(c) for c in cols[:-1]] + [("" if s is None else bool(s.get("dead")))])
+    return buf.getvalue()

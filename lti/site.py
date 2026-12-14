@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 CSS = """
+.callout{border-left:4px solid #f85149;padding:10px 14px;background:rgba(248,81,73,.08)}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:14px 0}
 .thr{margin:8px 0 18px}.thr summary{cursor:pointer;font-weight:600}.thr .post{border-left:3px solid #2b3a4d;padding:6px 12px;margin:8px 0}
 .pqv button{cursor:pointer;margin:6px 8px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;background:#121821;color:inherit;font:inherit;font-weight:600}.pqv-out{margin-top:10px}.pqv-verdict.ok{color:#3fb950;font-weight:700}.pqv-verdict.bad{color:#f85149;font-weight:700}.pqv-note{opacity:.75;font-size:.9em}
 .share{display:inline-block;margin:6px 10px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;text-decoration:none;font-weight:600}
@@ -78,6 +79,19 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 <div class="card"><div class="big">{_pct(survival['share_alive'])}</div>still hold ≥ $1,000 of liquidity</div>
 <div class="card"><div class="big">{_e(survival['trust_dead_vs_alive'])}</div>mean trust score: dead vs alive pools</div>
 </div>"""
+        from .extra import by_launchpad, by_trust, svg_bars, wilson
+        lp, tb = by_launchpad(snap, survival), by_trust(snap, survival)
+        k = sum(1 for r in survival["rows"] if r.get("dead"))
+        lo, hi = wilson(k, len(survival["rows"]))
+        top = next((x for x in tb if x["group"] == "100"), None)
+        rows_lp = "".join(f"<tr><td>{_e(x['group'])}</td><td>{x['pools']}</td><td>{x['dead']}</td><td><b>{x['dead_pct']:g}%</b> <span class='mute small'>({x['ci_low']:g}–{x['ci_high']:g}%)</span></td></tr>" for x in lp)
+        surv_html += f"""
+<p>Share dead: <b>{survival['share_dead']:g}%</b>, 95% confidence interval <b>{lo:g}–{hi:g}%</b> (Wilson). Intervals are shown next to every share below, because some groups are small.</p>
+{"" if not top else f"<p class='callout'><b>A perfect score was the strongest warning sign.</b> {top['dead']} of the {top['pools']} pools that passed all four checks (trust 100) were dead {survival['hours_later']:g} hours later — {top['dead_pct']:g}% ({top['ci_low']:g}–{top['ci_high']:g}%), against {next((x['dead_pct'] for x in tb if x['group'] == '75–99'), 0):g}% for pools scoring 75–99. Revoked authorities plus $10k of liquidity is exactly what a fresh rug looks like before the liquidity is pulled.</p>"}
+<h3>Where pools die: by launchpad and DEX</h3>
+<div class="tw"><table><thead><tr><th>launchpad / DEX</th><th>pools</th><th>dead</th><th>share dead (95% CI)</th></tr></thead><tbody>{rows_lp}</tbody></table></div>
+<div class="charts">{svg_bars(tb, "Share dead by trust score")}{svg_bars(lp, "Share dead by launchpad / DEX")}</div>
+"""
     sig = snap["signature"]
     share = _share(snap, survival)
     posts = _thread(snap, survival, SITE)
@@ -151,6 +165,16 @@ python run.py                                 # take your own snapshot</code></p
 SHA-256 and Ed25519 with the browser's built-in WebCrypto, ML-DSA-87 (FIPS 204) with the open
 <a href="https://github.com/paulmillr/noble-post-quantum">@noble/post-quantum</a> library. Our server takes no part in the check.
 The second button corrupts one byte of the post-quantum signature to show that the snapshot is then rejected.</p>
+<h2>Look up one token</h2>
+<p>Paste a mint address or a name from this snapshot: <input id="q" type="text" placeholder="mint or name" style="width:min(520px,100%);padding:8px" aria-label="mint or name">
+<span id="qr" class="small"></span></p>
+<script>
+fetch("data/latest.json").then(r=>r.json()).then(s=>{{const rows=s.new_token_rows,el=document.getElementById("q"),out=document.getElementById("qr");
+el.oninput=()=>{{const v=el.value.trim().toLowerCase();if(v.length<3){{out.textContent="";return;}}
+const r=rows.find(x=>x.mint.toLowerCase()===v)||rows.find(x=>(x.name||"").toLowerCase().includes(v));
+out.textContent=r?(r.name+" · trust "+r.trust+"/100 · mint authority "+(r.mint_authority?"ACTIVE":"revoked")+" · freeze "+(r.freeze_authority?"ACTIVE":"revoked")+" · liquidity $"+Math.round(r.reserve_usd||0).toLocaleString()+" · "+r.dex):"not in this snapshot";}};}});
+</script>
+<p>All rows as CSV: <a href="data/tokens.csv">data/tokens.csv</a> (one line per token, with the survival result) · field reference: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/DATA.md">DATA.md</a>.</p>
 <div id="pqv" class="pqv"></div>
 <script src="pqverify.js"></script>
 <script>PQVerify.mount(document.getElementById("pqv"), {{canonical: "data/latest.canonical.json", signature: "data/latest.sig.json",
@@ -171,6 +195,8 @@ CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/
 """
     (out / "index.html").write_text(page, encoding="utf-8")
     (out / "data" / "latest.json").write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
+    from .extra import tokens_csv
+    (out / "data" / "tokens.csv").write_text(tokens_csv(snap, survival), encoding="utf-8")
     # подписанные байты и подпись отдельно — их проверяет браузер читателя (static/pqverify.js)
     from .sign import canonical as _canonical
     (out / "data" / "latest.canonical.json").write_bytes(_canonical(snap))

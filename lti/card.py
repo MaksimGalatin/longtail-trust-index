@@ -29,7 +29,12 @@ def headline(snap: dict[str, Any], surv: dict[str, Any] | None) -> list[tuple[st
     if surv:
         dead, alive = (x.strip() for x in str(surv["trust_dead_vs_alive"]).split("vs"))
         rows.append((f"{surv['share_dead']:g}%", f"of {surv['pools_checked']} new Solana pools were dead {surv['hours_later']:g} hours later"))
-        rows.append((f"{dead} vs {alive}", "trust score of the pools that died vs those still alive: the usual checks did not see it coming"))
+        from .extra import by_trust
+        top = next((x for x in by_trust(snap, surv) if x["group"] == "100"), None)
+        if top and top["pools"] >= 5:
+            rows.append((f"{top['dead']} of {top['pools']}", "pools with a PERFECT safety score were dead hours later: the usual checks did not see it coming"))
+        else:
+            rows.append((f"{dead} vs {alive}", "trust score of the pools that died vs those still alive: the usual checks did not see it coming"))
     rows.append((f"{nt['share_liquidity_under_10k']:g}%", f"of {nt['tokens_measured']} new tokens sit under $10k of liquidity"))
     if live.get("symbols_with_impostors") is not None:
         rows.append((f"{live['impostor_tokens_total']}", f"impostor tokens trade under {live['symbols_with_impostors']} of the top Solana tickers"))
@@ -87,8 +92,14 @@ def thread(snap: dict[str, Any], surv: dict[str, Any] | None, url: str) -> list[
         dead, alive = (x.strip() for x in str(surv["trust_dead_vs_alive"]).split("vs"))
         posts.append(f"{surv['share_dead']:g}% of {surv['pools_checked']} new pools were dead {surv['hours_later']:g} hours later "
                      f"(lost ≥90% of liquidity or fell under $100). Only {surv['share_alive']:g}% still held $1,000+.")
-        posts.append(f"The surprise: the pools that died had passed MORE of the usual safety checks than the survivors "
-                     f"({dead} vs {alive} trust score). Revoked authorities are now the launchpad default, so they no longer separate good from bad.")
+        from .extra import by_trust
+        top = next((x for x in by_trust(snap, surv) if x["group"] == "100"), None)
+        if top and top["pools"] >= 5:
+            posts.append(f"The surprise: {top['dead']} of the {top['pools']} pools with a PERFECT safety score (all four checks passed) were dead "
+                         f"{surv['hours_later']:g} h later. Revoked authorities + $10k liquidity is exactly what a fresh rug looks like.")
+        else:
+            posts.append(f"The surprise: the pools that died had passed MORE of the usual safety checks than the survivors "
+                         f"({dead} vs {alive} trust score). Revoked authorities are now the launchpad default.")
     posts.append(f"{nt['share_liquidity_under_10k']:g}% of new tokens sit under $10k of liquidity; median ${nt['median_liquidity_usd']:,.0f}. "
                  f"{nt['share_token2022']:g}% are Token-2022 mints.")
     if live.get("impostor_tokens_total") is not None:

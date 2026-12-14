@@ -98,7 +98,7 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
         if pts:
             rows_c = "".join(f"<tr><td>{d['hours_later']:g} h</td><td>{d['pools_checked']}</td><td><b>{d['share_dead']:g}%</b></td><td>{d['share_alive']:g}%</td><td class='small mute'>{_e(d['checked_at'][:16].replace('T', ' '))} UTC</td></tr>" for d in pts)
             curve_html = f"""<h3>Death curve of one snapshot</h3>
-<p class="small mute">The same pools re-read at fixed points after the snapshot (GitHub Actions adds the 1 h, 6 h and 24 h points by itself). Each point is a signed file in <code>data/survival/</code>.</p>
+<p class="small mute">The same pools re-read after the snapshot; each point is a signed file in <code>data/survival/</code>.</p>
 <div class="tw"><table><thead><tr><th>after</th><th>pools</th><th>dead</th><th>still ≥ $1,000</th><th>checked</th></tr></thead><tbody>{rows_c}</tbody></table></div>"""
         k = sum(1 for r in survival["rows"] if r.get("dead"))
         lo, hi = wilson(k, len(survival["rows"]))

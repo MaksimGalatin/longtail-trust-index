@@ -24,6 +24,8 @@ Live site: https://maksimgalatin.github.io/longtail-trust-index/
 | CoinGecko coins / with a Solana address | **20,827 / 6,878** |
 | top 250 Solana tokens whose ticker is copied | **37 (58 namesakes)** |
 | impostor tokens in live pools, 24 top tickers | **142** |
+| pools dead after 2.6 h | **18.9% of 111** |
+| mean trust: dead vs alive | **88.1 vs 75.7** |
 
 Signature: `ed25519+ML-DSA-87`, sha256 `e42b938894c08f44…` · Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)
 <!-- RESULTS:END -->

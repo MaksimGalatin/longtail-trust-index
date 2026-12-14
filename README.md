@@ -63,6 +63,8 @@ The site cuts the survival check by trust score and by launchpad / DEX and shows
 
 ## It keeps measuring by itself
 
+A second workflow, [`.github/workflows/checkpoints.yml`](.github/workflows/checkpoints.yml), runs hourly and re-reads the pools of the latest snapshot at **1 h, 6 h and 24 h**: the site shows the resulting death curve, one signed file per point.
+
 [`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs once a day: it re-reads the pools of the previous snapshot once it is 20+ hours old (the 24-hour survival check, [`ci_daily.py`](ci_daily.py)), takes a new snapshot, verifies the signature and the tests, and commits the signed files; the site rebuilds from them. It signs with the same keys as [`keys/PUBLIC_KEYS.json`](keys/PUBLIC_KEYS.json) (seed in a repository secret). Public APIs only, no keys, no cost.
 
 ## Verify and reproduce
@@ -73,7 +75,7 @@ cd longtail-trust-index
 pip install -r requirements.txt               # `cryptography` (>= 50 for ML-DSA) and Pillow for the share card
 python -m lti.verify docs/data/latest.json    # sha256 + Ed25519 + ML-DSA-87; keys must match keys/PUBLIC_KEYS.json
 python run.py                                 # take your own snapshot (about 10–15 min on public rate limits)
-python -m pytest -q                           # 17 offline tests
+python -m pytest -q                           # 18 offline tests
 ```
 
 No API key is needed. `.env.example` lists the optional settings.

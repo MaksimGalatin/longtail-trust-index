@@ -1,0 +1,34 @@
+# Каждый час: если для последнего снимка пора точка кривой (1 ч, 6 ч, 24 ч) — перечитать те же пулы, подписать, закоммитить.
+# Частота: до 24 запусков в сутки, реальная работа — 3 раза на снимок. Цена: 0 (публичный репозиторий, открытые API).
+name: survival-checkpoints
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-snapshot
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Signing key
+        env:
+          SEED: ${{ secrets.LTI_SIGNING_SEED_HEX }}
+        run: python -c "import os,pathlib; p=pathlib.Path.home()/'.lti'; p.mkdir(exist_ok=True); (p/'signing_seed').write_bytes(bytes.fromhex(os.environ['SEED']))"
+      - name: Survival checkpoint if due
+        run: python -X utf8 ci_daily.py checkpoint
+      - name: Rebuild site and commit
+        run: |
+          python -X utf8 run.py --site-only
+          git config user.name "Maksim Galatin"
+          git config user.email "codeofdigitaleternity@gmail.com"
+          git add data docs README.md
+          git diff --cached --quiet || (git commit -m "survival checkpoint $(date -u +%Y-%m-%dT%H:%MZ)" && git pull --rebase && git push)

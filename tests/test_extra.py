@@ -32,3 +32,16 @@ def test_csv_has_one_row_per_token():
 def test_cuts_follow_the_snapshot_the_survival_check_belongs_to():
     newer = {**SNAP, "new_token_rows": [{**r, "pool": "other_" + r["pool"]} for r in SNAP["new_token_rows"]]}
     assert sum(x["pools"] for x in by_trust(newer, SURV)) == len(SURV["rows"])
+
+
+def test_checkpoint_logic_picks_the_right_point(monkeypatch, tmp_path):
+    import ci_daily as C
+    import datetime as dt
+    snaps = tmp_path / "data" / "snapshots"; surv = tmp_path / "data" / "survival"
+    snaps.mkdir(parents=True); surv.mkdir(parents=True)
+    taken = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=6.5)).isoformat()
+    (snaps / "S.json").write_text(json.dumps({"taken_at": taken}), encoding="utf-8")
+    monkeypatch.setattr(C, "ROOT", tmp_path)
+    assert C.checkpoint_due() is not None                       # 6.5 h: точка 6 h ещё не снята
+    (surv / "S_after_6.5h.json").write_text(json.dumps({"hours_later": 6.5}), encoding="utf-8")
+    assert C.checkpoint_due() is None                           # снята — повторно не снимаем

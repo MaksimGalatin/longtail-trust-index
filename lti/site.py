@@ -81,6 +81,17 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 </div>"""
         from .extra import by_launchpad, by_trust, svg_bars, wilson
         lp, tb = by_launchpad(snap, survival), by_trust(snap, survival)
+        # кривая смерти: все проверки того же снимка (1, 2.6, 6, 24 ч…), каждая подписана
+        import json as _json
+        sv_dir = Path(__file__).resolve().parents[1] / "data" / "survival"
+        pts = sorted((_json.loads(p.read_text(encoding="utf-8")) for p in sv_dir.glob(Path(survival["snapshot"]).stem + "_after_*.json")),
+                     key=lambda d: d["hours_later"])
+        curve_html = ""
+        if pts:
+            rows_c = "".join(f"<tr><td>{d['hours_later']:g} h</td><td>{d['pools_checked']}</td><td><b>{d['share_dead']:g}%</b></td><td>{d['share_alive']:g}%</td><td class='small mute'>{_e(d['checked_at'][:16].replace('T', ' '))} UTC</td></tr>" for d in pts)
+            curve_html = f"""<h3>Death curve of one snapshot</h3>
+<p class="small mute">The same pools re-read at fixed points after the snapshot (GitHub Actions adds the 1 h, 6 h and 24 h points by itself). Each point is a signed file in <code>data/survival/</code>.</p>
+<div class="tw"><table><thead><tr><th>after</th><th>pools</th><th>dead</th><th>still ≥ $1,000</th><th>checked</th></tr></thead><tbody>{rows_c}</tbody></table></div>"""
         k = sum(1 for r in survival["rows"] if r.get("dead"))
         lo, hi = wilson(k, len(survival["rows"]))
         top = next((x for x in tb if x["group"] == "100"), None)
@@ -88,6 +99,7 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
         surv_html += f"""
 <p>Share dead: <b>{survival['share_dead']:g}%</b>, 95% confidence interval <b>{lo:g}–{hi:g}%</b> (Wilson). Intervals are shown next to every share below, because some groups are small.</p>
 {"" if not top else f"<p class='callout'><b>A perfect score was the strongest warning sign.</b> {top['dead']} of the {top['pools']} pools that passed all four checks (trust 100) were dead {survival['hours_later']:g} hours later — {top['dead_pct']:g}% ({top['ci_low']:g}–{top['ci_high']:g}%), against {next((x['dead_pct'] for x in tb if x['group'] == '75–99'), 0):g}% for pools scoring 75–99. Revoked authorities plus $10k of liquidity is exactly what a fresh rug looks like before the liquidity is pulled.</p>"}
+{curve_html}
 <h3>Where pools die: by launchpad and DEX</h3>
 <div class="tw"><table><thead><tr><th>launchpad / DEX</th><th>pools</th><th>dead</th><th>share dead (95% CI)</th></tr></thead><tbody>{rows_lp}</tbody></table></div>
 <div class="charts">{svg_bars(tb, "Share dead by trust score")}{svg_bars(lp, "Share dead by launchpad / DEX")}</div>

@@ -75,3 +75,25 @@ def render(snap: dict[str, Any], surv: dict[str, Any] | None, out: Path) -> Path
            font=_font(19), fill=MUT)
     im.save(out, optimize=True)
     return out
+
+
+def thread(snap: dict[str, Any], surv: dict[str, Any] | None, url: str) -> list[str]:
+    """Тред для X из тех же чисел: каждый пост ≤ 280 знаков, ссылка и подпись данных в последнем."""
+    nt, live = snap["new_tokens"], snap.get("clone_pressure_live") or {}
+    cg = snap.get("clone_pressure_coingecko") or {}
+    posts = [f"How safe is the newest corner of Solana? I measured {nt['tokens_measured']} brand-new tokens "
+             f"({snap['taken_at'][:16].replace('T', ' ')} UTC) with four checks anyone can repeat. A thread 🧵"]
+    if surv:
+        dead, alive = (x.strip() for x in str(surv["trust_dead_vs_alive"]).split("vs"))
+        posts.append(f"{surv['share_dead']:g}% of {surv['pools_checked']} new pools were dead {surv['hours_later']:g} hours later "
+                     f"(lost ≥90% of liquidity or fell under $100). Only {surv['share_alive']:g}% still held $1,000+.")
+        posts.append(f"The surprise: the pools that died had passed MORE of the usual safety checks than the survivors "
+                     f"({dead} vs {alive} trust score). Revoked authorities are now the launchpad default, so they no longer separate good from bad.")
+    posts.append(f"{nt['share_liquidity_under_10k']:g}% of new tokens sit under $10k of liquidity; median ${nt['median_liquidity_usd']:,.0f}. "
+                 f"{nt['share_token2022']:g}% are Token-2022 mints.")
+    if live.get("impostor_tokens_total") is not None:
+        posts.append(f"Clone pressure: {live['impostor_tokens_total']} impostor tokens trade in live pools under "
+                     f"{live.get('symbols_with_impostors', '?')} of the top Solana tickers. Check the mint, not the ticker.")
+    posts.append(f"Every raw answer is published and the snapshot is signed (Ed25519 + ML-DSA-87): verify it in your browser. "
+                 f"{url} Data by @coingecko_api & GeckoTerminal.")
+    return [p if len(p) <= 280 else p[:277] + "…" for p in posts]

@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 CSS = """
+.thr{margin:8px 0 18px}.thr summary{cursor:pointer;font-weight:600}.thr .post{border-left:3px solid #2b3a4d;padding:6px 12px;margin:8px 0}
 .pqv button{cursor:pointer;margin:6px 8px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;background:#121821;color:inherit;font:inherit;font-weight:600}.pqv-out{margin-top:10px}.pqv-verdict.ok{color:#3fb950;font-weight:700}.pqv-verdict.bad{color:#f85149;font-weight:700}.pqv-note{opacity:.75;font-size:.9em}
 .share{display:inline-block;margin:6px 10px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;text-decoration:none;font-weight:600}
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mute:#9da7b3;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--acc:#58a6ff}
@@ -28,7 +29,7 @@ footer{margin-top:48px;color:var(--mute);font-size:.9rem}
 
 from urllib.parse import quote
 SITE = "https://maksimgalatin.github.io/longtail-trust-index/"
-from .card import render as _card, share_text as _share
+from .card import render as _card, share_text as _share, thread as _thread
 
 def _e(x: Any) -> str:
     return html.escape(str(x))
@@ -79,6 +80,7 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 </div>"""
     sig = snap["signature"]
     share = _share(snap, survival)
+    posts = _thread(snap, survival, SITE)
     _card(snap, survival, out / "card.png")
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -92,6 +94,10 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 <h1>Long-Tail Trust Index — Solana</h1>
 <p><a class="share" href="https://x.com/intent/tweet?text={quote(share)}&amp;url={quote(SITE)}">Share these numbers on X</a>
 <a class="share" href="card.png">Download the summary card</a></p>
+<details class="thr"><summary>Ready-made X thread from these numbers ({len(posts)} posts)</summary>
+{"".join(f'<p class="post">{_e(x)}</p>' for x in posts)}
+<button type="button" class="share" onclick="navigator.clipboard.writeText(document.getElementById('thr-raw').value).then(()=>this.textContent='Copied')">Copy the thread</button>
+<textarea id="thr-raw" hidden>{_e((chr(10) * 2).join(posts))}</textarea></details>
 <p>How safe is the newest corner of Solana? Every new token in the snapshot gets four plain checks anyone can repeat:
 mint authority revoked, freeze authority revoked, at least $10,000 of liquidity, and sells seen when there were buys.
 The index is the share of checks passed. The whole snapshot is signed, so the numbers cannot be changed afterwards.</p>

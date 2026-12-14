@@ -49,7 +49,7 @@ def run(path: str) -> dict:
            "share_dead": round(100 * len(dead) / len(out), 1) if out else None,
            "share_alive": round(100 * len(alive) / len(out), 1) if out else None,
            "trust_dead_vs_alive": f"{mean(dead)} vs {mean(alive)}",
-           "data_attribution": "Data by CoinGecko (GeckoTerminal)", "rows": out}
+           "data_attribution": "On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)", "rows": out}
     res["signature"] = sign(res)
     d = ROOT / "data" / "survival"; d.mkdir(parents=True, exist_ok=True)
     (d / f"{Path(path).stem}_after_{res['hours_later']}h.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")

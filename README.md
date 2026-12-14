@@ -4,7 +4,7 @@
 
 Every snapshot takes the newest Solana pools from GeckoTerminal, reads each base token's mint account from Solana RPC, and scores it with four plain checks anyone can repeat. It also measures **clone pressure**: how many coins copy the tickers of the top Solana tokens, in CoinGecko's catalogue and in live trading pools. Every snapshot is saved with all raw answers and signed with **Ed25519 + ML-DSA-87** (post-quantum), so the published numbers cannot be quietly changed later.
 
-**Data by CoinGecko** (CoinGecko API and GeckoTerminal) · Solana JSON-RPC · MIT
+Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com) · Solana JSON-RPC · MIT
 
 Live site: https://maksimgalatin.github.io/longtail-trust-index/
 
@@ -25,7 +25,7 @@ Live site: https://maksimgalatin.github.io/longtail-trust-index/
 | top 250 Solana tokens whose ticker is copied | **37 (58 namesakes)** |
 | impostor tokens in live pools, 24 top tickers | **142** |
 
-Signature: `ed25519+ML-DSA-87`, sha256 `4d5fc00fbe7de75f…` · Data by CoinGecko
+Signature: `ed25519+ML-DSA-87`, sha256 `e42b938894c08f44…` · Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)
 <!-- RESULTS:END -->
 
 ## The four checks (trust score = share passed, 0–100)
@@ -42,7 +42,7 @@ A high score is not a guarantee; a low score is a reason to look closer. Tokens 
 - `GET /coins/list?include_platform=true` — every CoinGecko coin with its Solana address; used to count namesakes of top tickers.
 - `GET /coins/markets?category=solana-ecosystem` — the top Solana-ecosystem tokens by market cap; these are the tickers we protect.
 - GeckoTerminal (CoinGecko onchain): `networks/solana/new_pools` — the newest pools with liquidity, FDV, volume and 24 h buys/sells; `search/pools?network=solana` — live pools trading under a top ticker; `networks/solana/pools/multi` — the same pools read again for the survival check.
-- Every page and every snapshot carries "Data by CoinGecko (CoinGecko API and GeckoTerminal)".
+- Every page shows Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com) next to the data, and every snapshot carries the same attribution.
 
 ## How Solana is used
 

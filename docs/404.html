@@ -16,7 +16,7 @@ code{background:#1f2630;padding:.1em .35em;border-radius:4px;font-size:.9em}.pil
 .p0{background:#3d1416;color:#ffa198}.p50{background:#3a2a0b;color:#f2cc60}.p100{background:#12301a;color:#7ee787}
 footer{margin-top:48px;color:var(--mute);font-size:.9rem}
 </style></head><body><main>
-<p class="mute small">Snapshot taken 2026-12-14T15:29:16+00:00 · Data by CoinGecko (CoinGecko API and GeckoTerminal)</p>
+<p class="mute small">Snapshot taken 2026-12-14T15:29:16+00:00 · Data provided by <a href="https://www.coingecko.com">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a></p>
 <h1>Long-Tail Trust Index — Solana</h1>
 <p>How safe is the newest corner of Solana? Every new token in the snapshot gets four plain checks anyone can repeat:
 mint authority revoked, freeze authority revoked, at least $10,000 of liquidity, and sells seen when there were buys.
@@ -61,7 +61,7 @@ that are not the real mint trade under the same ticker on Solana right now.</p>
 <h2>Verify it yourself</h2>
 <p>Download the snapshot: <a href="data/latest.json">data/latest.json</a>. It contains every raw answer from CoinGecko,
 GeckoTerminal and Solana RPC, the computed numbers and a hybrid signature: <b>ed25519+ML-DSA-87</b>,
-sha256 <code>4d5fc00fbe7de75f…</code>.</p>
+sha256 <code>e42b938894c08f44…</code>.</p>
 <pre><code>git clone https://github.com/MaksimGalatin/longtail-trust-index
 cd longtail-trust-index && pip install -r requirements.txt
 python -m lti.verify docs/data/latest.json   # both Ed25519 and ML-DSA-87 must verify
@@ -75,6 +75,6 @@ python run.py                                 # take your own snapshot</code></p
 <li>Ticker folding maps look-alikes (Cyrillic, Greek, zero-for-O, full-width) to one skeleton before comparing.</li>
 <li>Public endpoints have rate limits; tokens whose data did not arrive are left out, never guessed.</li>
 </ul>
-<footer>Data by CoinGecko (CoinGecko API and GeckoTerminal) · Solana JSON-RPC · Built by Maksim Galatin (CODE Eternal LLC) for the
+<footer>Data provided by <a href="https://www.coingecko.com">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a> · Solana JSON-RPC · Built by Maksim Galatin (CODE Eternal LLC) for the
 CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/MaksimGalatin/longtail-trust-index">source (MIT)</a></footer>
 </main></body></html>

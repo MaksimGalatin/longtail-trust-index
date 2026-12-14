@@ -77,7 +77,7 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 <title>Long-Tail Trust Index — Solana</title>
 <meta name="description" content="How safe are freshly listed Solana tokens? A signed, reproducible index built on CoinGecko, GeckoTerminal and Solana RPC.">
 <style>{CSS}</style></head><body><main>
-<p class="mute small">Snapshot taken {_e(snap['taken_at'])} · {_e(snap['data_attribution'])}</p>
+<p class="mute small">Snapshot taken {_e(snap['taken_at'])} · Data provided by <a href="https://www.coingecko.com">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a></p>
 <h1>Long-Tail Trust Index — Solana</h1>
 <p>How safe is the newest corner of Solana? Every new token in the snapshot gets four plain checks anyone can repeat:
 mint authority revoked, freeze authority revoked, at least $10,000 of liquidity, and sells seen when there were buys.
@@ -136,7 +136,7 @@ python run.py                                 # take your own snapshot</code></p
 <li>Ticker folding maps look-alikes (Cyrillic, Greek, zero-for-O, full-width) to one skeleton before comparing.</li>
 <li>Public endpoints have rate limits; tokens whose data did not arrive are left out, never guessed.</li>
 </ul>
-<footer>{_e(snap['data_attribution'])} · Solana JSON-RPC · Built by Maksim Galatin (CODE Eternal LLC) for the
+<footer>Data provided by <a href="https://www.coingecko.com">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a> · Solana JSON-RPC · Built by Maksim Galatin (CODE Eternal LLC) for the
 CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/MaksimGalatin/longtail-trust-index">source (MIT)</a></footer>
 </main></body></html>
 """

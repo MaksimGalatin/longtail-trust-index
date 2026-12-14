@@ -101,5 +101,5 @@ def test_site_builds_from_snapshot(tmp_path, monkeypatch):
             "clone_pressure_live": {"symbols_checked": 0, "impostor_tokens_total": 0, "by_symbol": []}}
     snap["signature"] = S.sign(snap)
     page = build_site(snap, None, tmp_path / "site").read_text(encoding="utf-8")
-    assert "Data by CoinGecko" in page and "Long-Tail Trust Index" in page
+    assert "Data provided by" in page and "https://www.coingecko.com" in page and "https://www.geckoterminal.com" in page and "Long-Tail Trust Index" in page
     assert json.loads((tmp_path / "site" / "data" / "latest.json").read_text(encoding="utf-8"))["signature"]

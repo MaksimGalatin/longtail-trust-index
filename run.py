@@ -50,7 +50,7 @@ def snapshot(pages: int, symbols: int) -> dict:
         "version": 1,
         "taken_at": started.isoformat(),
         "finished_at": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
-        "data_attribution": "Data by CoinGecko (CoinGecko API and GeckoTerminal)",
+        "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)",
         "sources": {
             "coingecko": ["/coins/list?include_platform=true", "/coins/markets?category=solana-ecosystem"],
             "geckoterminal": ["/networks/solana/new_pools", "/search/pools?network=solana"],
@@ -91,7 +91,7 @@ def fill_readme(s: dict, surv: dict | None) -> None:
         rows += [(f"pools dead after {surv['hours_later']} h", f"{surv['share_dead']}% of {surv['pools_checked']}"),
                  ("mean trust: dead vs alive", surv["trust_dead_vs_alive"])]
     block = "## Latest snapshot\n\n| measure | value |\n|---|---|\n" + "".join(f"| {k} | **{v}** |\n" for k, v in rows)
-    block += f"\nSignature: `{s['signature'].get('scheme')}`, sha256 `{s['signature'].get('sha256', '')[:16]}…` · Data by CoinGecko\n"
+    block += f"\nSignature: `{s['signature'].get('scheme')}`, sha256 `{s['signature'].get('sha256', '')[:16]}…` · Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)\n"
     r = ROOT / "README.md"; t = r.read_text(encoding="utf-8")
     a, b = "<!-- RESULTS:START -->", "<!-- RESULTS:END -->"
     r.write_text(t[:t.index(a) + len(a)] + "\n" + block + t[t.index(b):], encoding="utf-8")

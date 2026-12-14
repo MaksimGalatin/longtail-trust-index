@@ -61,6 +61,10 @@ A high score is not a guarantee; a low score is a reason to look closer. Tokens 
 
 The site cuts the survival check by trust score and by launchpad / DEX and shows a Wilson 95 % interval next to every share ([`lti/extra.py`](lti/extra.py)). In the first check (2.6 h after the 14 Dec 15:29 UTC snapshot) the strongest warning sign was a **perfect** score: 11 of the 12 pools that passed all four checks were dead (91.7 %, 95 % CI 64.6–98.5 %), against 10.1 % for pools scoring 75–99. By venue: 8.2 % of pump.fun pools died, 80 % of PumpSwap pools and 5 of 5 Meteora DAMM v2 pools. The groups are small, so read the intervals, not just the points. Every row is downloadable as [`docs/data/tokens.csv`](docs/data/tokens.csv); fields are described in [`DATA.md`](DATA.md). A box on the site looks up any token of the snapshot by mint or name.
 
+## It keeps measuring by itself
+
+[`.github/workflows/daily.yml`](.github/workflows/daily.yml) runs once a day: it re-reads the pools of the previous snapshot once it is 20+ hours old (the 24-hour survival check, [`ci_daily.py`](ci_daily.py)), takes a new snapshot, verifies the signature and the tests, and commits the signed files; the site rebuilds from them. It signs with the same keys as [`keys/PUBLIC_KEYS.json`](keys/PUBLIC_KEYS.json) (seed in a repository secret). Public APIs only, no keys, no cost.
+
 ## Verify and reproduce
 
 ```bash
@@ -69,7 +73,7 @@ cd longtail-trust-index
 pip install -r requirements.txt               # `cryptography` (>= 50 for ML-DSA) and Pillow for the share card
 python -m lti.verify docs/data/latest.json    # sha256 + Ed25519 + ML-DSA-87; keys must match keys/PUBLIC_KEYS.json
 python run.py                                 # take your own snapshot (about 10–15 min on public rate limits)
-python -m pytest -q                           # 16 offline tests
+python -m pytest -q                           # 17 offline tests
 ```
 
 No API key is needed. `.env.example` lists the optional settings.

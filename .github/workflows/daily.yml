@@ -1,0 +1,39 @@
+# Ежедневно: выживаемость пулов вчерашнего снимка (~24 ч), затем новый подписанный снимок; результат коммитится в репозиторий,
+# сайт (Pages из /docs) обновляется сам. Частота: 1 раз в сутки. Цена: 0 — публичный репозиторий, открытые API без ключей.
+# Подпись: сид из секрета LTI_SIGNING_SEED_HEX — те же ключи, что в keys/PUBLIC_KEYS.json.
+name: daily-snapshot
+on:
+  schedule:
+    - cron: "30 17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-snapshot
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Signing key
+        env:
+          SEED: ${{ secrets.LTI_SIGNING_SEED_HEX }}
+        run: python -c "import os,pathlib; p=pathlib.Path.home()/'.lti'; p.mkdir(exist_ok=True); (p/'signing_seed').write_bytes(bytes.fromhex(os.environ['SEED']))"
+      - name: Survival of the previous snapshot (once, when it is 20+ hours old)
+        run: python -X utf8 ci_daily.py survival
+      - name: New snapshot
+        run: python -X utf8 run.py
+      - name: Verify before publishing
+        run: python -X utf8 -m lti.verify data/latest.json && python -m pytest -q
+      - name: Commit
+        run: |
+          git config user.name "Maksim Galatin"
+          git config user.email "codeofdigitaleternity@gmail.com"
+          git add data docs README.md keys
+          git diff --cached --quiet || git commit -m "daily snapshot $(date -u +%Y-%m-%dT%H:%MZ) and survival check"
+          git push

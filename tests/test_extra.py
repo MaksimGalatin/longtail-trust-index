@@ -27,3 +27,8 @@ def test_cuts_add_up_to_the_signed_survival_total():
 def test_csv_has_one_row_per_token():
     rows = list(csv.DictReader(io.StringIO(tokens_csv(SNAP, SURV))))
     assert len(rows) == len(SNAP["new_token_rows"]) and rows[0]["mint"] == SNAP["new_token_rows"][0]["mint"]
+
+
+def test_cuts_follow_the_snapshot_the_survival_check_belongs_to():
+    newer = {**SNAP, "new_token_rows": [{**r, "pool": "other_" + r["pool"]} for r in SNAP["new_token_rows"]]}
+    assert sum(x["pools"] for x in by_trust(newer, SURV)) == len(SURV["rows"])

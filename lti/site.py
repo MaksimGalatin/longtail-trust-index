@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 CSS = """
+.share{display:inline-block;margin:6px 10px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;text-decoration:none;font-weight:600}
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mute:#9da7b3;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--acc:#58a6ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 main{max-width:1060px;margin:0 auto;padding:32px 20px 64px}a{color:var(--acc)}h1{font-size:2rem;margin:.2em 0}
@@ -23,6 +24,10 @@ code{background:#1f2630;padding:.1em .35em;border-radius:4px;font-size:.9em}.pil
 footer{margin-top:48px;color:var(--mute);font-size:.9rem}
 """
 
+
+from urllib.parse import quote
+SITE = "https://maksimgalatin.github.io/longtail-trust-index/"
+from .card import render as _card, share_text as _share
 
 def _e(x: Any) -> str:
     return html.escape(str(x))
@@ -72,13 +77,20 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 <div class="card"><div class="big">{_e(survival['trust_dead_vs_alive'])}</div>mean trust score: dead vs alive pools</div>
 </div>"""
     sig = snap["signature"]
+    share = _share(snap, survival)
+    _card(snap, survival, out / "card.png")
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Long-Tail Trust Index — Solana</title>
 <meta name="description" content="How safe are freshly listed Solana tokens? A signed, reproducible index built on CoinGecko, GeckoTerminal and Solana RPC.">
+<meta property="og:type" content="website"><meta property="og:url" content="{SITE}">
+<meta property="og:title" content="Long-Tail Trust Index — Solana"><meta property="og:description" content="{_e(share)}">
+<meta property="og:image" content="{SITE}card.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}card.png">
 <style>{CSS}</style></head><body><main>
 <p class="mute small">Snapshot taken {_e(snap['taken_at'])} · Data provided by <a href="https://www.coingecko.com">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a></p>
 <h1>Long-Tail Trust Index — Solana</h1>
+<p><a class="share" href="https://x.com/intent/tweet?text={quote(share)}&amp;url={quote(SITE)}">Share these numbers on X</a>
+<a class="share" href="card.png">Download the summary card</a></p>
 <p>How safe is the newest corner of Solana? Every new token in the snapshot gets four plain checks anyone can repeat:
 mint authority revoked, freeze authority revoked, at least $10,000 of liquidity, and sells seen when there were buys.
 The index is the share of checks passed. The whole snapshot is signed, so the numbers cannot be changed afterwards.</p>

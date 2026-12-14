@@ -103,3 +103,38 @@ def test_site_builds_from_snapshot(tmp_path, monkeypatch):
     page = build_site(snap, None, tmp_path / "site").read_text(encoding="utf-8")
     assert "Data provided by" in page and "https://www.coingecko.com" in page and "https://www.geckoterminal.com" in page and "Long-Tail Trust Index" in page
     assert json.loads((tmp_path / "site" / "data" / "latest.json").read_text(encoding="utf-8"))["signature"]
+
+
+def test_one_flipped_byte_in_the_post_quantum_signature_is_rejected():
+    """Снимок принимается, только если верны ОБЕ подписи: порча одного байта ML-DSA-87 при целой Ed25519 — отказ."""
+    import base64
+    import copy
+    import json
+    from pathlib import Path
+
+    from lti import sign as S
+    snap = json.loads((Path(__file__).resolve().parents[1] / "data" / "latest.json").read_text(encoding="utf-8"))
+    assert S.verify(snap)
+    if snap["signature"].get("scheme") != "ed25519+ML-DSA-87":
+        return  # без ML-DSA в этой сборке OpenSSL проверять нечего
+    bad = copy.deepcopy(snap)
+    raw = bytearray(base64.b64decode(bad["signature"]["pq_signature_b64"]))
+    raw[100] ^= 0x01
+    bad["signature"]["pq_signature_b64"] = base64.b64encode(bytes(raw)).decode()
+    assert not S.verify(bad)
+
+
+def test_site_publishes_the_exact_signed_bytes_for_browser_check():
+    """Браузер проверяет подпись по data/latest.canonical.json — это должны быть ровно подписанные байты."""
+    import hashlib
+    import json
+    from pathlib import Path
+
+    from lti import sign as S
+    d = Path(__file__).resolve().parents[1] / "docs"
+    snap = json.loads((d / "data" / "latest.json").read_text(encoding="utf-8"))
+    raw = (d / "data" / "latest.canonical.json").read_bytes()
+    sig = json.loads((d / "data" / "latest.sig.json").read_text(encoding="utf-8"))
+    assert raw == S.canonical(snap)
+    assert hashlib.sha256(raw).hexdigest() == sig["sha256"] == snap["signature"]["sha256"]
+    assert (d / "pqverify.js").read_bytes() == (Path(__file__).resolve().parents[1] / "lti" / "static" / "pqverify.js").read_bytes()

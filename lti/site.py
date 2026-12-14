@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 CSS = """
+.pqv button{cursor:pointer;margin:6px 8px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;background:#121821;color:inherit;font:inherit;font-weight:600}.pqv-out{margin-top:10px}.pqv-verdict.ok{color:#3fb950;font-weight:700}.pqv-verdict.bad{color:#f85149;font-weight:700}.pqv-note{opacity:.75;font-size:.9em}
 .share{display:inline-block;margin:6px 10px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;text-decoration:none;font-weight:600}
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mute:#9da7b3;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--acc:#58a6ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -139,6 +140,15 @@ sha256 <code>{_e(sig.get('sha256', '')[:16])}…</code>.</p>
 cd longtail-trust-index && pip install -r requirements.txt
 python -m lti.verify docs/data/latest.json   # both Ed25519 and ML-DSA-87 must verify
 python run.py                                 # take your own snapshot</code></pre>
+<p><b>Or check it right here, without installing anything.</b> Your browser downloads the exact signed bytes
+(<a href="data/latest.canonical.json">latest.canonical.json</a>) and the signature (<a href="data/latest.sig.json">latest.sig.json</a>) and verifies them itself:
+SHA-256 and Ed25519 with the browser's built-in WebCrypto, ML-DSA-87 (FIPS 204) with the open
+<a href="https://github.com/paulmillr/noble-post-quantum">@noble/post-quantum</a> library. Our server takes no part in the check.
+The second button corrupts one byte of the post-quantum signature to show that the snapshot is then rejected.</p>
+<div id="pqv" class="pqv"></div>
+<script src="pqverify.js"></script>
+<script>PQVerify.mount(document.getElementById("pqv"), {{canonical: "data/latest.canonical.json", signature: "data/latest.sig.json",
+  fields: ["taken_at", "new_tokens.tokens_measured", "new_tokens.share_liquidity_under_10k", "clone_pressure_live.impostor_tokens_total"]}});</script>
 
 <h2>Method and limits</h2>
 <ul>
@@ -154,5 +164,10 @@ CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/
 """
     (out / "index.html").write_text(page, encoding="utf-8")
     (out / "data" / "latest.json").write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
+    # подписанные байты и подпись отдельно — их проверяет браузер читателя (static/pqverify.js)
+    from .sign import canonical as _canonical
+    (out / "data" / "latest.canonical.json").write_bytes(_canonical(snap))
+    (out / "data" / "latest.sig.json").write_text(json.dumps(snap["signature"], ensure_ascii=False), encoding="utf-8")
+    shutil.copyfile(Path(__file__).with_name("static") / "pqverify.js", out / "pqverify.js")
     shutil.copyfile(out / "index.html", out / "404.html")
     return out / "index.html"

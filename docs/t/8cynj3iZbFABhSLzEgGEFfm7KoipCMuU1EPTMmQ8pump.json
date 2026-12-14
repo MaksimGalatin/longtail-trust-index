@@ -1,0 +1,23 @@
+{
+ "mint": "8cynj3iZbFABhSLzEgGEFfm7KoipCMuU1EPTMmQ8pump",
+ "name": "DAWG / SOL",
+ "dex": "pump-fun",
+ "pool": "G8gXcsfYdqvx6v9WYCQioEHLksJDKVA3ptKvwNJprMr6",
+ "created": "2026-12-14T15:28:08Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 108.1021,
+ "program": "token-2022",
+ "survival": {
+  "dead": true,
+  "hours_later": 7.0
+ },
+ "snapshot_taken_at": "2026-12-14T15:29:16+00:00",
+ "snapshot_sha256": "e42b938894c08f4477829382d5c405fb7e68436d107fd719fff5647a12e320af",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

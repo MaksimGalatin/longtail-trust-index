@@ -3,9 +3,10 @@
 <title>Long-Tail Trust Index — Solana</title>
 <meta name="description" content="How safe are freshly listed Solana tokens? A signed, reproducible index built on CoinGecko, GeckoTerminal and Solana RPC.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://maksimgalatin.github.io/longtail-trust-index/">
-<meta property="og:title" content="Long-Tail Trust Index — Solana"><meta property="og:description" content="18.9% of 111 brand-new Solana pools were dead 2.6 hours later, and the ones that died had passed more of the usual safety checks (88.1 vs 75.7). A signed, reproducible index on @coingecko_api data:">
+<meta property="og:title" content="Long-Tail Trust Index — Solana"><meta property="og:description" content="18.9% of 111 brand-new Solana pools were dead 7 hours later, and the ones that died had passed more of the usual safety checks (88.1 vs 75.4). A signed, reproducible index on @coingecko_api data:">
 <meta property="og:image" content="https://maksimgalatin.github.io/longtail-trust-index/card.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://maksimgalatin.github.io/longtail-trust-index/card.png">
 <style>
+pre{overflow-x:auto;max-width:100%}code{overflow-wrap:anywhere}
 .callout{border-left:4px solid #f85149;padding:10px 14px;background:rgba(248,81,73,.08)}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:14px 0}
 .thr{margin:8px 0 18px}.thr summary{cursor:pointer;font-weight:600}.thr .post{border-left:3px solid #2b3a4d;padding:6px 12px;margin:8px 0}
 .pqv button{cursor:pointer;margin:6px 8px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;background:#121821;color:inherit;font:inherit;font-weight:600}.pqv-out{margin-top:10px}.pqv-verdict.ok{color:#3fb950;font-weight:700}.pqv-verdict.bad{color:#f85149;font-weight:700}.pqv-note{opacity:.75;font-size:.9em}
@@ -25,18 +26,18 @@ footer{margin-top:48px;color:var(--mute);font-size:.9rem}
 </style></head><body><main>
 <p class="mute small">Snapshot taken 2026-12-14T15:29:16+00:00 · Data provided by <a href="https://www.coingecko.com">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a></p>
 <h1>Long-Tail Trust Index — Solana</h1>
-<p><a class="share" href="https://x.com/intent/tweet?text=18.9%25%20of%20111%20brand-new%20Solana%20pools%20were%20dead%202.6%20hours%20later%2C%20and%20the%20ones%20that%20died%20had%20passed%20more%20of%20the%20usual%20safety%20checks%20%2888.1%20vs%2075.7%29.%20A%20signed%2C%20reproducible%20index%20on%20%40coingecko_api%20data%3A&amp;url=https%3A//maksimgalatin.github.io/longtail-trust-index/">Share these numbers on X</a>
+<p><a class="share" href="https://x.com/intent/tweet?text=18.9%25%20of%20111%20brand-new%20Solana%20pools%20were%20dead%207%20hours%20later%2C%20and%20the%20ones%20that%20died%20had%20passed%20more%20of%20the%20usual%20safety%20checks%20%2888.1%20vs%2075.4%29.%20A%20signed%2C%20reproducible%20index%20on%20%40coingecko_api%20data%3A&amp;url=https%3A//maksimgalatin.github.io/longtail-trust-index/">Share these numbers on X</a>
 <a class="share" href="card.png">Download the summary card</a></p>
 <details class="thr"><summary>Ready-made X thread from these numbers (8 posts)</summary>
-<p class="post">How safe is the newest corner of Solana? I measured 111 brand-new tokens (2026-12-14 15:29 UTC) with four checks anyone can repeat. A thread 🧵</p><p class="post">18.9% of 111 new pools were dead 2.6 hours later (lost ≥90% of liquidity or fell under $100). Only 61.3% still held $1,000+.</p><p class="post">The surprise: 11 of the 12 pools with a PERFECT safety score (all four checks passed) were dead 2.6 h later. Revoked authorities + $10k liquidity is exactly what a fresh rug looks like.</p><p class="post">Hype is a warning sign too: 12 of 15 pools with 100+ buys in their first minutes were dead 2.6 h later (80%, 95% CI 54.8–93%).</p><p class="post">The standard check works backwards: 75.1% of the 249 largest Solana tokens (USDC, USDT…) still have an active mint authority, vs 0% of brand-new ones. Authorities don&#x27;t measure safety.</p><p class="post">89.2% of new tokens sit under $10k of liquidity; median $1,488. 89.2% are Token-2022 mints.</p><p class="post">Clone pressure: 142 impostor tokens trade in live pools under 17 of the top Solana tickers. Check the mint, not the ticker.</p><p class="post">Every raw answer is published and the snapshot is signed (Ed25519 + ML-DSA-87): verify it in your browser. https://maksimgalatin.github.io/longtail-trust-index/ Data by @coingecko_api &amp; GeckoTerminal.</p>
+<p class="post">How safe is the newest corner of Solana? I measured 111 brand-new tokens (2026-12-14 15:29 UTC) with four checks anyone can repeat. A thread 🧵</p><p class="post">18.9% of 111 new pools were dead 7 hours later (lost ≥90% of liquidity or fell under $100). Only 60.4% still held $1,000+.</p><p class="post">The surprise: 11 of the 12 pools with a PERFECT safety score (all four checks passed) were dead 7 h later. Revoked authorities + $10k liquidity is exactly what a fresh rug looks like.</p><p class="post">Hype is a warning sign too: 12 of 15 pools with 100+ buys in their first minutes were dead 7 h later (80%, 95% CI 54.8–93%).</p><p class="post">The standard check works backwards: 75.1% of the 249 largest Solana tokens (USDC, USDT…) still have an active mint authority, vs 0% of brand-new ones. Authorities don&#x27;t measure safety.</p><p class="post">89.2% of new tokens sit under $10k of liquidity; median $1,488. 89.2% are Token-2022 mints.</p><p class="post">Clone pressure: 142 impostor tokens trade in live pools under 17 of the top Solana tickers. Check the mint, not the ticker.</p><p class="post">Every raw answer is published and the snapshot is signed (Ed25519 + ML-DSA-87): verify it in your browser. https://maksimgalatin.github.io/longtail-trust-index/ Data by @coingecko_api &amp; GeckoTerminal.</p>
 <button type="button" class="share" onclick="navigator.clipboard.writeText(document.getElementById('thr-raw').value).then(()=>this.textContent='Copied')">Copy the thread</button>
 <textarea id="thr-raw" hidden>How safe is the newest corner of Solana? I measured 111 brand-new tokens (2026-12-14 15:29 UTC) with four checks anyone can repeat. A thread 🧵
 
-18.9% of 111 new pools were dead 2.6 hours later (lost ≥90% of liquidity or fell under $100). Only 61.3% still held $1,000+.
+18.9% of 111 new pools were dead 7 hours later (lost ≥90% of liquidity or fell under $100). Only 60.4% still held $1,000+.
 
-The surprise: 11 of the 12 pools with a PERFECT safety score (all four checks passed) were dead 2.6 h later. Revoked authorities + $10k liquidity is exactly what a fresh rug looks like.
+The surprise: 11 of the 12 pools with a PERFECT safety score (all four checks passed) were dead 7 h later. Revoked authorities + $10k liquidity is exactly what a fresh rug looks like.
 
-Hype is a warning sign too: 12 of 15 pools with 100+ buys in their first minutes were dead 2.6 h later (80%, 95% CI 54.8–93%).
+Hype is a warning sign too: 12 of 15 pools with 100+ buys in their first minutes were dead 7 h later (80%, 95% CI 54.8–93%).
 
 The standard check works backwards: 75.1% of the 249 largest Solana tokens (USDC, USDT…) still have an active mint authority, vs 0% of brand-new ones. Authorities don&#x27;t measure safety.
 
@@ -74,27 +75,31 @@ median liquidity $1,488. Exiting a position is the real problem.</li>
 <div class="tw"><table><thead><tr><th>pool</th><th>trust</th><th>mint authority</th><th>freeze authority</th><th>liquidity</th><th>buys/sells 24h</th></tr></thead>
 <tbody><tr><td>STEVE / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$4,037</td><td>936/703</td></tr><tr><td>ALHALUD / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$2,989</td><td>165/113</td></tr><tr><td>STEVE / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$3,256</td><td>83/67</td></tr><tr><td>Cypurr / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,299</td><td>112/135</td></tr><tr><td>GOTALIGHT / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$4,632</td><td>113/31</td></tr><tr><td>STEVECOIN / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,371</td><td>76/78</td></tr><tr><td>PHANTOM / PSOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$2,669</td><td>36/39</td></tr><tr><td>BITBOY / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,428</td><td>69/65</td></tr><tr><td>Nixy / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$8,134</td><td>84/58</td></tr><tr><td>STEVECOIN / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,812</td><td>28/47</td></tr><tr><td>PANIC / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,300</td><td>17/10</td></tr><tr><td>STEVECOIN / SOL</td><td><span class='pill p100'>75</span></td><td>no</td><td>no</td><td>$1,557</td><td>26/26</td></tr></tbody></table></div>
 
-<h2>Survival after 2.6 hours</h2>
+<h2>Survival after 7.0 hours</h2>
 <p>The same 111 pools from snapshot <code>20261214T1529Z.json</code> were read again at
-2026-12-14T18:06:49+00:00.</p>
+2026-12-14T22:30:48+00:00.</p>
 <div class="grid">
 <div class="card"><div class="big">18.9%</div>lost ≥ 90% of liquidity or fell under $100</div>
-<div class="card"><div class="big">61.3%</div>still hold ≥ $1,000 of liquidity</div>
-<div class="card"><div class="big">88.1 vs 75.7</div>mean trust score: dead vs alive pools</div>
+<div class="card"><div class="big">60.4%</div>still hold ≥ $1,000 of liquidity</div>
+<div class="card"><div class="big">88.1 vs 75.4</div>mean trust score: dead vs alive pools</div>
 </div>
 <p>Share dead: <b>18.9%</b>, 95% confidence interval <b>12.7–27.2%</b> (Wilson). Intervals are shown next to every share below, because some groups are small.</p>
-<p class='callout'><b>A perfect score was the strongest warning sign.</b> 11 of the 12 pools that passed all four checks (trust 100) were dead 2.6 hours later — 91.7% (64.6–98.5%), against 10.1% for pools scoring 75–99. Revoked authorities plus $10k of liquidity is exactly what a fresh rug looks like before the liquidity is pulled.</p>
+<p class='callout'><b>A perfect score was the strongest warning sign.</b> 11 of the 12 pools that passed all four checks (trust 100) were dead 7 hours later — 91.7% (64.6–98.5%), against 10.1% for pools scoring 75–99. Revoked authorities plus $10k of liquidity is exactly what a fresh rug looks like before the liquidity is pulled.</p>
 <h3>Death curve of one snapshot</h3>
 <p class="small mute">The same pools re-read after the snapshot; each point is a signed file in <code>data/survival/</code>.</p>
-<div class="tw"><table><thead><tr><th>after</th><th>pools</th><th>dead</th><th>still ≥ $1,000</th><th>checked</th></tr></thead><tbody><tr><td>2.6 h</td><td>111</td><td><b>18.9%</b></td><td>61.3%</td><td class='small mute'>2026-12-14 18:06 UTC</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>after</th><th>pools</th><th>dead</th><th>still ≥ $1,000</th><th>checked</th></tr></thead><tbody><tr><td>2.6 h</td><td>111</td><td><b>18.9%</b></td><td>61.3%</td><td class='small mute'>2026-12-14 18:06 UTC</td></tr><tr><td>7 h</td><td>111</td><td><b>18.9%</b></td><td>60.4%</td><td class='small mute'>2026-12-14 22:30 UTC</td></tr></tbody></table></div>
 <h3>Launchpad ranking (groups with 5+ pools, safest first by the upper bound of the death rate)</h3><ol><li><b>pump-fun</b> — 8.2% dead of 85 (95% CI 4–16%)</li><li><b>bags-fm</b> — 0% dead of 8 (95% CI 0–32.4%)</li><li><b>pumpswap</b> — 80% dead of 10 (95% CI 49–94.3%)</li><li><b>meteora-damm-v2</b> — 100% dead of 5 (95% CI 56.6–100%)</li></ol>
 <h3>Where pools die: by launchpad and DEX</h3>
 <div class="tw"><table><thead><tr><th>launchpad / DEX</th><th>pools</th><th>dead</th><th>share dead (95% CI)</th></tr></thead><tbody><tr><td>pump-fun</td><td>85</td><td>7</td><td><b>8.2%</b> <span class='mute small'>(4–16%)</span></td></tr><tr><td>pumpswap</td><td>10</td><td>8</td><td><b>80%</b> <span class='mute small'>(49–94.3%)</span></td></tr><tr><td>bags-fm</td><td>8</td><td>0</td><td><b>0%</b> <span class='mute small'>(0–32.4%)</span></td></tr><tr><td>meteora-damm-v2</td><td>5</td><td>5</td><td><b>100%</b> <span class='mute small'>(56.6–100%)</span></td></tr><tr><td>meteora-dbc</td><td>2</td><td>1</td><td><b>50%</b> <span class='mute small'>(9.5–90.5%)</span></td></tr><tr><td>raydium-launchlab</td><td>1</td><td>0</td><td><b>0%</b> <span class='mute small'>(0–79.3%)</span></td></tr></tbody></table></div>
 <h3>An early-warning score (to be re-tested)</h3>
 <p>A three-feature logistic model (liquidity, buys, trust score) separates the pools that died from the survivors with a
 leave-one-out AUC of <b>0.936</b> on these 111 pools; buys alone reach 0.92,
-liquidity alone 0.717, the trust score alone 0.756. This is <b>one 2.6-hour window</b>:
+liquidity alone 0.717, the trust score alone 0.756. This is <b>one 7-hour window</b>:
 the daily workflow re-tests it on the next snapshot before anyone should rely on it. Code: <code>lti/model.py</code>.</p>
+<h3>When they die</h3>
+<p>The same pools were read at 2.6 h, 7 h. Dead at 2.6 h: 21 of 111; dead at 7 h: 21. Died in between: <b>0</b>; came back to ≥ $1,000: <b>0</b>. Every death in this window happened in the first hours; nothing died later and nothing came back.</p>
+<h3>pump.fun: before and after migration</h3>
+<p>on the pump.fun curve: 8.2% of 85 dead (95% CI 4–16%); migrated to PumpSwap: 80% of 10 dead (95% CI 49–94.3%). A token that "graduates" from the pump.fun curve to its own PumpSwap pool is not safer: in this window it was the most dangerous moment.</p>
 <h3>Copies of the hype</h3>
 <p>50.5% of the new tokens in this window share their name with another new token (steve ×11, bdog ×9, stevecoin ×6, pepeai ×5, inux ×3).
 Copied names died more often: copied name 25% of 56 (95% CI 15.5–37.7%); unique name 12.7% of 55 (95% CI 6.3–24%). The intervals overlap, so this is a lead, not a law. Dangerous Token-2022 extensions were rare in this window:
@@ -144,6 +149,8 @@ const r=rows.find(x=>x.mint.toLowerCase()===v)||rows.find(x=>(x.name||"").toLowe
 out.textContent=r?(r.name+" · trust "+r.trust+"/100 · mint authority "+(r.mint_authority?"ACTIVE":"revoked")+" · freeze "+(r.freeze_authority?"ACTIVE":"revoked")+" · liquidity $"+Math.round(r.reserve_usd||0).toLocaleString()+" · "+r.dex):"not in this snapshot";};});
 </script>
 <p>Embed the headline numbers on your site or in an article: <code>&lt;iframe src="https://maksimgalatin.github.io/longtail-trust-index/embed.html" width="100%" height="300" style="border:0" title="Long-Tail Trust Index"&gt;&lt;/iframe&gt;</code> (<a href="embed.html">preview</a>).</p>
+<p>Badge for your README: <img src="badge.svg" alt="Long-Tail Trust Index badge" height="20"> <code>![LTI](https://maksimgalatin.github.io/longtail-trust-index/badge.svg)</code>; every token has one too: <code>t/&lt;mint&gt;.svg</code>.
+Static JSON API: <code>t/&lt;mint&gt;.json</code> — trust score, the four checks, survival and the snapshot's signature hash.</p>
 <p>Every token has its own page: <code>t/&lt;mint&gt;.html</code> (for example <a href="t/G5fDhcAoifikHkiKQWaC1tfUiJmLAY3eyCrnP3YNpump.html">the first one</a>).
 Subscribe: <a href="feed.json">JSON Feed</a> · the X thread as text: <a href="thread.md">thread.md</a> · methodology: <a href="METHODOLOGY.pdf">PDF</a> · <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/METHODOLOGY.md">Markdown</a>.</p>
 <p>All rows as CSV: <a href="data/tokens.csv">data/tokens.csv</a> (one line per token, with the survival result) · field reference: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/DATA.md">DATA.md</a>.</p>
@@ -153,6 +160,14 @@ Subscribe: <a href="feed.json">JSON Feed</a> · the X thread as text: <a href="t
   pinned: "https://raw.githubusercontent.com/MaksimGalatin/longtail-trust-index/main/keys/PUBLIC_KEYS.json", pinnedLabel: "keys/PUBLIC_KEYS.json in the GitHub repository",
   fields: ["taken_at", "new_tokens.tokens_measured", "new_tokens.share_liquidity_under_10k", "clone_pressure_live.impostor_tokens_total"]});</script>
 
+<h2>How to read this index</h2>
+<ul>
+<li><b>Trust score</b> (0–100) is four on-chain checks at the moment of the snapshot: mint authority revoked, freeze authority revoked, liquidity ≥ $10,000, sells seen when there were many buys. It describes the token's settings, not its future.</li>
+<li><b>Dead</b> means the pool lost at least 90 % of its liquidity or holds under $100 when it is read again. <b>Alive</b> means at least $1,000.</li>
+<li>Every percentage comes with its count ("21 of 111") and, for groups, a 95 % Wilson interval. When two intervals overlap, the difference is a lead, not a finding.</li>
+<li>One snapshot is one window of time on one day. The daily workflow adds a snapshot and a survival check every day; quote a number with its date.</li>
+<li>Every number can be recomputed from the raw answers in the signed files: <code>python -m lti.reproduce</code> does it and fails if any published number differs.</li>
+</ul>
 <h2>Method and limits</h2>
 <ul>
 <li>New tokens: base tokens of the newest Solana pools on GeckoTerminal (10 pages).</li>

@@ -1,0 +1,23 @@
+{
+ "mint": "CjRVCWyFgfXCHAS9yMHnJqdyvgvfnRELicPUm7Szuh4U",
+ "name": "DCID / SOL",
+ "dex": "meteora-damm-v2",
+ "pool": "HppLATL4kSbzfpZ7myysWnS49QGLLuuZUtzdVd5FD73Q",
+ "created": "2026-12-14T15:27:01Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 26430.2704,
+ "program": "token-2022",
+ "survival": {
+  "dead": true,
+  "hours_later": 7.0
+ },
+ "snapshot_taken_at": "2026-12-14T15:29:16+00:00",
+ "snapshot_sha256": "e42b938894c08f4477829382d5c405fb7e68436d107fd719fff5647a12e320af",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

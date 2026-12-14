@@ -1,0 +1,23 @@
+{
+ "mint": "FnUshPk8g7sQsfNPaCZ1FvH15zSa3MUau9P3m5TMBAGS",
+ "name": "STEVECOIN / SOL",
+ "dex": "bags-fm",
+ "pool": "E2wWVeHuVLS99XLvurN2hmziK1QV9yQr8GxGvfKRAkWS",
+ "created": "2026-12-14T15:26:59Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1968.9456,
+ "program": "spl-token",
+ "survival": {
+  "dead": false,
+  "hours_later": 7.0
+ },
+ "snapshot_taken_at": "2026-12-14T15:29:16+00:00",
+ "snapshot_sha256": "e42b938894c08f4477829382d5c405fb7e68436d107fd719fff5647a12e320af",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

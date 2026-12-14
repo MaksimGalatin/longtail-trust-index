@@ -26,8 +26,8 @@ Live site: https://maksimgalatin.github.io/longtail-trust-index/
 | CoinGecko coins / with a Solana address | **20,827 / 6,878** |
 | top 250 Solana tokens whose ticker is copied | **37 (58 namesakes)** |
 | impostor tokens in live pools, 24 top tickers | **142** |
-| pools dead after 2.6 h | **18.9% of 111** |
-| mean trust: dead vs alive | **88.1 vs 75.7** |
+| pools dead after 7.0 h | **18.9% of 111** |
+| mean trust: dead vs alive | **88.1 vs 75.4** |
 
 Signature: `ed25519+ML-DSA-87`, sha256 `e42b938894c08f44…` · Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)
 <!-- RESULTS:END -->
@@ -61,6 +61,16 @@ A high score is not a guarantee; a low score is a reason to look closer. Tokens 
 
 The site cuts the survival check by trust score and by launchpad / DEX and shows a Wilson 95 % interval next to every share ([`lti/extra.py`](lti/extra.py)). In the first check (2.6 h after the 14 Dec 15:29 UTC snapshot) the strongest warning sign was a **perfect** score: 11 of the 12 pools that passed all four checks were dead (91.7 %, 95 % CI 64.6–98.5 %), against 10.1 % for pools scoring 75–99. By venue: 8.2 % of pump.fun pools died, 80 % of PumpSwap pools and 5 of 5 Meteora DAMM v2 pools. Hype is a warning sign too: 12 of the 15 pools with 100+ buys in their first minutes were dead (80 %, CI 54.8–93 %), against 0 of 55 pools with fewer than 15 buys — an untraded pool keeps its liquidity, so that zero means "untouched", not "safe". The groups are small, so read the intervals, not just the points. Every row is downloadable as [`docs/data/tokens.csv`](docs/data/tokens.csv); fields are described in [`DATA.md`](DATA.md). A box on the site looks up any token of the snapshot by mint or name.
 
+## When they die, and what migration means
+
+A second survival check at **7.0 h** read the same 111 pools again (signed, `data/survival/20261214T1529Z_after_7.0h.json`). Dead at 2.6 h: 21; dead at 7 h: 21. **Nothing died between 2.6 h and 7 h, and nothing came back** to $1,000 or more: in this window every death happened in the first hours. Split by stage, tokens still on the pump.fun bonding curve died least (8.2 % of 85, CI 4–16 %), tokens that had just migrated to their own PumpSwap pool died most (80 % of 10, CI 49–94.3 %).
+
+## Reuse it: badge, JSON API, reproducibility
+
+- Badge for a README: `![LTI](https://maksimgalatin.github.io/longtail-trust-index/badge.svg)`; every token has `t/<mint>.svg`.
+- Static JSON API: `t/<mint>.json` — trust score, the four checks, survival, the snapshot's signature hash.
+- `python -m lti.reproduce` recomputes every published number from the rows of the signed files (trust of each row, the new-token summary, every survival summary) and exits 1 on any mismatch; it runs in CI and in the daily workflow. The site has a short "How to read this index" section for journalists.
+
 ## Copies of the hype
 
 Half of the new tokens in the first window (**50.5 %**, 56 of 111) share their name with another new token — "steve" 11 times, "bdog" 9, "pepeai" 5. Copied names died more often (25 % vs 12.7 % for unique names); the 95 % intervals overlap (15.5–37.7 % and 6.3–24 %), so this is a lead, not a law. Dangerous Token-2022 extensions were rare: one transfer fee, no permanent delegate or transfer hook among 111 tokens; one token had an FDV over 100× its liquidity.
@@ -87,7 +97,7 @@ cd longtail-trust-index
 pip install -r requirements.txt               # `cryptography` (>= 50 for ML-DSA) and Pillow for the share card
 python -m lti.verify docs/data/latest.json    # sha256 + Ed25519 + ML-DSA-87; keys must match keys/PUBLIC_KEYS.json
 python run.py                                 # take your own snapshot (about 10–15 min on public rate limits)
-python -m pytest -q                           # 23 offline tests
+python -m pytest -q                           # 26 offline tests
 ```
 
 No API key is needed. `.env.example` lists the optional settings.

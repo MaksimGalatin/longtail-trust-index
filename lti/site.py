@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 CSS = """
+pre{overflow-x:auto;max-width:100%}code{overflow-wrap:anywhere}
 .callout{border-left:4px solid #f85149;padding:10px 14px;background:rgba(248,81,73,.08)}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:14px 0}
 .thr{margin:8px 0 18px}.thr summary{cursor:pointer;font-weight:600}.thr .post{border-left:3px solid #2b3a4d;padding:6px 12px;margin:8px 0}
 .pqv button{cursor:pointer;margin:6px 8px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;background:#121821;color:inherit;font:inherit;font-weight:600}.pqv-out{margin-top:10px}.pqv-verdict.ok{color:#3fb950;font-weight:700}.pqv-verdict.bad{color:#f85149;font-weight:700}.pqv-note{opacity:.75;font-size:.9em}
@@ -87,6 +88,17 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
         sv_dir = Path(__file__).resolve().parents[1] / "data" / "survival"
         pts = sorted((_json.loads(p.read_text(encoding="utf-8")) for p in sv_dir.glob(Path(survival["snapshot"]).stem + "_after_*.json")),
                      key=lambda d: d["hours_later"])
+        from .extra import survival_series, pump_migration
+        _vs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((Path(__file__).resolve().parents[1] / "data" / "survival").glob(f"{Path(survival['snapshot']).stem}_after_*.json"))]
+        ser = survival_series(_vs)
+        if ser["steps"]:
+            st = ser["steps"][-1]
+            when_html = (f"The same pools were read at {', '.join(f'{h:g} h' for h in ser['checks'])}. Dead at {st['from_h']:g} h: {st['dead_at_start']} of {st['pools']}; "
+                         f"dead at {st['to_h']:g} h: {st['dead_at_end']}. Died in between: <b>{st['newly_dead']}</b>; came back to ≥ $1,000: <b>{ser['resurrected']}</b>. "
+                         + ("Every death in this window happened in the first hours; nothing died later and nothing came back." if st['newly_dead'] == 0 and ser['resurrected'] == 0 else ""))
+        else:
+            when_html = "One survival check so far; the daily workflow adds the next one."
+        mig_html = "; ".join(f"{x['group']}: {x['dead_pct']:g}% of {x['pools']} dead (95% CI {x['ci_low']:g}–{x['ci_high']:g}%)" for x in pump_migration(snap, survival)) + "."
         from .extra import name_clusters, by_name_copy, risky_extensions_share
         nc, rx = name_clusters(snap), risky_extensions_share(snap)
         cp_dead = "; ".join(f"{x['group']} {x['dead_pct']:g}% of {x['pools']} (95% CI {x['ci_low']:g}–{x['ci_high']:g}%)" for x in by_name_copy(snap, survival))
@@ -121,6 +133,10 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
 <h3>Where pools die: by launchpad and DEX</h3>
 <div class="tw"><table><thead><tr><th>launchpad / DEX</th><th>pools</th><th>dead</th><th>share dead (95% CI)</th></tr></thead><tbody>{rows_lp}</tbody></table></div>
 {model_html}
+<h3>When they die</h3>
+<p>{when_html}</p>
+<h3>pump.fun: before and after migration</h3>
+<p>{mig_html} A token that "graduates" from the pump.fun curve to its own PumpSwap pool is not safer: in this window it was the most dangerous moment.</p>
 <h3>Copies of the hype</h3>
 <p>{nc['share_sharing_a_name']:g}% of the new tokens in this window share their name with another new token ({_e(", ".join(f"{n} ×{k}" for n, k in nc['top'][:5]))}).
 Copied names died more often: {cp_dead}. The intervals overlap, so this is a lead, not a law. Dangerous Token-2022 extensions were rare in this window:
@@ -226,6 +242,8 @@ const r=rows.find(x=>x.mint.toLowerCase()===v)||rows.find(x=>(x.name||"").toLowe
 out.textContent=r?(r.name+" · trust "+r.trust+"/100 · mint authority "+(r.mint_authority?"ACTIVE":"revoked")+" · freeze "+(r.freeze_authority?"ACTIVE":"revoked")+" · liquidity $"+Math.round(r.reserve_usd||0).toLocaleString()+" · "+r.dex):"not in this snapshot";}};}});
 </script>
 <p>Embed the headline numbers on your site or in an article: <code>&lt;iframe src="{SITE}embed.html" width="100%" height="300" style="border:0" title="Long-Tail Trust Index"&gt;&lt;/iframe&gt;</code> (<a href="embed.html">preview</a>).</p>
+<p>Badge for your README: <img src="badge.svg" alt="Long-Tail Trust Index badge" height="20"> <code>![LTI]({SITE}badge.svg)</code>; every token has one too: <code>t/&lt;mint&gt;.svg</code>.
+Static JSON API: <code>t/&lt;mint&gt;.json</code> — trust score, the four checks, survival and the snapshot's signature hash.</p>
 <p>Every token has its own page: <code>t/&lt;mint&gt;.html</code> (for example <a href="t/{_e(snap['new_token_rows'][0]['mint'])}.html">the first one</a>).
 Subscribe: <a href="feed.json">JSON Feed</a> · the X thread as text: <a href="thread.md">thread.md</a> · methodology: <a href="METHODOLOGY.pdf">PDF</a> · <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/METHODOLOGY.md">Markdown</a>.</p>
 <p>All rows as CSV: <a href="data/tokens.csv">data/tokens.csv</a> (one line per token, with the survival result) · field reference: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/DATA.md">DATA.md</a>.</p>
@@ -235,6 +253,14 @@ Subscribe: <a href="feed.json">JSON Feed</a> · the X thread as text: <a href="t
   pinned: "https://raw.githubusercontent.com/MaksimGalatin/longtail-trust-index/main/keys/PUBLIC_KEYS.json", pinnedLabel: "keys/PUBLIC_KEYS.json in the GitHub repository",
   fields: ["taken_at", "new_tokens.tokens_measured", "new_tokens.share_liquidity_under_10k", "clone_pressure_live.impostor_tokens_total"]}});</script>
 
+<h2>How to read this index</h2>
+<ul>
+<li><b>Trust score</b> (0–100) is four on-chain checks at the moment of the snapshot: mint authority revoked, freeze authority revoked, liquidity ≥ $10,000, sells seen when there were many buys. It describes the token's settings, not its future.</li>
+<li><b>Dead</b> means the pool lost at least 90 % of its liquidity or holds under $100 when it is read again. <b>Alive</b> means at least $1,000.</li>
+<li>Every percentage comes with its count ("21 of 111") and, for groups, a 95 % Wilson interval. When two intervals overlap, the difference is a lead, not a finding.</li>
+<li>One snapshot is one window of time on one day. The daily workflow adds a snapshot and a survival check every day; quote a number with its date.</li>
+<li>Every number can be recomputed from the raw answers in the signed files: <code>python -m lti.reproduce</code> does it and fails if any published number differs.</li>
+</ul>
 <h2>Method and limits</h2>
 <ul>
 <li>New tokens: base tokens of the newest Solana pools on GeckoTerminal ({snap['method']['pages_of_new_pools']} pages).</li>

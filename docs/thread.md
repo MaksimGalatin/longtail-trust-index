@@ -1,10 +1,10 @@
 How safe is the newest corner of Solana? I measured 111 brand-new tokens (2026-12-14 15:29 UTC) with four checks anyone can repeat. A thread 🧵
 
-18.9% of 111 new pools were dead 2.6 hours later (lost ≥90% of liquidity or fell under $100). Only 61.3% still held $1,000+.
+18.9% of 111 new pools were dead 7 hours later (lost ≥90% of liquidity or fell under $100). Only 60.4% still held $1,000+.
 
-The surprise: 11 of the 12 pools with a PERFECT safety score (all four checks passed) were dead 2.6 h later. Revoked authorities + $10k liquidity is exactly what a fresh rug looks like.
+The surprise: 11 of the 12 pools with a PERFECT safety score (all four checks passed) were dead 7 h later. Revoked authorities + $10k liquidity is exactly what a fresh rug looks like.
 
-Hype is a warning sign too: 12 of 15 pools with 100+ buys in their first minutes were dead 2.6 h later (80%, 95% CI 54.8–93%).
+Hype is a warning sign too: 12 of 15 pools with 100+ buys in their first minutes were dead 7 h later (80%, 95% CI 54.8–93%).
 
 The standard check works backwards: 75.1% of the 249 largest Solana tokens (USDC, USDT…) still have an active mint authority, vs 0% of brand-new ones. Authorities don't measure safety.
 

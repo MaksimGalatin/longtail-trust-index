@@ -129,3 +129,49 @@ def risky_extensions_share(snap: dict[str, Any]) -> dict[str, Any]:
     ext = Counter(e for v in mf.values() if v for e in (v.get("extensions") or []))
     risky = ("permanentDelegate", "transferHook", "transferFeeConfig", "nonTransferable", "defaultAccountState", "pausableConfig")
     return {"tokens": len(mf), "counts": {k: ext.get(k, 0) for k in risky}}
+
+
+
+def survival_series(survs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Несколько замеров одних и тех же пулов: когда умирают (к какому замеру) и сколько «умерших» вернулись.
+    Воскрешение — пул был мёртв в раннем замере и снова держит не меньше $1 000 в позднем."""
+    survs = sorted(survs, key=lambda v: v.get("hours_later") or 0)
+    if len(survs) < 2:
+        return {"checks": [v.get("hours_later") for v in survs], "steps": [], "resurrected": 0, "resurrected_pools": []}
+    steps, res_pools = [], []
+    for a, b in zip(survs, survs[1:]):
+        da = {r["pool"]: r for r in a["rows"]}
+        db = {r["pool"]: r for r in b["rows"]}
+        common = [p for p in da if p in db]
+        newly_dead = [p for p in common if not da[p]["dead"] and db[p]["dead"]]
+        back = [p for p in common if da[p]["dead"] and db[p]["alive"]]
+        res_pools += back
+        steps.append({"from_h": a["hours_later"], "to_h": b["hours_later"], "pools": len(common),
+                      "newly_dead": len(newly_dead), "resurrected": len(back),
+                      "dead_at_start": sum(1 for p in common if da[p]["dead"]), "dead_at_end": sum(1 for p in common if db[p]["dead"])})
+    return {"checks": [v["hours_later"] for v in survs], "steps": steps, "resurrected": len(res_pools), "resurrected_pools": res_pools}
+
+
+def pump_migration(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, Any]]:
+    """pump.fun до и после миграции: пулы на кривой запуска (dex pump-fun) против уже переехавших в PumpSwap."""
+    stage = {"pump-fun": "on the pump.fun curve", "pumpswap": "migrated to PumpSwap"}
+    rows = [r for r in _join(snap, surv) if r.get("dex") in stage]
+    return _group(rows, lambda r: stage[r["dex"]])
+
+
+def badge_svg(label: str, value: str, color: str) -> str:
+    """Значок в стиле shields: две плашки, текст без внешних шрифтов. Ширина считается по длине строк."""
+    import html as _h
+    lw, vw = 6 * len(label) + 12, 6 * len(value) + 12
+    w = lw + vw
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" role="img" aria-label="{_h.escape(label)}: {_h.escape(value)}">'
+            f'<title>{_h.escape(label)}: {_h.escape(value)}</title><rect width="{lw}" height="20" fill="#30363d"/>'
+            f'<rect x="{lw}" width="{vw}" height="20" fill="{color}"/>'
+            f'<g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">'
+            f'<text x="6" y="14">{_h.escape(label)}</text><text x="{lw + 6}" y="14">{_h.escape(value)}</text></g></svg>')
+
+
+def trust_color(score: float | None) -> str:
+    if score is None:
+        return "#6e7681"
+    return "#1a7f37" if score >= 75 else "#9a6700" if score >= 50 else "#cf222e"

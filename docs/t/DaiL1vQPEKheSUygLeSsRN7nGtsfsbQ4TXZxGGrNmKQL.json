@@ -1,0 +1,23 @@
+{
+ "mint": "DaiL1vQPEKheSUygLeSsRN7nGtsfsbQ4TXZxGGrNmKQL",
+ "name": "DAILY / SOL",
+ "dex": "pump-fun",
+ "pool": "5Cd6qYW8pxqTHvzP8kCdFLeYfE36fZjBPYkbaUUgJbYP",
+ "created": "2026-12-14T15:26:13Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1290.7276,
+ "program": "spl-token",
+ "survival": {
+  "dead": false,
+  "hours_later": 7.0
+ },
+ "snapshot_taken_at": "2026-12-14T15:29:16+00:00",
+ "snapshot_sha256": "e42b938894c08f4477829382d5c405fb7e68436d107fd719fff5647a12e320af",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

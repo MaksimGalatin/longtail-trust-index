@@ -77,7 +77,23 @@ def write_all(snap: dict[str, Any], surv: dict[str, Any] | None, out: Path, thre
     dead = {s["pool"]: bool(s.get("dead")) for s in (surv or {}).get("rows", [])}
     (out / "t").mkdir(exist_ok=True)
     n = 0
+    from .extra import badge_svg, trust_color
+    sig = (snap.get("signature") or {}).get("sha256")
     for r in snap["new_token_rows"]:
         (out / "t" / f"{r['mint']}.html").write_text(token_page(r, snap, dead.get(r["pool"])), encoding="utf-8")
+        d = dead.get(r["pool"])
+        api = {"mint": r["mint"], "name": r.get("name"), "dex": r.get("dex"), "pool": r.get("pool"), "created": r.get("created"),
+               "trust": r.get("trust"), "checks": {"mint_authority_revoked": not r.get("mint_authority"), "freeze_authority_revoked": not r.get("freeze_authority"),
+               "liquidity_at_least_10k": (r.get("reserve_usd") or 0) >= 10_000,
+               "sells_seen_with_many_buys": not ((r.get("buys_24h") or 0) >= 15 and not (r.get("sells_24h") or 0))},
+               "liquidity_usd": r.get("reserve_usd"), "program": r.get("program"),
+               "survival": None if d is None else {"dead": d, "hours_later": (surv or {}).get("hours_later")},
+               "snapshot_taken_at": snap.get("taken_at"), "snapshot_sha256": sig,
+               "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"}
+        (out / "t" / f"{r['mint']}.json").write_text(json.dumps(api, ensure_ascii=False, indent=1), encoding="utf-8")
+        (out / "t" / f"{r['mint']}.svg").write_text(badge_svg("LTI trust", f"{r.get('trust')}/100" + (" · dead" if d else ""), trust_color(r.get("trust")) if not d else "#cf222e"), encoding="utf-8")
         n += 1
+    nt = snap["new_tokens"]
+    val = f"{nt['tokens_measured']} new tokens" + (f" · {surv['share_dead']:g}% dead in {surv['hours_later']:g} h" if surv else "")
+    (out / "badge.svg").write_text(badge_svg("Long-Tail Trust Index", val, "#cf222e" if surv and surv["share_dead"] >= 10 else "#9a6700"), encoding="utf-8")
     return {"token_pages": n, "feed_items": len(json_feed(snaps, survs)["items"]), "snapshots": len(snaps)}

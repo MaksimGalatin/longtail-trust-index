@@ -31,7 +31,7 @@ jobs:
       - name: Top-250 comparison (same authority check on the largest Solana tokens)
         run: python -X utf8 -m lti.compare && python -X utf8 run.py --site-only
       - name: Verify before publishing
-        run: python -X utf8 -m lti.verify data/latest.json && python -m pytest -q
+        run: python -X utf8 -m lti.verify data/latest.json && python -X utf8 -m lti.reproduce && python -m pytest -q
       - name: Commit
         run: |
           git config user.name "Maksim Galatin"

@@ -13,7 +13,10 @@
  },
  "liquidity_usd": 2008.2767,
  "program": "token-2022",
- "survival": null,
+ "survival": {
+  "dead": false,
+  "hours_later": 3.5
+ },
  "snapshot_taken_at": "2026-12-14T23:08:35+00:00",
  "snapshot_sha256": "35e96c0f8b74c9142c25190be811555b5a63607da643f2608ef0d1147ee1fd60",
  "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"

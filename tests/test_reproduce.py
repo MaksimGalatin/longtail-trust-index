@@ -25,9 +25,11 @@ def test_tampering_is_caught():
 
 
 def test_series_migration_badge():
-    ser = survival_series(SURVS)
+    first = [v for v in SURVS if v["snapshot"] == "20261214T1529Z.json"]
+    ser = survival_series(first)
     assert ser["checks"] == sorted(ser["checks"]) and all(st["pools"] > 0 for st in ser["steps"])
     mig = pump_migration(SNAP, SURVS[-1])
+    assert survival_series(SURVS)["checks"] == [3.5]
     assert {x["group"] for x in mig} <= {"on the pump.fun curve", "migrated to PumpSwap"}
     svg = badge_svg("LTI", "5/10", "#000")
     assert svg.startswith("<svg") and "LTI: 5/10" in svg

@@ -135,6 +135,9 @@ def risky_extensions_share(snap: dict[str, Any]) -> dict[str, Any]:
 def survival_series(survs: list[dict[str, Any]]) -> dict[str, Any]:
     """Несколько замеров одних и тех же пулов: когда умирают (к какому замеру) и сколько «умерших» вернулись.
     Воскрешение — пул был мёртв в раннем замере и снова держит не меньше $1 000 в позднем."""
+    if survs:   # серия — только замеры одного снимка (последнего переданного)
+        snap_name = survs[-1].get("snapshot")
+        survs = [v for v in survs if v.get("snapshot") == snap_name]
     survs = sorted(survs, key=lambda v: v.get("hours_later") or 0)
     if len(survs) < 2:
         return {"checks": [v.get("hours_later") for v in survs], "steps": [], "resurrected": 0, "resurrected_pools": []}

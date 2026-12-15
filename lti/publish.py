@@ -64,7 +64,7 @@ def token_page(r: dict[str, Any], snap: dict[str, Any], dead: bool | None) -> st
 <p>Mint <code>{e(r['mint'])}</code> · pool on {e(r.get('dex') or '?')} · created {e(str(r.get('created'))[:16])}</p>
 <p style="font-size:28px"><b>Trust {r.get('trust')}/100</b></p><ul>{li}</ul>{fate}
 <p>Liquidity ${(r.get('reserve_usd') or 0):,.0f} · 24 h buys / sells {r.get('buys_24h')} / {r.get('sells_24h')} · program {e(str(r.get('program')))}</p>
-<p style="color:#9fb0c3;font-size:14px">From the signed snapshot {e(snap['taken_at'])}. A high score is not a safety guarantee: in the first survival check 11 of 12 perfect-score pools were dead. {ATTR}.</p></body></html>"""
+<p style="color:#9fb0c3;font-size:14px">From the signed snapshot {e(snap['taken_at'])}. A high score is not a safety guarantee: in our first window (14 Dec 2026, 15:29 UTC) 11 of 12 perfect-score pools were dead within hours, in the second 3 of 3. {ATTR}.</p></body></html>"""
 
 
 def write_all(snap: dict[str, Any], surv: dict[str, Any] | None, out: Path, thread_posts: list[str]) -> dict[str, int]:

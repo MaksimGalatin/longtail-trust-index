@@ -12,8 +12,8 @@ CSS = """
 pre{overflow-x:auto;max-width:100%}code{overflow-wrap:anywhere}
 .callout{border-left:4px solid #f85149;padding:10px 14px;background:rgba(248,81,73,.08)}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:14px 0}
 .thr{margin:8px 0 18px}.thr summary{cursor:pointer;font-weight:600}.thr .post{border-left:3px solid #2b3a4d;padding:6px 12px;margin:8px 0}
-.pqv button{cursor:pointer;margin:6px 8px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;background:#121821;color:inherit;font:inherit;font-weight:600}.pqv-out{margin-top:10px}.pqv-verdict.ok{color:#3fb950;font-weight:700}.pqv-verdict.bad{color:#f85149;font-weight:700}.pqv-note{opacity:.75;font-size:.9em}
-.share{display:inline-block;margin:6px 10px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;text-decoration:none;font-weight:600}
+.pqv button{cursor:pointer;margin:6px 8px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;background:#121821;color:inherit;font:inherit;font-weight:600}.pqv-out{margin-top:10px}.pqv-note{color:#9da7b3;font-size:14px}.pqv-verdict.ok{color:#3fb950;font-weight:700}.pqv-verdict.bad{color:#f85149;font-weight:700}.pqv-note{opacity:.75;font-size:.9em}
+.share{cursor:pointer;background:#121821;color:var(--acc);font:inherit;display:inline-block;margin:6px 10px 6px 0;padding:9px 14px;border-radius:8px;border:1px solid #2b3a4d;text-decoration:none;font-weight:600}
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mute:#9da7b3;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--acc:#58a6ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 main{max-width:1060px;margin:0 auto;padding:32px 20px 64px}a{color:var(--acc)}h1{font-size:2rem;margin:.2em 0}
@@ -21,7 +21,7 @@ h2{margin-top:2.2em;border-bottom:1px solid var(--line);padding-bottom:.3em}.mut
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .big{font-size:2.1rem;font-weight:700}.small{font-size:.9rem}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+img{max-width:100%;height:auto}select,input{background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:9px 12px;font:inherit}select{margin:0 14px 8px 6px}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #58a6ff;outline-offset:2px}nav.top{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 18px}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--mute);font-weight:600}.bar{height:14px;background:var(--acc);border-radius:3px}
 code{background:#1f2630;padding:.1em .35em;border-radius:4px;font-size:.9em}.pill{display:inline-block;padding:.1em .5em;border-radius:99px;font-size:.85em}
 .p0{background:#3d1416;color:#ffa198}.p50{background:#3a2a0b;color:#f2cc60}.p100{background:#12301a;color:#7ee787}
@@ -73,7 +73,7 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
     rank_html = model_html = curve_html = ""
     if survival:
         surv_html = f"""
-<h2>Survival after {survival['hours_later']} hours</h2>
+<h2 id="survival">Survival after {survival['hours_later']} hours</h2>
 <p>The same {survival['pools_checked']} pools from snapshot <code>{_e(survival['snapshot'])}</code> were read again at
 {_e(survival['checked_at'])}.</p>
 <div class="grid">
@@ -212,8 +212,10 @@ Raw rows: <a href="data/top250_latest.json">data/top250_latest.json</a>.</p>"""
 <style>{CSS}</style></head><body><main>
 <p class="mute small">Snapshot taken {_e(snap['taken_at'])} · Data provided by <a href="https://www.coingecko.com">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a></p>
 <h1>Long-Tail Trust Index — Solana</h1>
+<p style="font-size:1.2rem;max-width:780px">We check the newest Solana tokens the way safety scanners do, come back hours later, and count which ones died. Every number is signed and can be recomputed.</p>
+<nav class="top" aria-label="On this page"><a href="#survival">Which ones died</a><a href="#tokens">Browse every token</a><a href="#lookup">Look up one token</a><a href="#pqv">Check the signature</a></nav>
 <p><a class="share" href="https://x.com/intent/tweet?text={quote(share)}&amp;url={quote(SITE)}">Share these numbers on X</a>
-<a class="share" href="card.png">Download the summary card</a></p>
+<a class="share" href="card.png" download="long-tail-trust-index.png">Download the summary card</a></p>
 <details class="thr"><summary>Ready-made X thread from these numbers ({len(posts)} posts)</summary>
 {"".join(f'<p class="post">{_e(x)}</p>' for x in posts)}
 <button type="button" class="share" onclick="navigator.clipboard.writeText(document.getElementById('thr-raw').value).then(()=>this.textContent='Copied')">Copy the thread</button>
@@ -272,9 +274,9 @@ python run.py                                 # take your own snapshot</code></p
 SHA-256 and Ed25519 with the browser's built-in WebCrypto, ML-DSA-87 (FIPS 204) with the open
 <a href="https://github.com/paulmillr/noble-post-quantum">@noble/post-quantum</a> library. Our server takes no part in the check.
 The second button corrupts one byte of the post-quantum signature to show that the snapshot is then rejected.</p>
-<h2>Look up one token</h2>
+<h2 id="lookup">Look up one token</h2>
 <p>Paste a mint address or a name from this snapshot: <input id="q" type="text" placeholder="mint or name" style="width:min(520px,100%);padding:8px" aria-label="mint or name">
-<span id="qr" class="small"></span></p>
+<span id="qr" style="display:block;margin-top:8px" aria-live="polite"></span></p>
 <script>
 fetch("data/latest.json").then(r=>r.json()).then(s=>{{const rows=s.new_token_rows,el=document.getElementById("q"),out=document.getElementById("qr");
 el.oninput=()=>{{const v=el.value.trim().toLowerCase();if(v.length<3){{out.textContent="";return;}}
@@ -293,7 +295,7 @@ Subscribe: <a href="feed.json">JSON Feed</a> · the X thread as text: <a href="t
   pinned: "https://raw.githubusercontent.com/MaksimGalatin/longtail-trust-index/main/keys/PUBLIC_KEYS.json", pinnedLabel: "keys/PUBLIC_KEYS.json in the GitHub repository",
   fields: ["taken_at", "new_tokens.tokens_measured", "new_tokens.share_liquidity_under_10k", "clone_pressure_live.impostor_tokens_total"]}});</script>
 
-<h2>Every token, filterable</h2>
+<h2 id="tokens">Every token, filterable</h2>
 <p><label>Launchpad / DEX <select id="fDex" aria-label="launchpad filter"><option value="">all</option></select></label>
 <label>Minimum trust <select id="fTrust" aria-label="minimum trust"><option value="0">any</option><option value="50">50+</option><option value="75">75+</option><option value="100">100</option></select></label>
 <span id="fCount" class="small mute"></span></p>
@@ -303,7 +305,7 @@ fetch("data/latest.json").then(r=>r.json()).then(s=>{{const rows=s.new_token_row
 [...new Set(rows.map(r=>r.dex))].sort().forEach(d=>{{const o=document.createElement("option");o.value=o.textContent=d;dex.appendChild(o);}});
 const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}})[c]);
 const draw=()=>{{const f=rows.filter(r=>(!dex.value||r.dex===dex.value)&&r.trust>=+tr.value);cnt.textContent=f.length+" of "+rows.length+" tokens";
-tb.innerHTML=f.slice(0,200).map(r=>"<tr><td><a href=\"t/"+esc(r.mint)+".html\">"+esc((r.name||"").split(" / ")[0])+"</a></td><td>"+esc(r.dex)+"</td><td>"+r.trust+"</td><td>$"+Math.round(r.reserve_usd||0).toLocaleString()+"</td><td>"+(r.cg_gt_score==null?"–":r.cg_gt_score.toFixed(1))+"</td></tr>").join("");}};
+tb.innerHTML=f.slice(0,200).map(r=>"<tr><td><a href='t/"+esc(r.mint)+".html'>"+esc((r.name||"").split(" / ")[0])+"</a></td><td>"+esc(r.dex)+"</td><td>"+r.trust+"</td><td>$"+Math.round(r.reserve_usd||0).toLocaleString()+"</td><td>"+(r.cg_gt_score==null?"–":r.cg_gt_score.toFixed(1))+"</td></tr>").join("");}};
 dex.onchange=tr.onchange=draw;draw();}});
 </script>
 <p>Press kit, key findings and how to cite: <a href="press.html">press.html</a>. Data license: CC BY 4.0 (code: MIT). Citation: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/CITATION.cff">CITATION.cff</a>.</p>

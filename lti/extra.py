@@ -73,10 +73,10 @@ def by_activity(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, An
 
 def svg_bars(rows: list[dict[str, Any]], title: str) -> str:
     """Горизонтальные столбцы «доля умерших» с полосой доверительного интервала; без внешних библиотек."""
-    w, rh, left = 640, 30, 170
+    w, rh, left = 440, 32, 158
     h = 40 + rh * len(rows)
     sx = (w - left - 60) / 100
-    parts = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{title}" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">',
+    parts = [f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{title}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:440px">',
              f'<text x="0" y="18" fill="currentColor" font-size="14" font-weight="600">{title}</text>']
     for i, r in enumerate(rows):
         y = 34 + i * rh

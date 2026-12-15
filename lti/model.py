@@ -47,8 +47,31 @@ def evaluate(snap: dict[str, Any], surv: dict[str, Any]) -> dict[str, Any]:
         w = _fit(Z[m], y[m])
         loo[i] = 1 / (1 + np.exp(-(w[0] + Z[i] @ w[1:])))
     w = _fit(Z, y)
-    return {"pools": int(len(y)), "dead": int(y.sum()), "hours_later": surv.get("hours_later"),
+    # калибровка: предсказанная вероятность смерти (вне выборки) против фактической доли умерших в той же корзине
+    cal = []
+    for lo, hi in ((0, 0.2), (0.2, 0.5), (0.5, 1.01)):
+        m = (loo >= lo) & (loo < hi)
+        if m.any():
+            cal.append({"predicted": f"{lo:.0%}–{min(hi, 1):.0%}", "pools": int(m.sum()), "mean_predicted": round(float(loo[m].mean()), 3),
+                        "actual_dead": round(float(y[m].mean()), 3)})
+    return {"calibration": cal, "pools": int(len(y)), "dead": int(y.sum()), "hours_later": surv.get("hours_later"),
             "auc_leave_one_out": round(_auc(loo, y), 3),
             "auc_single_feature": {f: round(_auc(Z[:, k], y), 3) for k, f in enumerate(FEATURES)},
             "weights_standardized": {f: round(float(w[k + 1]), 2) for k, f in enumerate(FEATURES)},
             "caveat": "one observation window; must be re-tested on the next snapshot (out of time) before it is trusted"}
+
+
+def out_of_time(old: tuple[dict, dict], new: tuple[dict, dict]) -> dict[str, Any] | None:
+    """Настоящая проверка: модель обучена на старом окне, оценивается на НОВОМ окне, которого не видела."""
+    ra, rb = _join(*old), _join(*new)
+    if len(ra) < 20 or len(rb) < 20:
+        return None
+    Xa = np.array([_x(r) for r in ra], dtype=float); ya = np.array([1.0 if r.get("dead") else 0.0 for r in ra])
+    Xb = np.array([_x(r) for r in rb], dtype=float); yb = np.array([1.0 if r.get("dead") else 0.0 for r in rb])
+    if ya.sum() == 0 or yb.sum() == 0 or yb.sum() == len(yb):
+        return None
+    mu, sd = Xa.mean(0), Xa.std(0) + 1e-9
+    w = _fit((Xa - mu) / sd, ya)
+    p = 1 / (1 + np.exp(-(w[0] + ((Xb - mu) / sd) @ w[1:])))
+    return {"trained_on": old[1].get("snapshot"), "tested_on": new[1].get("snapshot"), "pools": int(len(yb)), "dead": int(yb.sum()),
+            "auc_out_of_time": round(_auc(p, yb), 3)}

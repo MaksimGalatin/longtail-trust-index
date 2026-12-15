@@ -96,6 +96,7 @@ median liquidity $1,228. Exiting a position is the real problem.</li>
 leave-one-out AUC of <b>0.936</b> on these 111 pools; buys alone reach 0.92,
 liquidity alone 0.717, the trust score alone 0.756. This is <b>one 7-hour window</b>:
 the daily workflow re-tests it on the next snapshot before anyone should rely on it. Code: <code>lti/model.py</code>.</p>
+<p>Calibration (out-of-sample predictions grouped, against what happened): predicted 0%–20% → 86 pools, mean predicted 6%, actually dead 5%; predicted 20%–50% → 9 pools, mean predicted 29%, actually dead 33%; predicted 50%–100% → 16 pools, mean predicted 81%, actually dead 88%.</p>
 <h3>When they die</h3>
 <p>The same pools were read at 2.6 h, 7 h. Dead at 2.6 h: 21 of 111; dead at 7 h: 21. Died in between: <b>0</b>; came back to ≥ $1,000: <b>0</b>. Every death in this window happened in the first hours; nothing died later and nothing came back.</p>
 <h3>CoinGecko's GT Score against our four checks</h3>
@@ -162,6 +163,20 @@ Subscribe: <a href="feed.json">JSON Feed</a> · the X thread as text: <a href="t
   pinned: "https://raw.githubusercontent.com/MaksimGalatin/longtail-trust-index/main/keys/PUBLIC_KEYS.json", pinnedLabel: "keys/PUBLIC_KEYS.json in the GitHub repository",
   fields: ["taken_at", "new_tokens.tokens_measured", "new_tokens.share_liquidity_under_10k", "clone_pressure_live.impostor_tokens_total"]});</script>
 
+<h2>Every token, filterable</h2>
+<p><label>Launchpad / DEX <select id="fDex" aria-label="launchpad filter"><option value="">all</option></select></label>
+<label>Minimum trust <select id="fTrust" aria-label="minimum trust"><option value="0">any</option><option value="50">50+</option><option value="75">75+</option><option value="100">100</option></select></label>
+<span id="fCount" class="small mute"></span></p>
+<div class="tw"><table id="fTable" tabindex="0"><thead><tr><th>token</th><th>dex</th><th>trust</th><th>liquidity</th><th>CoinGecko GT score</th></tr></thead><tbody></tbody></table></div>
+<script>
+fetch("data/latest.json").then(r=>r.json()).then(s=>{const rows=s.new_token_rows,dex=document.getElementById("fDex"),tr=document.getElementById("fTrust"),tb=document.querySelector("#fTable tbody"),cnt=document.getElementById("fCount");
+[...new Set(rows.map(r=>r.dex))].sort().forEach(d=>{const o=document.createElement("option");o.value=o.textContent=d;dex.appendChild(o);});
+const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const draw=()=>{const f=rows.filter(r=>(!dex.value||r.dex===dex.value)&&r.trust>=+tr.value);cnt.textContent=f.length+" of "+rows.length+" tokens";
+tb.innerHTML=f.slice(0,200).map(r=>"<tr><td><a href="t/"+esc(r.mint)+".html">"+esc((r.name||"").split(" / ")[0])+"</a></td><td>"+esc(r.dex)+"</td><td>"+r.trust+"</td><td>$"+Math.round(r.reserve_usd||0).toLocaleString()+"</td><td>"+(r.cg_gt_score==null?"–":r.cg_gt_score.toFixed(1))+"</td></tr>").join("");};
+dex.onchange=tr.onchange=draw;draw();});
+</script>
+<p>Press kit, key findings and how to cite: <a href="press.html">press.html</a>. Data license: CC BY 4.0 (code: MIT). Citation: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/CITATION.cff">CITATION.cff</a>.</p>
 <h2>How to read this index</h2>
 <ul>
 <li><b>Trust score</b> (0–100) is four on-chain checks at the moment of the snapshot: mint authority revoked, freeze authority revoked, liquidity ≥ $10,000, sells seen when there were many buys. It describes the token's settings, not its future.</li>

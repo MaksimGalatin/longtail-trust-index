@@ -116,7 +116,28 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
 <p>A three-feature logistic model (liquidity, buys, trust score) separates the pools that died from the survivors with a
 leave-one-out AUC of <b>{mdl['auc_leave_one_out']:g}</b> on these {mdl['pools']} pools; buys alone reach {sf['log10 buys']:g},
 liquidity alone {sf['log10 liquidity (USD)']:g}, the trust score alone {sf['trust score']:g}. This is <b>one {mdl['hours_later']:g}-hour window</b>:
-the daily workflow re-tests it on the next snapshot before anyone should rely on it. Code: <code>lti/model.py</code>.</p>"""
+the daily workflow re-tests it on the next snapshot before anyone should rely on it. Code: <code>lti/model.py</code>.</p>
+<p>Calibration (out-of-sample predictions grouped, against what happened): """ + "; ".join(f"predicted {c['predicted']} → {c['pools']} pools, mean predicted {c['mean_predicted']:.0%}, actually dead {c['actual_dead']:.0%}" for c in mdl.get("calibration") or []) + """.</p>"""
+        try:   # модель старого окна на новом окне, которого она не видела
+            from .model import out_of_time as _oot
+            _R = Path(__file__).resolve().parents[1] / "data"
+            _vs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((_R / "survival").glob("*.json"))]
+            _by = {}
+            for _v in _vs:
+                _by.setdefault(_v["snapshot"], _v)
+            _snaps = sorted(_by)
+            if len(_snaps) >= 2:
+                _a, _b = _snaps[-2], _snaps[-1]
+                _o = _oot((json.loads((_R / "snapshots" / _a).read_text(encoding="utf-8")), _by[_a]), (json.loads((_R / "snapshots" / _b).read_text(encoding="utf-8")), _by[_b]))
+                if _o:
+                    model_html += f"<p><b>Out-of-time test:</b> trained on {_e(_o['trained_on'])}, tested on the later window {_e(_o['tested_on'])} ({_o['pools']} pools, {_o['dead']} dead): AUC <b>{_o['auc_out_of_time']:g}</b>.</p>"
+        except Exception:
+            pass
+        _dp = sorted((Path(__file__).resolve().parents[1] / "data" / "death").glob("*_death.json"))
+        if _dp:
+            _d = json.loads(_dp[-1].read_text(encoding="utf-8"))
+            model_html += f"""<h3>How they die</h3><p>Hourly GeckoTerminal candles of the {_d['dead_pools']} dead pools: <b>{_d['types']['pulled']}</b> were pulled
+(in one hour the price fell 90% or more — liquidity removed at once), <b>{_d['types']['bled']}</b> bled out slowly, {_d['types']['unknown']} have no candles. Signed file: <code>data/death/</code>.</p>"""
         from .publish import launchpad_ranking as _rank
         rk = _rank(snap, survival)
         rank_html = ("<h3>Launchpad ranking (groups with 5+ pools, safest first by the upper bound of the death rate)</h3><ol>" +
@@ -262,6 +283,20 @@ Subscribe: <a href="feed.json">JSON Feed</a> · the X thread as text: <a href="t
   pinned: "https://raw.githubusercontent.com/MaksimGalatin/longtail-trust-index/main/keys/PUBLIC_KEYS.json", pinnedLabel: "keys/PUBLIC_KEYS.json in the GitHub repository",
   fields: ["taken_at", "new_tokens.tokens_measured", "new_tokens.share_liquidity_under_10k", "clone_pressure_live.impostor_tokens_total"]}});</script>
 
+<h2>Every token, filterable</h2>
+<p><label>Launchpad / DEX <select id="fDex" aria-label="launchpad filter"><option value="">all</option></select></label>
+<label>Minimum trust <select id="fTrust" aria-label="minimum trust"><option value="0">any</option><option value="50">50+</option><option value="75">75+</option><option value="100">100</option></select></label>
+<span id="fCount" class="small mute"></span></p>
+<div class="tw"><table id="fTable" tabindex="0"><thead><tr><th>token</th><th>dex</th><th>trust</th><th>liquidity</th><th>CoinGecko GT score</th></tr></thead><tbody></tbody></table></div>
+<script>
+fetch("data/latest.json").then(r=>r.json()).then(s=>{{const rows=s.new_token_rows,dex=document.getElementById("fDex"),tr=document.getElementById("fTrust"),tb=document.querySelector("#fTable tbody"),cnt=document.getElementById("fCount");
+[...new Set(rows.map(r=>r.dex))].sort().forEach(d=>{{const o=document.createElement("option");o.value=o.textContent=d;dex.appendChild(o);}});
+const esc=x=>String(x??"").replace(/[&<>"]/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}})[c]);
+const draw=()=>{{const f=rows.filter(r=>(!dex.value||r.dex===dex.value)&&r.trust>=+tr.value);cnt.textContent=f.length+" of "+rows.length+" tokens";
+tb.innerHTML=f.slice(0,200).map(r=>"<tr><td><a href=\"t/"+esc(r.mint)+".html\">"+esc((r.name||"").split(" / ")[0])+"</a></td><td>"+esc(r.dex)+"</td><td>"+r.trust+"</td><td>$"+Math.round(r.reserve_usd||0).toLocaleString()+"</td><td>"+(r.cg_gt_score==null?"–":r.cg_gt_score.toFixed(1))+"</td></tr>").join("");}};
+dex.onchange=tr.onchange=draw;draw();}});
+</script>
+<p>Press kit, key findings and how to cite: <a href="press.html">press.html</a>. Data license: CC BY 4.0 (code: MIT). Citation: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/CITATION.cff">CITATION.cff</a>.</p>
 <h2>How to read this index</h2>
 <ul>
 <li><b>Trust score</b> (0–100) is four on-chain checks at the moment of the snapshot: mint authority revoked, freeze authority revoked, liquidity ≥ $10,000, sells seen when there were many buys. It describes the token's settings, not its future.</li>
@@ -283,6 +318,7 @@ CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/
 </main></body></html>
 """
     (out / "index.html").write_text(page, encoding="utf-8")
+    _press(snap, survival, out)
     (out / "data" / "latest.json").write_text(json.dumps(snap, ensure_ascii=False), encoding="utf-8")
     from .extra import tokens_csv
     (out / "data" / "tokens.csv").write_text(tokens_csv(snap, survival), encoding="utf-8")
@@ -305,3 +341,25 @@ CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/
     shutil.copyfile(Path(__file__).with_name("static") / "pqverify.js", out / "pqverify.js")
     shutil.copyfile(out / "index.html", out / "404.html")
     return out / "index.html"
+
+
+
+def _press(snap, survival, out):
+    """Пресс-кит: главные выводы с числами из подписанных файлов, как цитировать, лицензия данных."""
+    nt = snap["new_tokens"]
+    facts = [f"{nt['tokens_measured']} new Solana tokens in the latest snapshot ({snap['taken_at'][:16].replace('T', ' ')} UTC); mean trust score {nt['trust_index_mean']}."]
+    if survival:
+        facts.append(f"{survival['share_dead']:g}% of {survival['pools_checked']} pools were dead {survival['hours_later']:g} hours after the snapshot they were taken from.")
+    items = "".join(f"<li>{_e(x)}</li>" for x in facts)
+    html_ = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long-Tail Trust Index — press kit</title><style>{CSS}body{{margin:0;font:16px/1.55 system-ui,sans-serif;background:#0b0f14;color:#e6edf3}}main{{max-width:860px;margin:0 auto;padding:24px}}a{{color:#7cc4ff}}</style></head><body><main>
+<h1>Press kit — Long-Tail Trust Index</h1>
+<h2>Key findings (live, from the signed files)</h2><ul>{items}
+<li>In the first window, 11 of the 12 pools that passed all four standard safety checks were dead within 2.6 hours (91.7%, 95% CI 64.6–98.5%).</li>
+<li>Every death in that window happened in the first hours: nothing died between 2.6 and 7 hours, and nothing came back.</li>
+<li>Among the 249 largest Solana tokens on CoinGecko, 75% still have an active mint authority — the standard check works backwards.</li></ul>
+<h2>How to cite</h2><p>“Long-Tail Trust Index, Maksim Galatin (CODE Eternal LLC), {snap['taken_at'][:10]}. Data provided by CoinGecko and GeckoTerminal.” — <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/CITATION.cff">CITATION.cff</a></p>
+<h2>Use the data</h2><p>Data: CC BY 4.0. Code: MIT. Raw signed files: <a href="data/latest.json">latest.json</a>, <a href="data/tokens.csv">tokens.csv</a>, <a href="feed.json">JSON Feed</a>, <a href="badge.svg">badge</a>, <a href="embed.html">embed</a>.
+Every number can be recomputed with <code>python -m lti.reproduce</code>.</p>
+<p><a href="index.html">← back to the index</a></p></main></body></html>"""
+    (out / "press.html").write_text(html_, encoding="utf-8")

@@ -101,7 +101,7 @@ cd longtail-trust-index
 pip install -r requirements.txt               # `cryptography` (>= 50 for ML-DSA) and Pillow for the share card
 python -m lti.verify docs/data/latest.json    # sha256 + Ed25519 + ML-DSA-87; keys must match keys/PUBLIC_KEYS.json
 python run.py                                 # take your own snapshot (about 10–15 min on public rate limits)
-python -m pytest -q                           # 26 offline tests
+python -m pytest -q                           # 28 offline tests
 ```
 
 No API key is needed. `.env.example` lists the optional settings.
@@ -118,6 +118,10 @@ The site builds a 1200×630 summary card ([`docs/card.png`](docs/card.png), also
 ![clone pressure](docs/screenshots/2_clone_pressure.png)
 ![lowest-trust tokens](docs/screenshots/3_lowest-trust.png)
 ![live impostors](docs/screenshots/4_live.png)
+
+## Embargoed releases, post-quantum
+
+A journalist can get a snapshot before it is public: `python -m lti.pqseal seal data/latest.json journalist.public.json > sealed.json` encrypts it with **X25519 + ML-KEM-1024 (FIPS 203) → AES-256-GCM**; only their key opens it (`open`). The published files stay signed with ML-DSA-87 as before.
 
 ## Limits, stated plainly
 

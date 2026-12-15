@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this data or code, please cite it as below."
+title: "Long-Tail Trust Index — signed survival snapshots of new Solana tokens"
+authors:
+  - family-names: Galatin
+    given-names: Maksim
+    affiliation: "CODE Eternal LLC"
+repository-code: "https://github.com/MaksimGalatin/longtail-trust-index"
+url: "https://maksimgalatin.github.io/longtail-trust-index/"
+license: MIT
+date-released: 2026-12-14
+keywords: [solana, defi, memecoins, survival analysis, coingecko, geckoterminal, post-quantum signatures]

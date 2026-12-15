@@ -62,7 +62,8 @@ def evaluate(snap: dict[str, Any], surv: dict[str, Any]) -> dict[str, Any]:
 
 
 def out_of_time(old: tuple[dict, dict], new: tuple[dict, dict]) -> dict[str, Any] | None:
-    """Настоящая проверка: модель обучена на старом окне, оценивается на НОВОМ окне, которого не видела."""
+    """Настоящая проверка: модель обучена на старом окне, оценивается на НОВОМ окне, которого не видела.
+    auc_alive_at_start — то же, но без пулов, пустых уже в снимке: их «смерть» угадать нетрудно, и она завышает оценку."""
     ra, rb = _join(*old), _join(*new)
     if len(ra) < 20 or len(rb) < 20:
         return None
@@ -73,5 +74,6 @@ def out_of_time(old: tuple[dict, dict], new: tuple[dict, dict]) -> dict[str, Any
     mu, sd = Xa.mean(0), Xa.std(0) + 1e-9
     w = _fit((Xa - mu) / sd, ya)
     p = 1 / (1 + np.exp(-(w[0] + ((Xb - mu) / sd) @ w[1:])))
+    al = np.array([(r.get("before") or 0) >= 100 for r in rb], bool)
     return {"trained_on": old[1].get("snapshot"), "tested_on": new[1].get("snapshot"), "pools": int(len(yb)), "dead": int(yb.sum()),
-            "auc_out_of_time": round(_auc(p, yb), 3)}
+            "auc_out_of_time": round(_auc(p, yb), 3), "pools_alive_at_start": int(al.sum()), "auc_alive_at_start": round(_auc(p[al], yb[al]), 3)}

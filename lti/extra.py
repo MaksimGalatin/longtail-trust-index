@@ -123,6 +123,16 @@ def by_name_copy(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, A
     return _group(_join(snap, surv), lambda r: "copied name" if c.get(_base_name(r), 0) > 1 else "unique name")
 
 
+def alive_at_start(surv: dict[str, Any], usd: float = 100.0) -> dict[str, Any]:
+    """Замер без пулов, которые уже в снимке держали меньше $100: «смерть» такого пула — не событие, он был пуст до наблюдения."""
+    rows = [r for r in surv["rows"] if (r.get("before") or 0) >= usd]
+    dead = sum(1 for r in rows if r.get("dead"))
+    lo, hi = wilson(dead, len(rows)) if rows else (0.0, 0.0)
+    return {**surv, "rows": rows, "pools_checked": len(rows), "dead": dead, "share_dead": round(100 * dead / len(rows), 1) if rows else 0.0,
+            "ci": (lo, hi), "empty_at_start": len(surv["rows"]) - len(rows),
+            "empty_counted_dead": sum(1 for r in surv["rows"] if r.get("dead") and (r.get("before") or 0) < usd)}
+
+
 def copies_sentence(groups: list[dict[str, Any]]) -> str:
     """Вывод о копиях строится из чисел: во втором окне он перевернулся, жёсткая фраза в шаблоне соврала бы."""
     g = {x["group"]: x for x in groups}

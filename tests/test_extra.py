@@ -88,3 +88,23 @@ def test_copies_sentence_follows_the_numbers():
     assert "less often" in copies_sentence([g("unique name", 20.9, 12.9, 32.1), g("copied name", 16.4, 9.2, 27.6)])
     assert "more often" in copies_sentence([g("unique name", 12.7, 6.3, 24), g("copied name", 25, 15.5, 37.7)])
     assert "overlap" not in copies_sentence([g("unique name", 5, 2, 9), g("copied name", 60, 45, 70)])
+
+
+def _window(name, hours):
+    d = ROOT / "data"
+    return (json.loads((d / "snapshots" / f"{name}.json").read_text(encoding="utf-8")),
+            json.loads((d / "survival" / f"{name}_after_{hours}h.json").read_text(encoding="utf-8")))
+
+
+def test_pools_empty_at_start_are_reported():
+    """Числа README и карточки конкурса: доли без пулов, которые были пусты уже в снимке."""
+    from lti.extra import alive_at_start
+    a, b = alive_at_start(_window("20261214T1529Z", "7.0")[1]), alive_at_start(_window("20261214T2308Z", "6.1")[1])
+    assert (a["dead"], a["pools_checked"], a["share_dead"], a["empty_counted_dead"]) == (17, 106, 16.0, 4)
+    assert (b["dead"], b["pools_checked"], b["share_dead"], b["empty_counted_dead"]) == (12, 116, 10.3, 12)
+
+
+def test_out_of_time_auc_with_and_without_empty_pools():
+    from lti.model import out_of_time
+    o = out_of_time(_window("20261214T1529Z", "2.6"), _window("20261214T2308Z", "3.5"))
+    assert o["auc_out_of_time"] == 0.91 and o["pools_alive_at_start"] == 116 and 0.84 <= o["auc_alive_at_start"] <= 0.86

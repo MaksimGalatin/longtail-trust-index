@@ -75,19 +75,21 @@ A second survival check at **7.0 h** read the same 111 pools again (signed, `dat
 - Static JSON API: `t/<mint>.json` — trust score, the four checks, survival, the snapshot's signature hash.
 - `python -m lti.reproduce` recomputes every published number from the rows of the signed files (trust of each row, the new-token summary, every survival summary) and exits 1 on any mismatch; it runs in CI and in the daily workflow. The site has a short "How to read this index" section for journalists.
 
-## The second window confirms the first — and CoinGecko's own score does not predict death
+## The second window: what held, what did not — and CoinGecko's own score does not predict death
 
 A second snapshot (14 Dec 23:08 UTC, 132 tokens) recorded every token's CoinGecko on-chain card *before* the outcome; the same pools were read again 3.5 hours later (signed: `data/survival/20261214T2308Z_after_3.5h.json`).
 
-- **The death rate replicated:** 24 of 128 pools dead (18.8 %), against 18.9 % in the first window. Read again at 6.1 h: still 24 — nothing died between 3.5 h and 6.1 h and nothing came back, as in the first window.
-- **The early-warning model held out of time:** trained only on the first window, it separated the dead from the living in the second with **AUC 0.91** (0.5 = coin flip).
-- **CoinGecko's GT Score did not:** AUC **0.514** — a coin flip; the top-10 holders' share 0.50; our four standard checks 0.438 — *worse* than a coin flip, the same "perfect score is a warning" effect as in the first window.
+- **The death rate looked the same, but that was luck.** By our definition 24 of 128 pools were dead (18.8 %), against 18.9 % in the first window. But 12 of those 24 already held under $100 when the snapshot was taken; in the first window it was 4 of 21. Without the pools that were empty from the start the rates are **10.3 %** (12 of 116, CI 6.0–17.2 %) and **16.0 %** (17 of 106, CI 10.3–24.2 %).
+- **Nothing died late in either window.** Read again at 6.1 h: still 24. No pool died between the first and the second re-check, none came back.
+- **A perfect score stayed a warning:** 3 of 3 such pools died, after 11 of 12 in the first window. Together 14 of 15 (93.3 %, CI 70.2–98.8 %), against 31 of 224 (13.8 %) for a score of 75. None of these 15 was empty at the start.
+- **The early-warning model held out of time, less strongly than it first looked:** trained only on the first window, it scored **AUC 0.91** on the second (0.5 = coin flip). On the 116 pools that were not already empty it scores **0.85**: that is the number to rely on.
+- **CoinGecko's GT Score did not:** AUC **0.514** — a coin flip (0.483 without the empty pools); the top-10 holders' share 0.50; our four standard checks 0.438 — *worse* than a coin flip, the same "perfect score is a warning" effect as in the first window.
 
-Two windows on one day are not a law; the daily workflow keeps adding windows. But the direction is the same twice: liquidity and early buying predict death; static safety scores do not.
+Two windows on one day are not a law; the daily workflow keeps adding windows. But the direction is the same twice: heavy early buying is the signal that held (on its own AUC 0.92 in the first window and 0.81 in the second without the empty pools), and static safety scores did not. Liquidity on its own did not hold: 0.51 in the second window.
 
 ## How they die
 
-Hourly GeckoTerminal candles of the 21 dead pools of the first window (`python -m lti.death`, signed file in `data/death/`): **10 were pulled** — in one hour the price fell 90 % or more, the liquidity was removed at once — and **11 bled out** without such an hour. The early-warning model is calibrated: pools it gave 0–20 % died 4.7 % of the time, 20–50 % → 33 %, 50–100 % → 87.5 %.
+Hourly GeckoTerminal candles of the 21 dead pools of the first window (`python -m lti.death`, signed file in `data/death/`, where the two groups are labelled `pulled` and `bled`): in **10** the price fell 90 % or more within one hour; in the other **11** the candles show no such fall, and 10 of those 11 ended with less than a cent of liquidity — it was removed, not traded away. 15 of the 21 pools traded in a single hour, so hourly candles cannot show a slow decline. The early-warning model is calibrated: pools it gave 0–20 % died 4.7 % of the time, 20–50 % → 33 %, 50–100 % → 87.5 %.
 
 ## Copies of the hype
 
@@ -115,7 +117,7 @@ cd longtail-trust-index
 pip install -r requirements.txt               # `cryptography` (>= 50 for ML-DSA) and Pillow for the share card
 python -m lti.verify docs/data/latest.json    # sha256 + Ed25519 + ML-DSA-87; keys must match keys/PUBLIC_KEYS.json
 python run.py                                 # take your own snapshot (about 10–15 min on public rate limits)
-python -m pytest -q                           # 29 offline tests
+python -m pytest -q                           # 31 offline tests
 ```
 
 No API key is needed. `.env.example` lists the optional settings.
@@ -141,6 +143,9 @@ A journalist can get a snapshot before it is public: `python -m lti.pqseal seal 
 
 - Public endpoints are rate-limited; a snapshot covers the pools that answered.
 - Four checks are deliberately simple and transparent. They do not detect every scam.
+- "Dead" means: lost 90 % of liquidity **or** holds under $100. A pool that was already under $100 at the snapshot is counted as dead; the site and this README also give every headline without such pools.
+- Pools are not independent: one creator can launch many. Of the 12 perfect-score pools of the first window 6 are named BDOG and 2 STEVE (different mints), so the Wilson intervals are too narrow.
+- In both windows every token passed the mint, freeze and sell checks. What separates a score of 100 from 75 is only liquidity of $10,000 or more.
 - "Impostor in live pools" means a different mint trades under the same (folded) ticker; some may be honest namesakes.
 
 ## Built during the hackathon

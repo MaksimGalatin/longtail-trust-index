@@ -134,14 +134,13 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
                 _a, _b = _snaps[-2], _snaps[-1]
                 _o = _oot((json.loads((_R / "snapshots" / _a).read_text(encoding="utf-8")), _by[_a]), (json.loads((_R / "snapshots" / _b).read_text(encoding="utf-8")), _by[_b]))
                 if _o:
-                    model_html += f"<p><b>Out-of-time test:</b> trained on {_e(_o['trained_on'])}, tested on the later window {_e(_o['tested_on'])} ({_o['pools']} pools, {_o['dead']} dead): AUC <b>{_o['auc_out_of_time']:g}</b>.</p>"
+                    model_html += f"<p><b>Out-of-time test:</b> trained on {_e(_o['trained_on'])}, tested on the later window {_e(_o['tested_on'])} ({_o['pools']} pools, {_o['dead']} dead): AUC <b>{_o['auc_out_of_time']:g}</b>. Without the pools that were already empty at the snapshot ({_o['pools_alive_at_start']} pools left): AUC <b>{_o['auc_alive_at_start']:g}</b>.</p>"
         except Exception:
             pass
         _dp = sorted((Path(__file__).resolve().parents[1] / "data" / "death").glob("*_death.json"))
         if _dp:
             _d = json.loads(_dp[-1].read_text(encoding="utf-8"))
-            model_html += f"""<h3>How they die</h3><p>Hourly GeckoTerminal candles of the {_d['dead_pools']} dead pools of the window {_e(_d['survival_file'].split('/')[-1].split('_')[0])}: <b>{_d['types']['pulled']}</b> were pulled
-(in one hour the price fell 90% or more — liquidity removed at once), <b>{_d['types']['bled']}</b> bled out slowly, {_d['types']['unknown']} have no candles. Signed file: <code>data/death/</code>.</p>"""
+            model_html += f"""<h3>How they die</h3><p>Hourly GeckoTerminal candles of the {_d['dead_pools']} dead pools of the window {_e(_d['survival_file'].split('/')[-1].split('_')[0])}: in <b>{_d['types']['pulled']}</b> the price fell 90% or more within one hour; in the other <b>{_d['types']['bled']}</b> the hourly candles show no such fall{f" ({sum(1 for r in _d['rows'] if r['type'] == 'bled' and (r['after'] or 0) < 0.01)} of them ended with less than a cent of liquidity)" if _d.get("rows") else ""}. Most of these pools ({sum(1 for r in _d['rows'] if r['candles'] == 1)} of {_d['dead_pools']}) traded in a single hour, so candles cannot show a slow decline. Signed file: <code>data/death/</code>.</p>"""
         from .publish import launchpad_ranking as _rank
         rk = _rank(snap, survival)
         rank_html = ("<h3>Launchpad ranking (groups with 5+ pools, safest first by the upper bound of the death rate)</h3><ol>" +
@@ -154,12 +153,19 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
 <p class="small mute">The same pools re-read after the snapshot; each point is a signed file in <code>data/survival/</code>.</p>
 <div class="tw"><table><thead><tr><th>after</th><th>pools</th><th>dead</th><th>still ≥ $1,000</th><th>checked</th></tr></thead><tbody>{rows_c}</tbody></table></div>"""
         k = sum(1 for r in survival["rows"] if r.get("dead"))
+        from .extra import _join, alive_at_start
+        _al = alive_at_start(survival)
+        # вывод «балл 100 = ликвидность» верен, только пока остальные три проверки прошли все пулы окна
+        _all3 = all(not x.get("mint_authority") and not x.get("freeze_authority") and not ((x.get("buys_24h") or 0) >= 15 and not x.get("sells_24h")) for x in _join(snap, survival))
+        _why = ("Every pool here passed the authority and sell checks, so a perfect score simply means $10,000 or more of liquidity — " if _all3 else
+                "Revoked authorities plus $10,000 of liquidity is ") + "exactly what a fresh rug looks like before the liquidity is pulled."
         lo, hi = wilson(k, len(survival["rows"]))
         top = next((x for x in tb if x["group"] == "100"), None)
         rows_lp = "".join(f"<tr><td>{_e(x['group'])}</td><td>{x['pools']}</td><td>{x['dead']}</td><td><b>{x['dead_pct']:g}%</b> <span class='mute small'>({x['ci_low']:g}–{x['ci_high']:g}%)</span></td></tr>" for x in lp)
         surv_html += f"""
 <p>Share dead: <b>{survival['share_dead']:g}%</b>, 95% confidence interval <b>{lo:g}–{hi:g}%</b> (Wilson). Intervals are shown next to every share below, because some groups are small.</p>
-{"" if not top or top['dead_pct'] <= next((x['dead_pct'] for x in tb if x['group'] == '75–99'), 0) else f"<p class='callout'><b>A perfect score was the strongest warning sign.</b> {top['dead']} of the {top['pools']} pools that passed all four checks (trust 100) were dead {survival['hours_later']:g} hours later — {top['dead_pct']:g}% ({top['ci_low']:g}–{top['ci_high']:g}%), against {next((x['dead_pct'] for x in tb if x['group'] == '75–99'), 0):g}% for pools scoring 75–99. Revoked authorities plus $10k of liquidity is exactly what a fresh rug looks like before the liquidity is pulled.</p>"}
+<p class="callout"><b>Some of the dead were never alive.</b> {_al['empty_counted_dead']} of the {k} pools counted as dead already held under $100 when the snapshot was taken. Without them: <b>{_al['dead']} of {_al['pools_checked']}</b> pools died, <b>{_al['share_dead']:g}%</b> ({_al['ci'][0]:g}–{_al['ci'][1]:g}%).</p>
+{"" if not top or top['dead_pct'] <= next((x['dead_pct'] for x in tb if x['group'] == '75–99'), 0) else f"<p class='callout'><b>A perfect score was the strongest warning sign.</b> {top['dead']} of the {top['pools']} pools that passed all four checks (trust 100) were dead {survival['hours_later']:g} hours later — {top['dead_pct']:g}% ({top['ci_low']:g}–{top['ci_high']:g}%), against {next((x['dead_pct'] for x in tb if x['group'] == '75–99'), 0):g}% for pools scoring 75–99. {_why}</p>"}
 {curve_html}
 {rank_html}
 <h3>Where pools die: by launchpad and DEX</h3>
@@ -316,6 +322,7 @@ dex.onchange=tr.onchange=draw;draw();}});
 <li>Four checks are simple on purpose: a high score is not a guarantee, a low score is a reason to look closer.</li>
 <li>Ticker folding maps look-alikes (Cyrillic, Greek, zero-for-O, full-width) to one skeleton before comparing.</li>
 <li>Public endpoints have rate limits; tokens whose data did not arrive are left out, never guessed.</li>
+<li>Pools are not independent: one creator can launch many. In the first window 6 of the 12 perfect-score pools were named BDOG and 2 STEVE. The intervals treat pools as independent, so they are too narrow.</li>
 </ul>
 <footer>Data provided by <a href="https://www.coingecko.com">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a> · Solana JSON-RPC · Built by Maksim Galatin (CODE Eternal LLC) for the
 CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/MaksimGalatin/longtail-trust-index">source (MIT)</a></footer>

@@ -84,7 +84,8 @@ median liquidity $1,228. Exiting a position is the real problem.</li>
 <div class="card"><div class="big">78.1 vs 75</div>mean trust score: dead vs alive pools</div>
 </div>
 <p>Share dead: <b>18.8%</b>, 95% confidence interval <b>12.9–26.4%</b> (Wilson). Intervals are shown next to every share below, because some groups are small.</p>
-<p class='callout'><b>A perfect score was the strongest warning sign.</b> 3 of the 3 pools that passed all four checks (trust 100) were dead 6.1 hours later — 100% (43.8–100%), against 16.8% for pools scoring 75–99. Revoked authorities plus $10k of liquidity is exactly what a fresh rug looks like before the liquidity is pulled.</p>
+<p class="callout"><b>Some of the dead were never alive.</b> 12 of the 24 pools counted as dead already held under $100 when the snapshot was taken. Without them: <b>12 of 116</b> pools died, <b>10.3%</b> (6–17.2%).</p>
+<p class='callout'><b>A perfect score was the strongest warning sign.</b> 3 of the 3 pools that passed all four checks (trust 100) were dead 6.1 hours later — 100% (43.8–100%), against 16.8% for pools scoring 75–99. Every pool here passed the authority and sell checks, so a perfect score simply means $10,000 or more of liquidity — exactly what a fresh rug looks like before the liquidity is pulled.</p>
 <h3>Death curve of one snapshot</h3>
 <p class="small mute">The same pools re-read after the snapshot; each point is a signed file in <code>data/survival/</code>.</p>
 <div class="tw"><table><thead><tr><th>after</th><th>pools</th><th>dead</th><th>still ≥ $1,000</th><th>checked</th></tr></thead><tbody><tr><td>3.5 h</td><td>128</td><td><b>18.8%</b></td><td>55.5%</td><td class='small mute'>2026-12-15 02:35 UTC</td></tr><tr><td>6.1 h</td><td>128</td><td><b>18.8%</b></td><td>55.5%</td><td class='small mute'>2026-12-15 05:15 UTC</td></tr></tbody></table></div>
@@ -96,8 +97,7 @@ median liquidity $1,228. Exiting a position is the real problem.</li>
 leave-one-out AUC of <b>0.887</b> on these 128 pools; buys alone reach 0.788,
 liquidity alone 0.255, the trust score alone 0.562. This is <b>one 6.1-hour window</b>:
 the daily workflow re-tests it on the next snapshot before anyone should rely on it. Code: <code>lti/model.py</code>.</p>
-<p>Calibration (out-of-sample predictions grouped, against what happened): predicted 0%–20% → 100 pools, mean predicted 6%, actually dead 5%; predicted 20%–50% → 10 pools, mean predicted 35%, actually dead 30%; predicted 50%–100% → 18 pools, mean predicted 82%, actually dead 89%.</p><p><b>Out-of-time test:</b> trained on 20261214T1529Z.json, tested on the later window 20261214T2308Z.json (128 pools, 24 dead): AUC <b>0.91</b>.</p><h3>How they die</h3><p>Hourly GeckoTerminal candles of the 21 dead pools of the window 20261214T1529Z: <b>10</b> were pulled
-(in one hour the price fell 90% or more — liquidity removed at once), <b>11</b> bled out slowly, 0 have no candles. Signed file: <code>data/death/</code>.</p>
+<p>Calibration (out-of-sample predictions grouped, against what happened): predicted 0%–20% → 100 pools, mean predicted 6%, actually dead 5%; predicted 20%–50% → 10 pools, mean predicted 35%, actually dead 30%; predicted 50%–100% → 18 pools, mean predicted 82%, actually dead 89%.</p><p><b>Out-of-time test:</b> trained on 20261214T1529Z.json, tested on the later window 20261214T2308Z.json (128 pools, 24 dead): AUC <b>0.91</b>. Without the pools that were already empty at the snapshot (116 pools left): AUC <b>0.849</b>.</p><h3>How they die</h3><p>Hourly GeckoTerminal candles of the 21 dead pools of the window 20261214T1529Z: in <b>10</b> the price fell 90% or more within one hour; in the other <b>11</b> the hourly candles show no such fall (10 of them ended with less than a cent of liquidity). Most of these pools (15 of 21) traded in a single hour, so candles cannot show a slow decline. Signed file: <code>data/death/</code>.</p>
 <h3>When they die</h3>
 <p>The same pools were read at 3.5 h, 6.1 h. Dead at 3.5 h: 24 of 128; dead at 6.1 h: 24. Died in between: <b>0</b>; came back to ≥ $1,000: <b>0</b>. Every death in this window happened in the first hours; nothing died later and nothing came back.</p>
 <h3>CoinGecko's GT Score against our four checks</h3>
@@ -193,6 +193,7 @@ dex.onchange=tr.onchange=draw;draw();});
 <li>Four checks are simple on purpose: a high score is not a guarantee, a low score is a reason to look closer.</li>
 <li>Ticker folding maps look-alikes (Cyrillic, Greek, zero-for-O, full-width) to one skeleton before comparing.</li>
 <li>Public endpoints have rate limits; tokens whose data did not arrive are left out, never guessed.</li>
+<li>Pools are not independent: one creator can launch many. In the first window 6 of the 12 perfect-score pools were named BDOG and 2 STEVE. The intervals treat pools as independent, so they are too narrow.</li>
 </ul>
 <footer>Data provided by <a href="https://www.coingecko.com">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a> · Solana JSON-RPC · Built by Maksim Galatin (CODE Eternal LLC) for the
 CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/MaksimGalatin/longtail-trust-index">source (MIT)</a></footer>

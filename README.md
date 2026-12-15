@@ -26,7 +26,7 @@ Live site: https://maksimgalatin.github.io/longtail-trust-index/
 | CoinGecko coins / with a Solana address | **20,828 / 6,878** |
 | top 250 Solana tokens whose ticker is copied | **37 (58 namesakes)** |
 | impostor tokens in live pools, 24 top tickers | **138** |
-| pools dead after 3.5 h | **18.8% of 128** |
+| pools dead after 6.1 h | **18.8% of 128** |
 | mean trust: dead vs alive | **78.1 vs 75** |
 
 Signature: `ed25519+ML-DSA-87`, sha256 `35e96c0f8b74c914…` · Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)
@@ -79,7 +79,7 @@ A second survival check at **7.0 h** read the same 111 pools again (signed, `dat
 
 A second snapshot (14 Dec 23:08 UTC, 132 tokens) recorded every token's CoinGecko on-chain card *before* the outcome; the same pools were read again 3.5 hours later (signed: `data/survival/20261214T2308Z_after_3.5h.json`).
 
-- **The death rate replicated:** 24 of 128 pools dead (18.8 %), against 18.9 % in the first window.
+- **The death rate replicated:** 24 of 128 pools dead (18.8 %), against 18.9 % in the first window. Read again at 6.1 h: still 24 — nothing died between 3.5 h and 6.1 h and nothing came back, as in the first window.
 - **The early-warning model held out of time:** trained only on the first window, it separated the dead from the living in the second with **AUC 0.91** (0.5 = coin flip).
 - **CoinGecko's GT Score did not:** AUC **0.514** — a coin flip; the top-10 holders' share 0.50; our four standard checks 0.438 — *worse* than a coin flip, the same "perfect score is a warning" effect as in the first window.
 

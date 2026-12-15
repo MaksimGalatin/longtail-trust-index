@@ -15,7 +15,7 @@
  "program": "spl-token",
  "survival": {
   "dead": true,
-  "hours_later": 3.5
+  "hours_later": 6.1
  },
  "snapshot_taken_at": "2026-12-14T23:08:35+00:00",
  "snapshot_sha256": "35e96c0f8b74c9142c25190be811555b5a63607da643f2608ef0d1147ee1fd60",

@@ -91,7 +91,7 @@ Hourly GeckoTerminal candles of the 21 dead pools of the first window (`python -
 
 ## Copies of the hype
 
-Half of the new tokens in the first window (**50.5 %**, 56 of 111) share their name with another new token — "steve" 11 times, "bdog" 9, "pepeai" 5. Copied names died more often (25 % vs 12.7 % for unique names); the 95 % intervals overlap (15.5–37.7 % and 6.3–24 %), so this is a lead, not a law. Dangerous Token-2022 extensions were rare: one transfer fee, no permanent delegate or transfer hook among 111 tokens; one token had an FDV over 100× its liquidity.
+Half of the new tokens in the first window (**50.5 %**, 56 of 111) share their name with another new token — "steve" 11 times, "bdog" 9, "pepeai" 5. In the first window copied names died more often (25 % vs 12.7 % for unique names, overlapping 95 % intervals); **the second window did not confirm it** (16.4 % vs 20.9 %), so we make no claim that a copied name predicts death. Dangerous Token-2022 extensions were rare: one transfer fee, no permanent delegate or transfer hook among 111 tokens; one token had an FDV over 100× its liquidity.
 
 ## The standard safety check works backwards
 
@@ -115,7 +115,7 @@ cd longtail-trust-index
 pip install -r requirements.txt               # `cryptography` (>= 50 for ML-DSA) and Pillow for the share card
 python -m lti.verify docs/data/latest.json    # sha256 + Ed25519 + ML-DSA-87; keys must match keys/PUBLIC_KEYS.json
 python run.py                                 # take your own snapshot (about 10–15 min on public rate limits)
-python -m pytest -q                           # 28 offline tests
+python -m pytest -q                           # 29 offline tests
 ```
 
 No API key is needed. `.env.example` lists the optional settings.

@@ -123,6 +123,18 @@ def by_name_copy(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, A
     return _group(_join(snap, surv), lambda r: "copied name" if c.get(_base_name(r), 0) > 1 else "unique name")
 
 
+def copies_sentence(groups: list[dict[str, Any]]) -> str:
+    """Вывод о копиях строится из чисел: во втором окне он перевернулся, жёсткая фраза в шаблоне соврала бы."""
+    g = {x["group"]: x for x in groups}
+    c, u = g.get("copied name"), g.get("unique name")
+    nums = "; ".join(f"{x['group']} {x['dead_pct']:g}% of {x['pools']} (95% CI {x['ci_low']:g}–{x['ci_high']:g}%)" for x in groups) + "."
+    if not c or not u:
+        return nums
+    word = "more often" if c["dead_pct"] > u["dead_pct"] else "less often" if c["dead_pct"] < u["dead_pct"] else "equally often"
+    overlap = c["ci_low"] <= u["ci_high"] and u["ci_low"] <= c["ci_high"]
+    return f"Share dead: {nums} Copied names died {word} in this window" + (", but the intervals overlap: no proven difference." if overlap else ".")
+
+
 def risky_extensions_share(snap: dict[str, Any]) -> dict[str, Any]:
     from collections import Counter
     mf = (snap.get("raw") or {}).get("mint_facts") or {}

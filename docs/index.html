@@ -96,17 +96,17 @@ median liquidity $1,228. Exiting a position is the real problem.</li>
 leave-one-out AUC of <b>0.887</b> on these 128 pools; buys alone reach 0.788,
 liquidity alone 0.255, the trust score alone 0.562. This is <b>one 3.5-hour window</b>:
 the daily workflow re-tests it on the next snapshot before anyone should rely on it. Code: <code>lti/model.py</code>.</p>
-<p>Calibration (out-of-sample predictions grouped, against what happened): predicted 0%–20% → 100 pools, mean predicted 6%, actually dead 5%; predicted 20%–50% → 10 pools, mean predicted 35%, actually dead 30%; predicted 50%–100% → 18 pools, mean predicted 82%, actually dead 89%.</p><p><b>Out-of-time test:</b> trained on 20261214T1529Z.json, tested on the later window 20261214T2308Z.json (128 pools, 24 dead): AUC <b>0.91</b>.</p><h3>How they die</h3><p>Hourly GeckoTerminal candles of the 21 dead pools: <b>10</b> were pulled
+<p>Calibration (out-of-sample predictions grouped, against what happened): predicted 0%–20% → 100 pools, mean predicted 6%, actually dead 5%; predicted 20%–50% → 10 pools, mean predicted 35%, actually dead 30%; predicted 50%–100% → 18 pools, mean predicted 82%, actually dead 89%.</p><p><b>Out-of-time test:</b> trained on 20261214T1529Z.json, tested on the later window 20261214T2308Z.json (128 pools, 24 dead): AUC <b>0.91</b>.</p><h3>How they die</h3><p>Hourly GeckoTerminal candles of the 21 dead pools of the window 20261214T1529Z: <b>10</b> were pulled
 (in one hour the price fell 90% or more — liquidity removed at once), <b>11</b> bled out slowly, 0 have no candles. Signed file: <code>data/death/</code>.</p>
 <h3>When they die</h3>
 <p>One survival check so far; the daily workflow adds the next one.</p>
 <h3>CoinGecko's GT Score against our four checks</h3>
 <p>Both scores were taken at the snapshot, before the outcome. Which one separates the 24 dead pools from the living among 128? AUC (0.5 = coin flip, 1.0 = perfect): CoinGecko GT Score <b>0.514</b>, our four checks <b>0.438</b>, top-10 holders' share <b>0.5</b>.</p>
 <h3>pump.fun: before and after migration</h3>
-<p>on the pump.fun curve: 12.9% of 116 dead (95% CI 8–20.2%); migrated to PumpSwap: 83.3% of 6 dead (95% CI 43.6–97%). A token that "graduates" from the pump.fun curve to its own PumpSwap pool is not safer: in this window it was the most dangerous moment.</p>
+<p>on the pump.fun curve: 12.9% of 116 dead (95% CI 8–20.2%); migrated to PumpSwap: 83.3% of 6 dead (95% CI 43.6–97%). A token that "graduates" from the pump.fun curve to its own PumpSwap pool is not safer: in this window migrated tokens died more often.</p>
 <h3>Copies of the hype</h3>
 <p>47% of the new tokens in this window share their name with another new token (korestien ×9, hamx ×9, tundra ×4, energy ×3, solar ×3).
-Copied names died more often: unique name 20.9% of 67 (95% CI 12.9–32.1%); copied name 16.4% of 61 (95% CI 9.2–27.6%). The intervals overlap, so this is a lead, not a law. Dangerous Token-2022 extensions were rare in this window:
+Share dead: unique name 20.9% of 67 (95% CI 12.9–32.1%); copied name 16.4% of 61 (95% CI 9.2–27.6%). Copied names died less often in this window, but the intervals overlap: no proven difference. Dangerous Token-2022 extensions were rare in this window:
 permanentDelegate 0, transferHook 0, transferFeeConfig 0, nonTransferable 0, defaultAccountState 0, pausableConfig 0 of 132 tokens. Painted market caps (FDV over 100× the pool's liquidity):
 3 of 132.</p>
 <h3>Hype before the pull: by number of buys</h3>

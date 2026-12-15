@@ -106,9 +106,13 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
                    "From the snapshot of 14 Dec 23:00 UTC on, every token's CoinGecko on-chain card (GT Score, holders, top-10 share, developer holding, honeypot flag) "
                    "is recorded at snapshot time, so it can be compared with survival without hindsight. Values read after a pool died would be unfair and are not used.")
         mig_html = "; ".join(f"{x['group']}: {x['dead_pct']:g}% of {x['pools']} dead (95% CI {x['ci_low']:g}–{x['ci_high']:g}%)" for x in pump_migration(snap, survival)) + "."
-        from .extra import name_clusters, by_name_copy, risky_extensions_share
+        _m = {x["group"]: x["dead_pct"] for x in pump_migration(snap, survival)}
+        mig_note = (' A token that "graduates" from the pump.fun curve to its own PumpSwap pool is not safer: in this window migrated tokens died more often.'
+                    if _m.get("migrated to PumpSwap", 0) > _m.get("on the pump.fun curve", 100) else "")
+        from .extra import name_clusters, by_name_copy, copies_sentence, risky_extensions_share
         nc, rx = name_clusters(snap), risky_extensions_share(snap)
-        cp_dead = "; ".join(f"{x['group']} {x['dead_pct']:g}% of {x['pools']} (95% CI {x['ci_low']:g}–{x['ci_high']:g}%)" for x in by_name_copy(snap, survival))
+        _cp = by_name_copy(snap, survival)
+        cp_dead = copies_sentence(_cp)
         from .model import evaluate as _model
         mdl = _model(snap, survival)
         sf = mdl["auc_single_feature"]
@@ -136,7 +140,7 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
         _dp = sorted((Path(__file__).resolve().parents[1] / "data" / "death").glob("*_death.json"))
         if _dp:
             _d = json.loads(_dp[-1].read_text(encoding="utf-8"))
-            model_html += f"""<h3>How they die</h3><p>Hourly GeckoTerminal candles of the {_d['dead_pools']} dead pools: <b>{_d['types']['pulled']}</b> were pulled
+            model_html += f"""<h3>How they die</h3><p>Hourly GeckoTerminal candles of the {_d['dead_pools']} dead pools of the window {_e(_d['survival_file'].split('/')[-1].split('_')[0])}: <b>{_d['types']['pulled']}</b> were pulled
 (in one hour the price fell 90% or more — liquidity removed at once), <b>{_d['types']['bled']}</b> bled out slowly, {_d['types']['unknown']} have no candles. Signed file: <code>data/death/</code>.</p>"""
         from .publish import launchpad_ranking as _rank
         rk = _rank(snap, survival)
@@ -155,7 +159,7 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
         rows_lp = "".join(f"<tr><td>{_e(x['group'])}</td><td>{x['pools']}</td><td>{x['dead']}</td><td><b>{x['dead_pct']:g}%</b> <span class='mute small'>({x['ci_low']:g}–{x['ci_high']:g}%)</span></td></tr>" for x in lp)
         surv_html += f"""
 <p>Share dead: <b>{survival['share_dead']:g}%</b>, 95% confidence interval <b>{lo:g}–{hi:g}%</b> (Wilson). Intervals are shown next to every share below, because some groups are small.</p>
-{"" if not top else f"<p class='callout'><b>A perfect score was the strongest warning sign.</b> {top['dead']} of the {top['pools']} pools that passed all four checks (trust 100) were dead {survival['hours_later']:g} hours later — {top['dead_pct']:g}% ({top['ci_low']:g}–{top['ci_high']:g}%), against {next((x['dead_pct'] for x in tb if x['group'] == '75–99'), 0):g}% for pools scoring 75–99. Revoked authorities plus $10k of liquidity is exactly what a fresh rug looks like before the liquidity is pulled.</p>"}
+{"" if not top or top['dead_pct'] <= next((x['dead_pct'] for x in tb if x['group'] == '75–99'), 0) else f"<p class='callout'><b>A perfect score was the strongest warning sign.</b> {top['dead']} of the {top['pools']} pools that passed all four checks (trust 100) were dead {survival['hours_later']:g} hours later — {top['dead_pct']:g}% ({top['ci_low']:g}–{top['ci_high']:g}%), against {next((x['dead_pct'] for x in tb if x['group'] == '75–99'), 0):g}% for pools scoring 75–99. Revoked authorities plus $10k of liquidity is exactly what a fresh rug looks like before the liquidity is pulled.</p>"}
 {curve_html}
 {rank_html}
 <h3>Where pools die: by launchpad and DEX</h3>
@@ -166,10 +170,10 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
 <h3>CoinGecko's GT Score against our four checks</h3>
 <p>{gt_html}</p>
 <h3>pump.fun: before and after migration</h3>
-<p>{mig_html} A token that "graduates" from the pump.fun curve to its own PumpSwap pool is not safer: in this window it was the most dangerous moment.</p>
+<p>{mig_html}{mig_note}</p>
 <h3>Copies of the hype</h3>
 <p>{nc['share_sharing_a_name']:g}% of the new tokens in this window share their name with another new token ({_e(", ".join(f"{n} ×{k}" for n, k in nc['top'][:5]))}).
-Copied names died more often: {cp_dead}. The intervals overlap, so this is a lead, not a law. Dangerous Token-2022 extensions were rare in this window:
+{cp_dead} Dangerous Token-2022 extensions were rare in this window:
 {_e(", ".join(f"{k} {v}" for k, v in rx['counts'].items()))} of {rx['tokens']} tokens. Painted market caps (FDV over 100× the pool's liquidity):
 {sum(1 for r in snap['new_token_rows'] if (r.get('fdv_usd') or 0) > 100 * max(1.0, r.get('reserve_usd') or 0))} of {len(snap['new_token_rows'])}.</p>
 <h3>Hype before the pull: by number of buys</h3>

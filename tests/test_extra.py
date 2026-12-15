@@ -80,3 +80,11 @@ def test_name_copies_and_extensions():
     nc = name_clusters(SNAP)
     assert 0 <= nc["share_sharing_a_name"] <= 100 and sum(x["pools"] for x in by_name_copy(SNAP, SURV)) == len(SURV["rows"])
     assert risky_extensions_share(SNAP)["tokens"] == len(SNAP["raw"]["mint_facts"])
+
+
+def test_copies_sentence_follows_the_numbers():
+    from lti.extra import copies_sentence
+    g = lambda n, p, lo, hi: {"group": n, "dead_pct": p, "pools": 60, "ci_low": lo, "ci_high": hi}
+    assert "less often" in copies_sentence([g("unique name", 20.9, 12.9, 32.1), g("copied name", 16.4, 9.2, 27.6)])
+    assert "more often" in copies_sentence([g("unique name", 12.7, 6.3, 24), g("copied name", 25, 15.5, 37.7)])
+    assert "overlap" not in copies_sentence([g("unique name", 5, 2, 9), g("copied name", 60, 45, 70)])

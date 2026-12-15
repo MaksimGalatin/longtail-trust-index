@@ -75,6 +75,10 @@ A second survival check at **7.0 h** read the same 111 pools again (signed, `dat
 - Static JSON API: `t/<mint>.json` — trust score, the four checks, survival, the snapshot's signature hash.
 - `python -m lti.reproduce` recomputes every published number from the rows of the signed files (trust of each row, the new-token summary, every survival summary) and exits 1 on any mismatch; it runs in CI and in the daily workflow. The site has a short "How to read this index" section for journalists.
 
+## How they die
+
+Hourly GeckoTerminal candles of the 21 dead pools of the first window (`python -m lti.death`, signed file in `data/death/`): **10 were pulled** — in one hour the price fell 90 % or more, the liquidity was removed at once — and **11 bled out** without such an hour. The early-warning model is calibrated: pools it gave 0–20 % died 4.7 % of the time, 20–50 % → 33 %, 50–100 % → 87.5 %.
+
 ## Copies of the hype
 
 Half of the new tokens in the first window (**50.5 %**, 56 of 111) share their name with another new token — "steve" 11 times, "bdog" 9, "pepeai" 5. Copied names died more often (25 % vs 12.7 % for unique names); the 95 % intervals overlap (15.5–37.7 % and 6.3–24 %), so this is a lead, not a law. Dangerous Token-2022 extensions were rare: one transfer fee, no permanent delegate or transfer hook among 111 tokens; one token had an FDV over 100× its liquidity.

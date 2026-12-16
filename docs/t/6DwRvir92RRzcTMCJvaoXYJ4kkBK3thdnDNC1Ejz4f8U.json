@@ -1,0 +1,20 @@
+{
+ "mint": "6DwRvir92RRzcTMCJvaoXYJ4kkBK3thdnDNC1Ejz4f8U",
+ "name": "BEANIE / SOL",
+ "dex": "meteora-damm-v2",
+ "pool": "UjCwKBU6RhzrYFp1mzCs3yM7goZwx6AkN2nsVtaacWB",
+ "created": "2026-12-16T20:01:58Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1430.0716,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T20:03:51+00:00",
+ "snapshot_sha256": "b0cb1f265898659aef91a9a301b24df4bcfbf64398147121bffe254fd2288cc2",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

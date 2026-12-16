@@ -1,0 +1,20 @@
+{
+ "mint": "Gs4wd3hJ4DncBLtPAnhKv2Gx1fyVRzCKHwuAFAfw9YpS",
+ "name": "BUNKER / SOL",
+ "dex": "meteora-damm-v2",
+ "pool": "AFFMuMfUo6ZUDPmT9i51sMumTeRU2oKdcW71T96L3dWM",
+ "created": "2026-12-16T20:03:01Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 22527.47,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T20:03:51+00:00",
+ "snapshot_sha256": "b0cb1f265898659aef91a9a301b24df4bcfbf64398147121bffe254fd2288cc2",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

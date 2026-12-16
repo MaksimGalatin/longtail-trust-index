@@ -1,0 +1,20 @@
+{
+ "mint": "F7SngCnc3j5uf4Zj3B6k2dF3iBgjErTUyTGtibtGcREs",
+ "name": "BRIAN / SOL",
+ "dex": "pump-fun",
+ "pool": "46nXihQwiYfQUUJu7uFQLSzXfAfBkLqsxVQUxtpH1rZ8",
+ "created": "2026-12-16T20:03:10Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1594.4529,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T20:03:51+00:00",
+ "snapshot_sha256": "b0cb1f265898659aef91a9a301b24df4bcfbf64398147121bffe254fd2288cc2",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

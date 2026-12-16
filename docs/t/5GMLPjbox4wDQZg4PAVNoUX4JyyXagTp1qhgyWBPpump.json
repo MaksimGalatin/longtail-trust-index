@@ -1,0 +1,20 @@
+{
+ "mint": "5GMLPjbox4wDQZg4PAVNoUX4JyyXagTp1qhgyWBPpump",
+ "name": "bro / SOL",
+ "dex": "pump-fun",
+ "pool": "4ve4fu9iNszXri8mSDNKqzx89vfWLwUVf8CicETDUuZL",
+ "created": "2026-12-16T20:02:47Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 460.2997,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T20:03:51+00:00",
+ "snapshot_sha256": "b0cb1f265898659aef91a9a301b24df4bcfbf64398147121bffe254fd2288cc2",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

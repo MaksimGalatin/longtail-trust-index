@@ -1,0 +1,20 @@
+{
+ "mint": "3foN787USPJ8N2H7qe9Nt2JigkgikmNv7DDX36iMpump",
+ "name": "mmrich / SOL",
+ "dex": "pump-fun",
+ "pool": "GXMHc3DV6qW18H1iw5vs4Ej1vvzwC6mHmdWjrmT8FRXa",
+ "created": "2026-12-16T20:02:08Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1226.4811,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T20:03:51+00:00",
+ "snapshot_sha256": "b0cb1f265898659aef91a9a301b24df4bcfbf64398147121bffe254fd2288cc2",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

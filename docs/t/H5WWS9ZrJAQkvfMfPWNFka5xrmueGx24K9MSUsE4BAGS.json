@@ -1,0 +1,20 @@
+{
+ "mint": "H5WWS9ZrJAQkvfMfPWNFka5xrmueGx24K9MSUsE4BAGS",
+ "name": "CITEY / SOL",
+ "dex": "bags-fm",
+ "pool": "Bjcv62U9RjNSgec1Y8arFufS1UGemD9877oqM8ZR4vbp",
+ "created": "2026-12-16T20:03:12Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1754.72108647501,
+ "program": "spl-token",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T20:03:51+00:00",
+ "snapshot_sha256": "b0cb1f265898659aef91a9a301b24df4bcfbf64398147121bffe254fd2288cc2",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

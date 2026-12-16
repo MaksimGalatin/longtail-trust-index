@@ -1,0 +1,20 @@
+{
+ "mint": "ETXpf63kqqDVtJZ8ELQ1xZQrY9UApvxJ5JqhVfEapump",
+ "name": "WHALE / SOL",
+ "dex": "pump-fun",
+ "pool": "BWZ1CHj8UEnmokM5Q6f5H6QgzxgRGFL3j9toDozh4jwX",
+ "created": "2026-12-16T23:27:12Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1833.0892,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T23:29:51+00:00",
+ "snapshot_sha256": "612e90dc6c38f59c613004e6708d426dc0e087f3c385e6ebd2317aeb86061493",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

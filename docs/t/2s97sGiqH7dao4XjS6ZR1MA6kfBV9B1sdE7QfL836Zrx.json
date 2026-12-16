@@ -1,0 +1,20 @@
+{
+ "mint": "2s97sGiqH7dao4XjS6ZR1MA6kfBV9B1sdE7QfL836Zrx",
+ "name": "Anthropic / SOL",
+ "dex": "pumpswap",
+ "pool": "3RiV2jgLNszSF1Z9FCPJHzzPYjZx57o8iwsqMzVkPgpw",
+ "created": "2026-12-16T23:26:19Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 10434.5092,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T23:29:51+00:00",
+ "snapshot_sha256": "612e90dc6c38f59c613004e6708d426dc0e087f3c385e6ebd2317aeb86061493",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

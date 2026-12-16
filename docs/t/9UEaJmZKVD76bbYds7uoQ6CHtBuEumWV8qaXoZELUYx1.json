@@ -1,0 +1,20 @@
+{
+ "mint": "9UEaJmZKVD76bbYds7uoQ6CHtBuEumWV8qaXoZELUYx1",
+ "name": "stonks / STONK",
+ "dex": "stonkfun",
+ "pool": "62ZTDsNCrHJ8djTu4YgYHf2F2TrxGAYW3brktW1HGjrp",
+ "created": "2026-12-16T23:28:00Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1565.0805,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T23:29:51+00:00",
+ "snapshot_sha256": "612e90dc6c38f59c613004e6708d426dc0e087f3c385e6ebd2317aeb86061493",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

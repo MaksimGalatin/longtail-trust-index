@@ -1,0 +1,20 @@
+{
+ "mint": "Cpmq6grbWJLdS7R9neh3eZnpPJ2vf8V53Lysbtk5pump",
+ "name": "Jensen / SOL",
+ "dex": "pump-fun",
+ "pool": "649CKET9b9JKTcp7Xem8fujZSuPrUdFZd37ieoMy95W3",
+ "created": "2026-12-16T23:28:02Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1367.0587,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T23:29:51+00:00",
+ "snapshot_sha256": "612e90dc6c38f59c613004e6708d426dc0e087f3c385e6ebd2317aeb86061493",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

@@ -1,0 +1,20 @@
+{
+ "mint": "7KZ8rD4awcCvUvTs71rARo3aH4oyUL65WbTzNujipump",
+ "name": "BITBUXGPT / USDC",
+ "dex": "pump-fun",
+ "pool": "3AJdqWUo4qp7nfL9X8ffpYD9Ue4fcs9egEiqZrxSY6A7",
+ "created": "2026-12-16T23:28:11Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 3108.82452537258,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-16T23:29:51+00:00",
+ "snapshot_sha256": "612e90dc6c38f59c613004e6708d426dc0e087f3c385e6ebd2317aeb86061493",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

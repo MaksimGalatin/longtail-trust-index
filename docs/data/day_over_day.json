@@ -1,31 +1,31 @@
 {
- "from": "2026-12-14T23:08:35+00:00",
- "to": "2026-12-16T20:03:51+00:00",
+ "from": "2026-12-16T20:03:51+00:00",
+ "to": "2026-12-16T23:29:51+00:00",
  "changes": {
   "trust_index_mean": {
-   "before": 75.6,
-   "after": 77.5,
-   "delta": 1.9
+   "before": 77.5,
+   "after": 77.2,
+   "delta": -0.3
   },
   "share_liquidity_under_1k": {
-   "before": 38.6,
-   "after": 32.8,
-   "delta": -5.8
+   "before": 32.8,
+   "after": 31.4,
+   "delta": -1.4
   },
   "share_liquidity_under_10k": {
-   "before": 97.7,
-   "after": 90.2,
-   "delta": -7.5
+   "before": 90.2,
+   "after": 91.2,
+   "delta": 1.0
   },
   "share_token2022": {
-   "before": 97.0,
-   "after": 97.5,
-   "delta": 0.5
+   "before": 97.5,
+   "after": 99.0,
+   "delta": 1.5
   },
   "median_liquidity_usd": {
-   "before": 1227.84,
-   "after": 1269.85,
-   "delta": 42.01
+   "before": 1269.85,
+   "after": 1231.07,
+   "delta": -38.78
   }
  }
 }

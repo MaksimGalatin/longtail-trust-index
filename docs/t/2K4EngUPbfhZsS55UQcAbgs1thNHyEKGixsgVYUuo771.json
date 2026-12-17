@@ -1,0 +1,20 @@
+{
+ "mint": "2K4EngUPbfhZsS55UQcAbgs1thNHyEKGixsgVYUuo771",
+ "name": "MEMESTOCK / QQQ",
+ "dex": "raydium-launchlab",
+ "pool": "DkHGBT6LXU8HuKBhM5XW5YkmTxy6iS1gpAubU6QriPxD",
+ "created": "2026-12-17T21:25:22Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1606.9128,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-17T21:27:46+00:00",
+ "snapshot_sha256": "2e7801e1f03cf3de28757b9f0d5ebdad8a6a98ef76000ab216f36d83d75d8e46",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

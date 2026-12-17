@@ -1,0 +1,20 @@
+{
+ "mint": "Dz7hmU9N8iQM8UDvpRA3W59Cc1qReYGsa59vHQc8R24",
+ "name": "FOUNDR / SOL",
+ "dex": "pumpswap",
+ "pool": "5CvBWcgEG6tFoB6qq1WzcKnjxKDSMV6aHpp6r6iWwatE",
+ "created": "2026-12-17T21:25:52Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 15846.6824,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-17T21:27:46+00:00",
+ "snapshot_sha256": "2e7801e1f03cf3de28757b9f0d5ebdad8a6a98ef76000ab216f36d83d75d8e46",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

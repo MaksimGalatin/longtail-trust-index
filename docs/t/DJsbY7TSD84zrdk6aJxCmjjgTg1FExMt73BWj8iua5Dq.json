@@ -1,0 +1,20 @@
+{
+ "mint": "DJsbY7TSD84zrdk6aJxCmjjgTg1FExMt73BWj8iua5Dq",
+ "name": "WBT︃C / SOL",
+ "dex": "meteora-dbc",
+ "pool": "6AMBrBAnyNzJ8zkeygt9vwR46NuX9Gu596TPVj8fFZEs",
+ "created": "2026-12-17T21:25:14Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 7.249495359e-06,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-17T21:27:46+00:00",
+ "snapshot_sha256": "2e7801e1f03cf3de28757b9f0d5ebdad8a6a98ef76000ab216f36d83d75d8e46",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

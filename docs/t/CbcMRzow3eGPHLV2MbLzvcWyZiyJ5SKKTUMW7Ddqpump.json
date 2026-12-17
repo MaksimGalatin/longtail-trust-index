@@ -1,0 +1,20 @@
+{
+ "mint": "CbcMRzow3eGPHLV2MbLzvcWyZiyJ5SKKTUMW7Ddqpump",
+ "name": "PCC / OPENAI",
+ "dex": "pump-fun",
+ "pool": "84rWejZYekuAWYJLT7TUdL7fMFBAk5dkXCvG1wYaN68Z",
+ "created": "2026-12-17T21:26:37Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 2614.363,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-17T21:27:46+00:00",
+ "snapshot_sha256": "2e7801e1f03cf3de28757b9f0d5ebdad8a6a98ef76000ab216f36d83d75d8e46",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

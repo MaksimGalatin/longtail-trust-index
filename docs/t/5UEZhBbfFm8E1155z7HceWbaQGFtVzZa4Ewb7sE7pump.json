@@ -1,0 +1,20 @@
+{
+ "mint": "5UEZhBbfFm8E1155z7HceWbaQGFtVzZa4Ewb7sE7pump",
+ "name": "ON A HOE / SOL",
+ "dex": "pump-fun",
+ "pool": "9PGTC4qnPqtmDTiuH13wLnuQKR9BhovdhmNzQYy6cD1R",
+ "created": "2026-12-18T21:15:33Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 4.7362,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-18T21:16:33+00:00",
+ "snapshot_sha256": "e7505658dd474c0e5cbe58127995f790fc8f95616c045f34e267d7c00167f4e4",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

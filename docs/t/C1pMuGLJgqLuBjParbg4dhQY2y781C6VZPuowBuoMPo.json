@@ -1,0 +1,20 @@
+{
+ "mint": "C1pMuGLJgqLuBjParbg4dhQY2y781C6VZPuowBuoMPo",
+ "name": "MONEYBALL / SOL",
+ "dex": "pump-fun",
+ "pool": "6d3UNTTTBA3N7hE5gtjLpGgdmBHe72kdHPFngKz1LUbF",
+ "created": "2026-12-18T21:15:55Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1268.25088620744,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-18T21:16:33+00:00",
+ "snapshot_sha256": "e7505658dd474c0e5cbe58127995f790fc8f95616c045f34e267d7c00167f4e4",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

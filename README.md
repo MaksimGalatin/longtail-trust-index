@@ -15,21 +15,21 @@ Live site: https://maksimgalatin.github.io/longtail-trust-index/
 
 | measure | value |
 |---|---|
-| snapshot taken (UTC) | **2026-12-17T21:27:46+00:00** |
-| new Solana tokens measured | **127** |
-| mean trust score (0–100) | **76.4** |
+| snapshot taken (UTC) | **2026-12-18T21:16:33+00:00** |
+| new Solana tokens measured | **73** |
+| mean trust score (0–100) | **77.4** |
 | can still mint more supply | **0.0%** |
 | can freeze holders' wallets | **0.0%** |
-| liquidity under $1,000 | **34.6%** |
-| buys but no sells (≥ 15 buys) | **0.8%** |
-| Token-2022 mints | **92.9%** |
-| CoinGecko coins / with a Solana address | **20,763 / 6,841** |
-| top 250 Solana tokens whose ticker is copied | **36 (54 namesakes)** |
-| impostor tokens in live pools, 24 top tickers | **67** |
-| pools dead after 22.0 h | **22.5% of 102** |
-| mean trust: dead vs alive | **81.5 vs 76.3** |
+| liquidity under $1,000 | **15.1%** |
+| buys but no sells (≥ 15 buys) | **0.0%** |
+| Token-2022 mints | **100.0%** |
+| CoinGecko coins / with a Solana address | **20,737 / 6,824** |
+| top 250 Solana tokens whose ticker is copied | **35 (50 namesakes)** |
+| impostor tokens in live pools, 24 top tickers | **83** |
+| pools dead after 23.8 h | **22.8% of 127** |
+| mean trust: dead vs alive | **79.3 vs 75.7** |
 
-Signature: `ed25519+ML-DSA-87`, sha256 `2e7801e1f03cf3de…` · Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)
+Signature: `ed25519+ML-DSA-87`, sha256 `e7505658dd474c0e…` · Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com)
 <!-- RESULTS:END -->
 
 ## The four checks (trust score = share passed, 0–100)

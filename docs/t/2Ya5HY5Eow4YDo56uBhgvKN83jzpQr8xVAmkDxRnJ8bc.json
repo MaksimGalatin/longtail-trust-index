@@ -1,0 +1,20 @@
+{
+ "mint": "2Ya5HY5Eow4YDo56uBhgvKN83jzpQr8xVAmkDxRnJ8bc",
+ "name": "PUMPTRACK / SOL",
+ "dex": "pumpswap",
+ "pool": "7owLiUKBsrJvLrUmkTR3M3pJV1AYPYkNveievnLTPwby",
+ "created": "2026-12-19T20:25:35Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 21007.7899,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-19T20:26:35+00:00",
+ "snapshot_sha256": "0db79e0be971c8196d5efae1fbf21bbd0ecc06ff75063507aa75f1848f3457ad",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

@@ -1,0 +1,20 @@
+{
+ "mint": "Db6tcQ1ATqtF8uJGUrQFb7wYTxkq46Gw91HMhNFzpump",
+ "name": "KSC / SOL",
+ "dex": "pump-fun",
+ "pool": "Ead9QaN3skvX7sX6jQuJ2FhwuziHwkgnVaSWsWVED4aU",
+ "created": "2026-12-19T20:23:43Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1442.7484,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-19T20:26:35+00:00",
+ "snapshot_sha256": "0db79e0be971c8196d5efae1fbf21bbd0ecc06ff75063507aa75f1848f3457ad",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

@@ -1,0 +1,20 @@
+{
+ "mint": "8UZaqk432zHL6vggshSBVEUT2PXsUmr3CKcUNW7duK9X",
+ "name": "GLICOM / SOL",
+ "dex": "pump-fun",
+ "pool": "4b1P9eVSC8pqU647iCR2r1VG8AC5Lgirwc6vyTTXjXr3",
+ "created": "2026-12-19T20:25:10Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 396.5122,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-19T20:26:35+00:00",
+ "snapshot_sha256": "0db79e0be971c8196d5efae1fbf21bbd0ecc06ff75063507aa75f1848f3457ad",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

@@ -1,0 +1,20 @@
+{
+ "mint": "7UR8XwXHo2ncHDbcEQn1RBs7HGYAj8azjkQBLM8xpump",
+ "name": "Bulgea / SOL",
+ "dex": "pump-fun",
+ "pool": "J4vCYkoSMkjG1BntuegNuZ1jeVE8EFyNMcvHSnub33kW",
+ "created": "2026-12-19T20:24:22Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 141.921,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-19T20:26:35+00:00",
+ "snapshot_sha256": "0db79e0be971c8196d5efae1fbf21bbd0ecc06ff75063507aa75f1848f3457ad",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

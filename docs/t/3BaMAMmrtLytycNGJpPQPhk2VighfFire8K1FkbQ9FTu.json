@@ -1,0 +1,20 @@
+{
+ "mint": "3BaMAMmrtLytycNGJpPQPhk2VighfFire8K1FkbQ9FTu",
+ "name": "HUG / SOL",
+ "dex": "pumpswap",
+ "pool": "3HJ1t8grntb14uPkndLVBJR7VRic72NhF57ov2dS7vga",
+ "created": "2026-12-19T20:24:17Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 12244.9414,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-19T20:26:35+00:00",
+ "snapshot_sha256": "0db79e0be971c8196d5efae1fbf21bbd0ecc06ff75063507aa75f1848f3457ad",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

@@ -1,0 +1,20 @@
+{
+ "mint": "D84FMBTyVf9mzRGPP2nzfwdJ6Rd7bMSoLT7fmaU4Q81K",
+ "name": "XCAT / SPCX",
+ "dex": "pump-fun",
+ "pool": "A9EvYkyuSRUqVJHBrGJeHotzMvUDKwFFJ9DSLTvtGyoH",
+ "created": "2026-12-20T20:38:03Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 3069.70166352704,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-20T20:38:43+00:00",
+ "snapshot_sha256": "e4b0fa964c2aeef265d4c084a64114c1b45620ce3437a284edebf786e29ac6cc",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

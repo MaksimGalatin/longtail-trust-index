@@ -1,0 +1,20 @@
+{
+ "mint": "67MzSf3Fboogq5Vt4XJu1FbHEquDkuHdGV56oHK9fKJ5",
+ "name": "YIELDER / SOL",
+ "dex": "meteora-damm-v2",
+ "pool": "5PipGdxvjsUv9R5f3iU4Nrzs1t6yy71izku7dAVkXFEg",
+ "created": "2026-12-20T20:38:02Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 25282.0509,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-20T20:38:43+00:00",
+ "snapshot_sha256": "e4b0fa964c2aeef265d4c084a64114c1b45620ce3437a284edebf786e29ac6cc",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

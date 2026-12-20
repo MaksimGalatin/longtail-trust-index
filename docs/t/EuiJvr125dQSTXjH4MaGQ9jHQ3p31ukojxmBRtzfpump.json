@@ -1,0 +1,20 @@
+{
+ "mint": "EuiJvr125dQSTXjH4MaGQ9jHQ3p31ukojxmBRtzfpump",
+ "name": "vrl / SOL",
+ "dex": "pump-fun",
+ "pool": "6MhMgYH3SioaiJ9g4AN9UCwWWbvW5osAhzFEJuuRP5eu",
+ "created": "2026-12-20T20:35:57Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 14881.9671,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-20T20:38:43+00:00",
+ "snapshot_sha256": "e4b0fa964c2aeef265d4c084a64114c1b45620ce3437a284edebf786e29ac6cc",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

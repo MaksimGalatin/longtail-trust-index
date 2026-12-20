@@ -1,0 +1,20 @@
+{
+ "mint": "32nsS8ZX9sqtrRE7J6bxWZukcbDHPadGbNmsRP9gpump",
+ "name": "hello / SOL",
+ "dex": "pump-fun",
+ "pool": "4c4iumQjdtaWrqW9Gwpk1P7wvQYANQ5NVx1HBQACjdKU",
+ "created": "2026-12-20T20:37:24Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 3563.0179,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-20T20:38:43+00:00",
+ "snapshot_sha256": "e4b0fa964c2aeef265d4c084a64114c1b45620ce3437a284edebf786e29ac6cc",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

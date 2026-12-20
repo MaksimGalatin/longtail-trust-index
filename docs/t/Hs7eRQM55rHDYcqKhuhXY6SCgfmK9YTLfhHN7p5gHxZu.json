@@ -1,0 +1,20 @@
+{
+ "mint": "Hs7eRQM55rHDYcqKhuhXY6SCgfmK9YTLfhHN7p5gHxZu",
+ "name": "MAG56 / SOL",
+ "dex": "pump-fun",
+ "pool": "8BFfBv4iPcH4KQMou1Xe8NDRs33psMnP4kZ3A8zUu1pY",
+ "created": "2026-12-20T20:37:04Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 257.4494,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-20T20:38:43+00:00",
+ "snapshot_sha256": "e4b0fa964c2aeef265d4c084a64114c1b45620ce3437a284edebf786e29ac6cc",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

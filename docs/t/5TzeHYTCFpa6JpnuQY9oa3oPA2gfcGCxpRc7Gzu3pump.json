@@ -1,0 +1,20 @@
+{
+ "mint": "5TzeHYTCFpa6JpnuQY9oa3oPA2gfcGCxpRc7Gzu3pump",
+ "name": "Christmas / SOL",
+ "dex": "pump-fun",
+ "pool": "4i8HyK4wDRvxSfrm7gD7rzK7RGCTVNjtAeQQxSNx3zLA",
+ "created": "2026-12-20T20:37:37Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 5103.2982,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-20T20:38:43+00:00",
+ "snapshot_sha256": "e4b0fa964c2aeef265d4c084a64114c1b45620ce3437a284edebf786e29ac6cc",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

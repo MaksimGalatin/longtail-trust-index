@@ -115,7 +115,7 @@ def main() -> None:
     a = ap.parse_args()
     (DATA / "snapshots").mkdir(parents=True, exist_ok=True)
     if a.recompute:
-        snap = json.loads(Path(a.recompute).read_text(encoding="utf-8"))
+        snap = C.decode_json_strict(Path(a.recompute).read_text(encoding="utf-8"))
         raw = snap["raw"]
         cg = {"coingecko_total_coins": snap["clone_pressure_coingecko"]["coingecko_total_coins"]}
         nt = I.new_token_metrics(raw["pools"], raw["mint_facts"])
@@ -128,17 +128,17 @@ def main() -> None:
         snap["signature"] = S.sign(snap)
         body = json.dumps(snap, ensure_ascii=False, indent=1)
         Path(a.recompute).write_text(body, encoding="utf-8"); (DATA / "latest.json").write_text(body, encoding="utf-8")
-        print("recomputed", a.recompute, "valid signature:", S.verify(json.loads(body)))
+        print("recomputed", a.recompute, "valid signature:", S.verify(C.decode_json_strict(body)))
     elif not a.site_only:
         snap = snapshot(a.pages, a.symbols)
         name = snap["taken_at"].replace(":", "").replace("-", "")[:13] + "Z.json"
         body = json.dumps(snap, ensure_ascii=False, indent=1)
         (DATA / "snapshots" / name).write_text(body, encoding="utf-8")
         (DATA / "latest.json").write_text(body, encoding="utf-8")
-        print("snapshot", name, "valid signature:", S.verify(json.loads(body)))
-    latest = json.loads((DATA / "latest.json").read_text(encoding="utf-8"))
+        print("snapshot", name, "valid signature:", S.verify(C.decode_json_strict(body)))
+    latest = C.decode_json_strict((DATA / "latest.json").read_text(encoding="utf-8"))
     survival = sorted((DATA / "survival").glob("*.json")) if (DATA / "survival").exists() else []
-    surv = json.loads(survival[-1].read_text(encoding="utf-8")) if survival else None
+    surv = C.decode_json_strict(survival[-1].read_text(encoding="utf-8")) if survival else None
     build_site(latest, surv, ROOT / "docs")
     fill_readme(latest, surv)
     sig = latest["signature"]

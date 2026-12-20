@@ -12,11 +12,12 @@ PINNED = Path(__file__).resolve().parents[1] / "keys" / "PUBLIC_KEYS.json"
 
 
 def check(path: str) -> dict:
-    snap = json.loads(Path(path).read_text(encoding="utf-8"))
+    from .collect import decode_json_strict
+    snap = decode_json_strict(Path(path).read_text(encoding="utf-8"))
     sig = snap.get("signature") or {}
     res = {"file": path, "signature_valid": verify(snap), "scheme": sig.get("scheme")}
     if PINNED.exists():
-        pin = json.loads(PINNED.read_text(encoding="utf-8"))
+        pin = decode_json_strict(PINNED.read_text(encoding="utf-8"))
         res["keys_match_published"] = (sig.get("ed25519_public") == pin.get("ed25519_public")
                                        and sig.get("pq_public_b64") == pin.get("pq_public_b64"))
     res["ok"] = res["signature_valid"] and res.get("keys_match_published", True)

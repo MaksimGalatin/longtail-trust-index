@@ -33,7 +33,7 @@ def classify(candles: list[list[float]]) -> dict[str, Any]:
 
 
 def run(surv_path: str) -> dict[str, Any]:
-    v = json.loads(Path(surv_path).read_text(encoding="utf-8"))
+    v = C.decode_json_strict(Path(surv_path).read_text(encoding="utf-8"))
     out = []
     for r in [x for x in v["rows"] if x["dead"]]:
         try:

@@ -23,13 +23,13 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 def _snapshot_of(snap: dict[str, Any], surv: dict[str, Any]) -> dict[str, Any]:
     """Проверка выживаемости относится к своему снимку (surv["snapshot"]); если сайт уже показывает более новый,
     разрезы считаются по тому снимку, чьи пулы перечитывались, а не по новому."""
-    import json
     from pathlib import Path
+    from .collect import decode_json_strict
     pools = {r["pool"] for r in snap["new_token_rows"]}
     if any(s["pool"] in pools for s in surv["rows"]):
         return snap
     p = Path(__file__).resolve().parents[1] / "data" / "snapshots" / surv.get("snapshot", "")
-    return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else snap
+    return decode_json_strict(p.read_text(encoding="utf-8")) if p.is_file() else snap
 
 
 def _join(snap: dict[str, Any], surv: dict[str, Any]) -> list[dict[str, Any]]:

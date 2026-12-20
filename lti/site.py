@@ -8,6 +8,8 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from .collect import decode_json_strict
+
 CSS = """
 pre{overflow-x:auto;max-width:100%}code{overflow-wrap:anywhere}
 .callout{border-left:4px solid #f85149;padding:10px 14px;background:rgba(248,81,73,.08)}.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin:14px 0}
@@ -84,12 +86,11 @@ def build_site(snap: dict[str, Any], survival: dict[str, Any] | None, out: Path)
         from .extra import by_activity, by_launchpad, by_trust, svg_bars, wilson
         lp, tb = by_launchpad(snap, survival), by_trust(snap, survival)
         # кривая смерти: все проверки того же снимка (1, 2.6, 6, 24 ч…), каждая подписана
-        import json as _json
         sv_dir = Path(__file__).resolve().parents[1] / "data" / "survival"
-        pts = sorted((_json.loads(p.read_text(encoding="utf-8")) for p in sv_dir.glob(Path(survival["snapshot"]).stem + "_after_*.json")),
+        pts = sorted((decode_json_strict(p.read_text(encoding="utf-8")) for p in sv_dir.glob(Path(survival["snapshot"]).stem + "_after_*.json")),
                      key=lambda d: d["hours_later"])
         from .extra import survival_series, pump_migration
-        _vs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((Path(__file__).resolve().parents[1] / "data" / "survival").glob(f"{Path(survival['snapshot']).stem}_after_*.json"))]
+        _vs = [decode_json_strict(p.read_text(encoding="utf-8")) for p in sorted((Path(__file__).resolve().parents[1] / "data" / "survival").glob(f"{Path(survival['snapshot']).stem}_after_*.json"))]
         ser = survival_series(_vs)
         if ser["steps"]:
             st = ser["steps"][-1]
@@ -125,21 +126,21 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
         try:   # модель старого окна на новом окне, которого она не видела
             from .model import out_of_time as _oot
             _R = Path(__file__).resolve().parents[1] / "data"
-            _vs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((_R / "survival").glob("*.json"))]
+            _vs = [decode_json_strict(p.read_text(encoding="utf-8")) for p in sorted((_R / "survival").glob("*.json"))]
             _by = {}
             for _v in _vs:
                 _by.setdefault(_v["snapshot"], _v)
             _snaps = sorted(_by)
             if len(_snaps) >= 2:
                 _a, _b = _snaps[-2], _snaps[-1]
-                _o = _oot((json.loads((_R / "snapshots" / _a).read_text(encoding="utf-8")), _by[_a]), (json.loads((_R / "snapshots" / _b).read_text(encoding="utf-8")), _by[_b]))
+                _o = _oot((decode_json_strict((_R / "snapshots" / _a).read_text(encoding="utf-8")), _by[_a]), (decode_json_strict((_R / "snapshots" / _b).read_text(encoding="utf-8")), _by[_b]))
                 if _o:
                     model_html += f"<p><b>Out-of-time test:</b> trained on {_e(_o['trained_on'])}, tested on the later window {_e(_o['tested_on'])} ({_o['pools']} pools, {_o['dead']} dead): AUC <b>{_o['auc_out_of_time']:g}</b>. Without the pools that were already empty at the snapshot ({_o['pools_alive_at_start']} pools left): AUC <b>{_o['auc_alive_at_start']:g}</b>.</p>"
         except Exception:
             pass
         _dp = sorted((Path(__file__).resolve().parents[1] / "data" / "death").glob("*_death.json"))
         if _dp:
-            _d = json.loads(_dp[-1].read_text(encoding="utf-8"))
+            _d = decode_json_strict(_dp[-1].read_text(encoding="utf-8"))
             model_html += f"""<h3>How they die</h3><p>Hourly GeckoTerminal candles of the {_d['dead_pools']} dead pools of the window {_e(_d['survival_file'].split('/')[-1].split('_')[0])}: in <b>{_d['types']['pulled']}</b> the price fell 90% or more within one hour; in the other <b>{_d['types']['bled']}</b> the hourly candles show no such fall{f" ({sum(1 for r in _d['rows'] if r['type'] == 'bled' and (r['after'] or 0) < 0.01)} of them ended with less than a cent of liquidity)" if _d.get("rows") else ""}. Most of these pools ({sum(1 for r in _d['rows'] if r['candles'] == 1)} of {_d['dead_pools']}) traded in a single hour, so candles cannot show a slow decline. Signed file: <code>data/death/</code>.</p>"""
         from .publish import launchpad_ranking as _rank
         rk = _rank(snap, survival)
@@ -191,7 +192,7 @@ the daily workflow re-tests it on the next snapshot before anyone should rely on
     cmp_p = Path(__file__).resolve().parents[1] / "data" / "compare" / "top250_latest.json"
     compare_html = ""
     if cmp_p.exists():
-        cmpd = json.loads(cmp_p.read_text(encoding="utf-8"))
+        cmpd = decode_json_strict(cmp_p.read_text(encoding="utf-8"))
         (out / "data" / "top250_latest.json").write_text(json.dumps(cmpd, ensure_ascii=False), encoding="utf-8")
         ex = ", ".join(r["symbol"].upper() for r in cmpd["rows"] if r.get("mint_authority") and r.get("rank"))[:120]
         compare_html = f"""<h2>The standard safety check works backwards</h2>

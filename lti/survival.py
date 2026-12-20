@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def run(path: str) -> dict:
-    snap = json.loads(Path(path).read_text(encoding="utf-8"))
+    snap = C.decode_json_strict(Path(path).read_text(encoding="utf-8"))
     rows = [r for r in snap["new_token_rows"] if r.get("pool") and r.get("reserve_usd")]
     now = {}
     addrs = [r["pool"] for r in rows]

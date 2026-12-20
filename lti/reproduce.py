@@ -72,11 +72,12 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     problems: list[str] = []
     n_s = n_v = 0
+    from .collect import decode_json_strict
     for p in sorted((ROOT / "data" / "snapshots").glob("*.json")):
-        problems += [f"{p.name}: {x}" for x in check_snapshot(json.loads(p.read_text(encoding="utf-8")))]
+        problems += [f"{p.name}: {x}" for x in check_snapshot(decode_json_strict(p.read_text(encoding="utf-8")))]
         n_s += 1
     for p in sorted((ROOT / "data" / "survival").glob("*.json")):
-        problems += [f"{p.name}: {x}" for x in check_survival(json.loads(p.read_text(encoding="utf-8")))]
+        problems += [f"{p.name}: {x}" for x in check_survival(decode_json_strict(p.read_text(encoding="utf-8")))]
         n_v += 1
     for x in problems:
         print("MISMATCH", x)

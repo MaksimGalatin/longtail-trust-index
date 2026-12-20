@@ -34,9 +34,10 @@ def _seed() -> bytes:
 
 
 def canonical(snapshot: dict[str, Any]) -> bytes:
+    from .collect import decode_json_strict
     # Сначала круг через JSON: подпись считается от того же вида, который ляжет на диск
     # (целые ключи словарей становятся строками, кортежи — списками). Иначе снимок не проходит проверку после сохранения.
-    body = json.loads(json.dumps({k: v for k, v in snapshot.items() if k != "signature"}, ensure_ascii=False, default=str))
+    body = decode_json_strict(json.dumps({k: v for k, v in snapshot.items() if k != "signature"}, ensure_ascii=False, default=str))
     return json.dumps(body, sort_keys=True,
                       ensure_ascii=False, separators=(",", ":"), default=str).encode("utf-8")
 

@@ -7,6 +7,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from lti.collect import decode_json_strict
+
 ROOT = Path(__file__).resolve().parent
 
 
@@ -19,9 +21,9 @@ def checkpoint_due() -> Path | None:
     if not snaps:
         return None
     snap = snaps[-1]
-    taken = dt.datetime.fromisoformat(json.loads(snap.read_text(encoding="utf-8"))["taken_at"])
+    taken = dt.datetime.fromisoformat(decode_json_strict(snap.read_text(encoding="utf-8"))["taken_at"])
     age_h = (dt.datetime.now(dt.timezone.utc) - taken).total_seconds() / 3600
-    done = [json.loads(p.read_text(encoding="utf-8")).get("hours_later", 0) for p in (ROOT / "data" / "survival").glob(f"{snap.stem}_after_*.json")]
+    done = [decode_json_strict(p.read_text(encoding="utf-8")).get("hours_later", 0) for p in (ROOT / "data" / "survival").glob(f"{snap.stem}_after_*.json")]
     for i, cp in enumerate(CHECKPOINTS):
         nxt = CHECKPOINTS[i + 1] if i + 1 < len(CHECKPOINTS) else 48.0
         if cp <= age_h < nxt and not any(cp * 0.8 <= h < nxt for h in done):
@@ -36,9 +38,9 @@ def survivals_due(min_age_h: float = 18.0, window_h: float = 72.0) -> list[Path]
     out = []
     now = dt.datetime.now(dt.timezone.utc)
     for snap in sorted((ROOT / "data" / "snapshots").glob("*.json")):
-        taken = dt.datetime.fromisoformat(json.loads(snap.read_text(encoding="utf-8"))["taken_at"])
+        taken = dt.datetime.fromisoformat(decode_json_strict(snap.read_text(encoding="utf-8"))["taken_at"])
         age_h = (now - taken).total_seconds() / 3600
-        done = [json.loads(p.read_text(encoding="utf-8")).get("hours_later", 0) for p in (ROOT / "data" / "survival").glob(f"{snap.stem}_after_*.json")]
+        done = [decode_json_strict(p.read_text(encoding="utf-8")).get("hours_later", 0) for p in (ROOT / "data" / "survival").glob(f"{snap.stem}_after_*.json")]
         if min_age_h <= age_h <= window_h and not any(h >= min_age_h for h in done):
             out.append(snap)
     print(f"survival: due {[p.name for p in out]}")
@@ -50,9 +52,9 @@ def survival_due() -> Path | None:
     if not snaps:
         return None
     snap = snaps[-1]
-    taken = dt.datetime.fromisoformat(json.loads(snap.read_text(encoding="utf-8"))["taken_at"])
+    taken = dt.datetime.fromisoformat(decode_json_strict(snap.read_text(encoding="utf-8"))["taken_at"])
     age_h = (dt.datetime.now(dt.timezone.utc) - taken).total_seconds() / 3600
-    done = [json.loads(p.read_text(encoding="utf-8")) for p in (ROOT / "data" / "survival").glob(f"{snap.stem}_after_*.json")]
+    done = [decode_json_strict(p.read_text(encoding="utf-8")) for p in (ROOT / "data" / "survival").glob(f"{snap.stem}_after_*.json")]
     if age_h < 20 or any(d.get("hours_later", 0) >= 20 for d in done):
         print(f"survival: not due (snapshot {snap.name}, age {age_h:.1f} h, checks {[d.get('hours_later') for d in done]})")
         return None

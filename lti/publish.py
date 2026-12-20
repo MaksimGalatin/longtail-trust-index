@@ -68,8 +68,9 @@ def token_page(r: dict[str, Any], snap: dict[str, Any], dead: bool | None) -> st
 
 
 def write_all(snap: dict[str, Any], surv: dict[str, Any] | None, out: Path, thread_posts: list[str]) -> dict[str, int]:
-    snaps = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / "snapshots").glob("*.json"))]
-    survs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / "survival").glob("*.json"))]
+    from .collect import decode_json_strict
+    snaps = [decode_json_strict(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / "snapshots").glob("*.json"))]
+    survs = [decode_json_strict(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data" / "survival").glob("*.json"))]
     (out / "thread.md").write_text("\n\n".join(thread_posts) + "\n", encoding="utf-8")
     (out / "feed.json").write_text(json.dumps(json_feed(snaps, survs), ensure_ascii=False, indent=1), encoding="utf-8")
     dod = day_over_day(snaps)

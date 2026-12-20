@@ -18,10 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def run() -> dict[str, Any]:
     top = C.get(f"{C.CG}/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=250&page=1") or []
-    addr = {x["id"]: x["address"] for x in json.loads((ROOT / "data" / "coingecko_solana_coins.json").read_text(encoding="utf-8"))
+    addr = {x["id"]: x["address"] for x in C.decode_json_strict((ROOT / "data" / "coingecko_solana_coins.json").read_text(encoding="utf-8"))
             if isinstance(x, dict) and x.get("address")}
     if not addr:  # старый формат файла: platforms.solana
-        addr = {x["id"]: (x.get("platforms") or {}).get("solana") for x in json.loads((ROOT / "data" / "coingecko_solana_coins.json").read_text(encoding="utf-8"))}
+        addr = {x["id"]: (x.get("platforms") or {}).get("solana") for x in C.decode_json_strict((ROOT / "data" / "coingecko_solana_coins.json").read_text(encoding="utf-8"))}
     rows = [{"id": x["id"], "symbol": x["symbol"], "rank": x.get("market_cap_rank"), "mint": addr.get(x["id"])} for x in top]
     rows = [r for r in rows if r["mint"]]
     for i in range(0, len(rows), 100):   # getMultipleAccounts: 100 счетов за запрос

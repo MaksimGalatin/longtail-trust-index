@@ -1,0 +1,20 @@
+{
+ "mint": "9zVuVQhiboqcF7d9BFQVkykF6hhQNzFZqs96ipSHpump",
+ "name": "ZOLANA / SOL",
+ "dex": "pump-fun",
+ "pool": "DzYe5LiqTYA9FYkdK72fntQDASk3JXKProi3VqJd3fEA",
+ "created": "2026-12-22T22:17:43Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": null,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-22T22:18:58+00:00",
+ "snapshot_sha256": "5a113febf90d314e65aebc7f342d4794115e09eba992877a04631c7aa5acde95",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

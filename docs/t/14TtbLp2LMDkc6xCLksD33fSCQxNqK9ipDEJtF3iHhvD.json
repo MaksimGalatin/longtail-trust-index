@@ -1,0 +1,20 @@
+{
+ "mint": "14TtbLp2LMDkc6xCLksD33fSCQxNqK9ipDEJtF3iHhvD",
+ "name": "COSMICBU / SOL",
+ "dex": "pump-fun",
+ "pool": "B9p3Zp1QWbgVvo29D5Wv2ZiaE6GLZRVCLQMjNKc48E4X",
+ "created": "2026-12-22T22:17:04Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 7069.0158,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-22T22:18:58+00:00",
+ "snapshot_sha256": "5a113febf90d314e65aebc7f342d4794115e09eba992877a04631c7aa5acde95",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

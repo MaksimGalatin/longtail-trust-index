@@ -1,0 +1,20 @@
+{
+ "mint": "KhZNRLzewjz2i9muAppF4x82eMxjWZipN2sE9FsxLct",
+ "name": "FUC / SOL",
+ "dex": "pumpswap",
+ "pool": "4j38UtXFmPrtuE9Npn9j3eMYBjauB3pJroNUbAv1dPuD",
+ "created": "2026-12-21T23:43:48Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 15145.751,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-21T23:45:20+00:00",
+ "snapshot_sha256": "42963708ebf92cbe2fd1046cc1dbc61826e450532d063c476e423b062e8f58de",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

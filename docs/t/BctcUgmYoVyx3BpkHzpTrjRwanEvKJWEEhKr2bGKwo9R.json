@@ -1,0 +1,20 @@
+{
+ "mint": "BctcUgmYoVyx3BpkHzpTrjRwanEvKJWEEhKr2bGKwo9R",
+ "name": "connectome / SOL",
+ "dex": "meteora-damm-v2",
+ "pool": "AeHDsxy5TsozCgukb1JjneCCuJRb9mGdQc8EWoXzsZyR",
+ "created": "2026-12-21T23:44:05Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1332.3418,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-21T23:45:20+00:00",
+ "snapshot_sha256": "42963708ebf92cbe2fd1046cc1dbc61826e450532d063c476e423b062e8f58de",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

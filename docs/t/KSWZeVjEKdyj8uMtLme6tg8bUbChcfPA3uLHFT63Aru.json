@@ -1,0 +1,20 @@
+{
+ "mint": "KSWZeVjEKdyj8uMtLme6tg8bUbChcfPA3uLHFT63Aru",
+ "name": "OBLIT / SOL",
+ "dex": "pumpswap",
+ "pool": "3yC7SUwB1Aof8djtU48oL6zjGAVWsGesJMbHK6u4nMAg",
+ "created": "2026-12-21T23:42:59Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 67896.3637,
+ "program": "spl-token",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-21T23:45:20+00:00",
+ "snapshot_sha256": "42963708ebf92cbe2fd1046cc1dbc61826e450532d063c476e423b062e8f58de",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

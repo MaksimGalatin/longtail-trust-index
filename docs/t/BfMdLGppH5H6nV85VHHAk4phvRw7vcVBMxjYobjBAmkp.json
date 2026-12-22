@@ -1,0 +1,20 @@
+{
+ "mint": "BfMdLGppH5H6nV85VHHAk4phvRw7vcVBMxjYobjBAmkp",
+ "name": "SNAIL / SOL",
+ "dex": "pump-fun",
+ "pool": "6GjmCzRnRXVSbYktdzMsXkffir2uTjX9FURA24uRzMQj",
+ "created": "2026-12-21T23:43:00Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1025.704,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-21T23:45:20+00:00",
+ "snapshot_sha256": "42963708ebf92cbe2fd1046cc1dbc61826e450532d063c476e423b062e8f58de",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

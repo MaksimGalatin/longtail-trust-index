@@ -1,0 +1,20 @@
+{
+ "mint": "AKVZgv2ydt4Bv2rZC99chooU5ANXdsJuQSVkFTSMWTaG",
+ "name": "LANA / SOL",
+ "dex": "meteora-dlmm-pro",
+ "pool": "8ZvskA2whP6pypMtR4b1sgg9TmwMZH2pE6YAmn21Ac9u",
+ "created": "2026-12-21T23:43:34Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 235.9502,
+ "program": "spl-token",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-21T23:45:20+00:00",
+ "snapshot_sha256": "42963708ebf92cbe2fd1046cc1dbc61826e450532d063c476e423b062e8f58de",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

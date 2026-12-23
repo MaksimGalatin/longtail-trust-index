@@ -179,7 +179,7 @@ const draw=()=>{const f=rows.filter(r=>(!dex.value||r.dex===dex.value)&&r.trust>
 tb.innerHTML=f.slice(0,200).map(r=>"<tr><td><a href='t/"+esc(r.mint)+".html'>"+esc((r.name||"").split(" / ")[0])+"</a></td><td>"+esc(r.dex)+"</td><td>"+r.trust+"</td><td>$"+Math.round(r.reserve_usd||0).toLocaleString()+"</td><td>"+(r.cg_gt_score==null?"–":r.cg_gt_score.toFixed(1))+"</td></tr>").join("");};
 dex.onchange=tr.onchange=draw;draw();});
 </script>
-<p>Press kit, key findings and how to cite: <a href="press.html">press.html</a>. Data license: CC BY-NC 4.0 (code: PolyForm Noncommercial 1.0.0). Commercial use needs a paid licence. Citation: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/CITATION.cff">CITATION.cff</a>.</p>
+<p>Press kit, key findings and how to cite: <a href="press.html">press.html</a>. Data license: CC BY-NC 4.0 (code: PolyForm Noncommercial 1.0.0). Commercial use needs a paid licence: <a href="mailto:contact@codeofdigitaleternity.com">contact@codeofdigitaleternity.com</a>. Citation: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/CITATION.cff">CITATION.cff</a>.</p>
 <h2>How to read this index</h2>
 <ul>
 <li><b>Trust score</b> (0–100) is four on-chain checks at the moment of the snapshot: mint authority revoked, freeze authority revoked, liquidity ≥ $10,000, sells seen when there were many buys. It describes the token's settings, not its future.</li>

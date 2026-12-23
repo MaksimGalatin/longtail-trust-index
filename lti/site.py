@@ -353,6 +353,7 @@ CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/
     (out / "data" / "latest.canonical.json").write_bytes(_canonical(snap))
     (out / "data" / "latest.sig.json").write_text(json.dumps(snap["signature"], ensure_ascii=False), encoding="utf-8")
     shutil.copyfile(Path(__file__).with_name("static") / "pqverify.js", out / "pqverify.js")
+    shutil.copyfile(Path(__file__).with_name("static") / "noble-ml-dsa-0.8.0.js", out / "noble-ml-dsa-0.8.0.js")
     shutil.copyfile(out / "index.html", out / "404.html")
     return out / "index.html"
 

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Разрезы выживаемости, интервалы Уилсона и CSV считаются из подписанных файлов и сходятся с итогом."""
 import csv
 import io

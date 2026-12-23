@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """python -m lti.verify <snapshot.json> — проверяет sha256, Ed25519 и ML-DSA-87 и сверяет ключи с опубликованными в keys/PUBLIC_KEYS.json."""
 from __future__ import annotations
 

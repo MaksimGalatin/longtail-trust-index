@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Подпись снимка индекса: sha256 + гибрид Ed25519 и ML-DSA-87 (FIPS 204). Снимок действителен, только если сходятся обе.
 Публичные ключи публикуются рядом со снимком — любой проверит, что цифры индекса не правили задним числом."""
 from __future__ import annotations

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Статический сайт индекса из подписанного снимка: один index.html + копия снимка, без сборщиков и JS-библиотек."""
 from __future__ import annotations
 
@@ -309,7 +309,7 @@ const draw=()=>{{const f=rows.filter(r=>(!dex.value||r.dex===dex.value)&&r.trust
 tb.innerHTML=f.slice(0,200).map(r=>"<tr><td><a href='t/"+esc(r.mint)+".html'>"+esc((r.name||"").split(" / ")[0])+"</a></td><td>"+esc(r.dex)+"</td><td>"+r.trust+"</td><td>$"+Math.round(r.reserve_usd||0).toLocaleString()+"</td><td>"+(r.cg_gt_score==null?"–":r.cg_gt_score.toFixed(1))+"</td></tr>").join("");}};
 dex.onchange=tr.onchange=draw;draw();}});
 </script>
-<p>Press kit, key findings and how to cite: <a href="press.html">press.html</a>. Data license: CC BY 4.0 (code: MIT). Citation: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/CITATION.cff">CITATION.cff</a>.</p>
+<p>Press kit, key findings and how to cite: <a href="press.html">press.html</a>. Data license: CC BY-NC 4.0 (code: PolyForm Noncommercial 1.0.0). Commercial use needs a paid licence. Citation: <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/CITATION.cff">CITATION.cff</a>.</p>
 <h2>How to read this index</h2>
 <ul>
 <li><b>Trust score</b> (0–100) is four on-chain checks at the moment of the snapshot: mint authority revoked, freeze authority revoked, liquidity ≥ $10,000, sells seen when there were many buys. It describes the token's settings, not its future.</li>
@@ -328,7 +328,7 @@ dex.onchange=tr.onchange=draw;draw();}});
 <li>Pools are not independent: one creator can launch many. In the first window 6 of the 12 perfect-score pools were named BDOG and 2 STEVE. The intervals treat pools as independent, so they are too narrow.</li>
 </ul>
 <footer>Data provided by <a href="https://www.coingecko.com">CoinGecko</a> · On-chain data provided by <a href="https://www.geckoterminal.com">GeckoTerminal</a> · Solana JSON-RPC · Built by Maksim Galatin (CODE Eternal LLC) for the
-CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/MaksimGalatin/longtail-trust-index">source (MIT)</a></footer>
+CoinGecko × Superteam “Long Tail” hackathon · <a href="https://github.com/MaksimGalatin/longtail-trust-index">source</a></footer>
 </main></body></html>
 """
     (out / "index.html").write_text(page, encoding="utf-8")
@@ -374,7 +374,7 @@ def _press(snap, survival, out):
 <li>Every death in that window happened in the first hours: nothing died between 2.6 and 7 hours, and nothing came back.</li>
 <li>Among the 249 largest Solana tokens on CoinGecko, 75% still have an active mint authority — the standard check works backwards.</li></ul>
 <h2>How to cite</h2><p>“Long-Tail Trust Index, Maksim Galatin (CODE Eternal LLC), {snap['taken_at'][:10]}. Data provided by CoinGecko and GeckoTerminal.” — <a href="https://github.com/MaksimGalatin/longtail-trust-index/blob/main/CITATION.cff">CITATION.cff</a></p>
-<h2>Use the data</h2><p>Data: CC BY 4.0. Code: MIT. Raw signed files: <a href="data/latest.json">latest.json</a>, <a href="data/tokens.csv">tokens.csv</a>, <a href="feed.json">JSON Feed</a>, <a href="badge.svg">badge</a>, <a href="embed.html">embed</a>.
+<h2>Use the data</h2><p>Data: CC BY-NC 4.0. Code: PolyForm Noncommercial 1.0.0. Commercial use needs a paid licence: contact@codeofdigitaleternity.com. Raw signed files: <a href="data/latest.json">latest.json</a>, <a href="data/tokens.csv">tokens.csv</a>, <a href="feed.json">JSON Feed</a>, <a href="badge.svg">badge</a>, <a href="embed.html">embed</a>.
 Every number can be recomputed with <code>python -m lti.reproduce</code>.</p>
 <p><a href="index.html">← back to the index</a></p></main></body></html>"""
     (out / "press.html").write_text(html_, encoding="utf-8")

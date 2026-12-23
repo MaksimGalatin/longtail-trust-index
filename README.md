@@ -6,7 +6,7 @@
 
 Every snapshot takes the newest Solana pools from GeckoTerminal, reads each base token's mint account from Solana RPC, and scores it with four plain checks anyone can repeat. It also measures **clone pressure**: how many coins copy the tickers of the top Solana tokens, in CoinGecko's catalogue and in live trading pools. Every snapshot is saved with all raw answers and signed with **Ed25519 + ML-DSA-87** (post-quantum), so the published numbers cannot be quietly changed later.
 
-Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com) · Solana JSON-RPC · MIT
+Data provided by [CoinGecko](https://www.coingecko.com) · On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com) · Solana JSON-RPC · PolyForm Noncommercial 1.0.0
 
 Live site: https://maksimgalatin.github.io/longtail-trust-index/
 
@@ -154,9 +154,9 @@ Repository and all code created on 14 December 2026, inside the hackathon window
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+LongTail Trust Index is source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Personal use, research, teaching and testing are free. Commercial use needs a paid licence: contact@codeofdigitaleternity.com. Versions published before 23 December 2026 keep the MIT License. The scores, results, texts and charts are under CC BY-NC 4.0; the source data stay under the terms of CoinGecko, GeckoTerminal and Solana.
 
-> ⭐ **If `longtail-trust-index` helps your engineering or agent workflow, please [star this repository on GitHub](https://github.com/MaksimGalatin/longtail-trust-index)** — stars help developers and researchers find open-source CODE Eternal tools.
+> ⭐ **If `longtail-trust-index` helps your engineering or agent workflow, please [star this repository on GitHub](https://github.com/MaksimGalatin/longtail-trust-index)** — stars help developers and researchers find CODE Eternal tools.
 
 ## Author & Official Ecosystem Links
 

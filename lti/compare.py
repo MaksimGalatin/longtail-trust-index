@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Те же четыре проверки, но для топ-250 токенов экосистемы Solana по капитализации CoinGecko: различает ли
 «стандартная проверка безопасности» (права выпуска и заморозки) зрелые токены и новые. Результат подписывается.
     python -X utf8 -m lti.compare"""

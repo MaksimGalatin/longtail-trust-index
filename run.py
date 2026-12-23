@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Long-Tail Trust Index — один прогон: сбор → расчёт → подпись → сайт.
 
     python run.py                 # полный снимок (10 страниц новых пулов, 25 символов на самозванцев)

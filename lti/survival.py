@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Выживаемость: те же пулы из старого снимка читаются заново через GeckoTerminal (до 30 пулов за запрос).
 
     python -m lti.survival data/snapshots/<снимок>.json

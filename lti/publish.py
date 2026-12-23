@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Дополнительные выходы сайта из тех же подписанных файлов: тред файлом, лента JSON Feed, рейтинг площадок,
 сравнение двух последних снимков, страница каждого токена. Ничего не считается заново «из головы»."""
 from __future__ import annotations

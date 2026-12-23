@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Карточка для соцсетей и текст поста берут числа из подписанного снимка, а не из головы."""
 import json
 from pathlib import Path

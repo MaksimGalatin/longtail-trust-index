@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Offline tests: no network. They pin the math of the index, the look-alike folding, the signature and the site."""
 import copy
 import json

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Карточка 1200×630 для соцсетей (og:image) и готовый текст поста. Все числа берутся из подписанного снимка
 и проверки выживаемости — те же, что на странице."""
 from __future__ import annotations

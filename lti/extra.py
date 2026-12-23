@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Разрезы и точность: выживаемость по площадкам запуска и по корзинам оценки, доверительные интервалы Уилсона,
 простые SVG-графики и выгрузка CSV. Всё считается из подписанного снимка и подписанной проверки выживаемости."""
 from __future__ import annotations

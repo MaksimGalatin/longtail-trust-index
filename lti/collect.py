@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Сбор данных для индекса доверия к мелким токенам Solana. Только публичные источники, без ключей:
 CoinGecko API (список монет с адресами Solana, топ экосистемы Solana), GeckoTerminal (onchain-данные CoinGecko:
 новые пулы, поиск пулов) и Solana RPC (права выпуска и заморозки, программа токена, метаданные Token-2022).

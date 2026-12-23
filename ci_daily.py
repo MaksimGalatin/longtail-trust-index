@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Шаг ежедневного прогона в GitHub Actions: перечитать пулы прошлого снимка ровно один раз, когда ему ≥ 20 часов.
     python ci_daily.py survival"""
 import datetime as dt

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Воспроизводимость ловит подмену: изменённое число в сводке или строке даёт расхождение."""
 import copy
 import glob

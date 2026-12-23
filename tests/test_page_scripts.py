@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 """Скрипты страницы должны разбираться: 15.12.2026 из-за кавычек в строке таблица «Every token» была пустой."""
 import re
 import shutil

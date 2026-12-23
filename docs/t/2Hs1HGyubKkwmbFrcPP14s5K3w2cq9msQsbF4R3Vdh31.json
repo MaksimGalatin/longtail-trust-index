@@ -1,0 +1,20 @@
+{
+ "mint": "2Hs1HGyubKkwmbFrcPP14s5K3w2cq9msQsbF4R3Vdh31",
+ "name": "Xmas Musk / SOL",
+ "dex": "pumpswap",
+ "pool": "E1BYorakuE3rbHWVosXSuD9Ng2dusRug4mB2djppVATP",
+ "created": "2026-12-23T22:02:25Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 24709.2964,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-23T22:03:34+00:00",
+ "snapshot_sha256": "3569dd8a66d80e308e80f23d5ef341bec3208ff0a62a478adbc71cfaeae0dace",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

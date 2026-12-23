@@ -1,0 +1,20 @@
+{
+ "mint": "GJiL51WGLGe2sonsPRedFqoG28PK55Bey8NaBASKpump",
+ "name": "BOUNCE / DJT",
+ "dex": "pump-fun",
+ "pool": "Es5uK48YLkf2cuDGemMPFUku9Htn9W54tEc61sb7Q4xp",
+ "created": "2026-12-23T22:02:05Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 2727.9963,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-23T22:03:34+00:00",
+ "snapshot_sha256": "3569dd8a66d80e308e80f23d5ef341bec3208ff0a62a478adbc71cfaeae0dace",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

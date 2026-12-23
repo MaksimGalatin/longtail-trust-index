@@ -1,0 +1,20 @@
+{
+ "mint": "6AvUnDujiAp2FgVrUnz4yzQix62K2BDahkecexK6cHPX",
+ "name": "MEMEVACCIN / SOL",
+ "dex": "pumpswap",
+ "pool": "92hrmFYAKVPvWjxjTCoh6BeJPF9TVJhTXGMq3WvTRb5B",
+ "created": "2026-12-23T22:02:56Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 12762.4326,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-23T22:03:34+00:00",
+ "snapshot_sha256": "3569dd8a66d80e308e80f23d5ef341bec3208ff0a62a478adbc71cfaeae0dace",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

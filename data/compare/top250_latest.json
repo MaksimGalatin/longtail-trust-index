@@ -1,9 +1,9 @@
 {
  "name": "top250_vs_new",
- "taken_at": "2026-12-22T22:41:43+00:00",
+ "taken_at": "2026-12-23T22:33:23+00:00",
  "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · Solana JSON-RPC getMultipleAccounts",
  "top_tokens_with_solana_mint": 247,
- "share_mint_authority_active": 75.7,
+ "share_mint_authority_active": 76.1,
  "share_freeze_authority_active": 48.6,
  "rows": [
   {
@@ -69,7 +69,7 @@
   {
    "id": "ethena-usde",
    "symbol": "usde",
-   "rank": 19,
+   "rank": 18,
    "mint": "DEkqHyPN7GMRJ5cArtQFAWefqbZb33Hyf6s5iCwjEonT",
    "is_mint": true,
    "mint_authority": true,
@@ -107,24 +107,24 @@
    "program": "token-2022"
   },
   {
-   "id": "ondo-us-dollar-yield",
-   "symbol": "usdy",
-   "rank": 34,
-   "mint": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
    "id": "blackrock-usd-institutional-digital-liquidity-fund",
    "symbol": "buidl",
-   "rank": 36,
+   "rank": 35,
    "mint": "GyWgeqpy5GueU2YbkE8xqUeVEokCMMCEeUrfbtMw6phr",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
    "program": "token-2022"
+  },
+  {
+   "id": "ondo-us-dollar-yield",
+   "symbol": "usdy",
+   "rank": 36,
+   "mint": "A1KLoBrKBde8Ty9qtNQUtq3C2ortoC3u7twggz7sEto6",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "spl-token"
   },
   {
    "id": "usd1-wlfi",
@@ -139,7 +139,7 @@
   {
    "id": "ethena",
    "symbol": "ena",
-   "rank": 47,
+   "rank": 43,
    "mint": "72QvBVwpxqmheEPfaCwWSWqEFsUy3rhWt6JhQBMNTwD1",
    "is_mint": true,
    "mint_authority": true,
@@ -149,7 +149,7 @@
   {
    "id": "pax-gold",
    "symbol": "paxg",
-   "rank": 49,
+   "rank": 50,
    "mint": "5GgRAEmv8ZxF2PR5hY72Qs5x1bnQ6UK2RbTPoqJ3wSwW",
    "is_mint": true,
    "mint_authority": true,
@@ -159,7 +159,7 @@
   {
    "id": "open-usd",
    "symbol": "ousd",
-   "rank": 50,
+   "rank": 51,
    "mint": "ousd2mJsPEckLHcSCDxyKD7NDGARZcfLbDZkKiatYHB",
    "is_mint": true,
    "mint_authority": true,
@@ -189,7 +189,7 @@
   {
    "id": "pump-fun",
    "symbol": "pump",
-   "rank": 67,
+   "rank": 66,
    "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
    "is_mint": true,
    "mint_authority": false,
@@ -217,9 +217,19 @@
    "program": "spl-token"
   },
   {
+   "id": "sofiusd",
+   "symbol": "sofid",
+   "rank": 74,
+   "mint": "APhcqtzE73es3KAGiVksZFMLGwJDiAey5qZKUrQHEHfS",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
    "id": "superstate-short-duration-us-government-securities-fund-ustb",
    "symbol": "ustb",
-   "rank": 74,
+   "rank": 75,
    "mint": "CCz3SGVziFeLYk2xfEstkiqJfYkjaSWb2GCABYsVcjo2",
    "is_mint": true,
    "mint_authority": true,
@@ -229,7 +239,7 @@
   {
    "id": "gatechain-token",
    "symbol": "gt",
-   "rank": 75,
+   "rank": 76,
    "mint": "GThUuvC3NMqgJbu5PKCa1NnrPFSPwQehRjt656p4JTub",
    "is_mint": true,
    "mint_authority": true,
@@ -239,18 +249,8 @@
   {
    "id": "societe-generale-forge-eurcv",
    "symbol": "eurcv",
-   "rank": 76,
-   "mint": "DghpMkatCiUsofbTmid3M3kAbDTPqDwKiYHnudXeGG52",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
-   "id": "sofiusd",
-   "symbol": "sofid",
    "rank": 77,
-   "mint": "APhcqtzE73es3KAGiVksZFMLGwJDiAey5qZKUrQHEHfS",
+   "mint": "DghpMkatCiUsofbTmid3M3kAbDTPqDwKiYHnudXeGG52",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -269,7 +269,7 @@
   {
    "id": "janus-henderson-anemoy-aaa-clo-fund",
    "symbol": "jaaa",
-   "rank": 82,
+   "rank": 80,
    "mint": "AAAJXeGjpKu7W3X4QTSU4pm1Wbj4G2LPcdg7A6xJLLyG",
    "is_mint": true,
    "mint_authority": true,
@@ -309,8 +309,18 @@
   {
    "id": "render-token",
    "symbol": "render",
-   "rank": 88,
+   "rank": 87,
    "mint": "rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "spl-token"
+  },
+  {
+   "id": "euro-coin",
+   "symbol": "eurc",
+   "rank": 94,
+   "mint": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -324,16 +334,6 @@
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "euro-coin",
-   "symbol": "eurc",
-   "rank": 94,
-   "mint": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
    "program": "spl-token"
   },
   {
@@ -357,20 +357,20 @@
    "program": "spl-token"
   },
   {
-   "id": "payfi-strategy-token-usdc",
-   "symbol": "pstusdc",
-   "rank": null,
-   "mint": "59obFNBzyTBGowrkif5uK7ojS58vsuWz3ZCvg6tfZAGw",
+   "id": "starknet",
+   "symbol": "strk",
+   "rank": 100,
+   "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
    "program": "spl-token"
   },
   {
-   "id": "starknet",
-   "symbol": "strk",
-   "rank": 101,
-   "mint": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
+   "id": "payfi-strategy-token-usdc",
+   "symbol": "pstusdc",
+   "rank": null,
+   "mint": "59obFNBzyTBGowrkif5uK7ojS58vsuWz3ZCvg6tfZAGw",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
@@ -407,16 +407,6 @@
    "program": "spl-token"
   },
   {
-   "id": "ignition-fbtc",
-   "symbol": "fbtc",
-   "rank": null,
-   "mint": "3orqhCKM5admbcHkHQhRAEKbXhUT5VPgsQqz7fBa6QdF",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
    "id": "usdtb",
    "symbol": "usdtb",
    "rank": null,
@@ -437,13 +427,13 @@
    "program": "spl-token"
   },
   {
-   "id": "jupiter-staked-sol",
-   "symbol": "jupsol",
+   "id": "ignition-fbtc",
+   "symbol": "fbtc",
    "rank": null,
-   "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+   "mint": "3orqhCKM5admbcHkHQhRAEKbXhUT5VPgsQqz7fBa6QdF",
    "is_mint": true,
    "mint_authority": true,
-   "freeze_authority": false,
+   "freeze_authority": true,
    "program": "spl-token"
   },
   {
@@ -467,9 +457,19 @@
    "program": "spl-token"
   },
   {
+   "id": "jupiter-staked-sol",
+   "symbol": "jupsol",
+   "rank": null,
+   "mint": "jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
    "id": "official-trump",
    "symbol": "trump",
-   "rank": 120,
+   "rank": 121,
    "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
    "is_mint": true,
    "mint_authority": false,
@@ -477,20 +477,20 @@
    "program": "spl-token"
   },
   {
-   "id": "solv-btc",
-   "symbol": "solvbtc",
-   "rank": null,
-   "mint": "SoLvHDFVstC74Jr9eNLTDoG4goSUsn1RENmjNtFKZvW",
+   "id": "apxusd",
+   "symbol": "apxusd",
+   "rank": 123,
+   "mint": "HAYQtfJEQ9DbDbaHEhxfGsWbSZ3ywthdsVB3PuB72DYe",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
    "program": "spl-token"
   },
   {
-   "id": "apxusd",
-   "symbol": "apxusd",
-   "rank": 123,
-   "mint": "HAYQtfJEQ9DbDbaHEhxfGsWbSZ3ywthdsVB3PuB72DYe",
+   "id": "solv-btc",
+   "symbol": "solvbtc",
+   "rank": null,
+   "mint": "SoLvHDFVstC74Jr9eNLTDoG4goSUsn1RENmjNtFKZvW",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -509,7 +509,7 @@
   {
    "id": "spx6900",
    "symbol": "spx",
-   "rank": 128,
+   "rank": 130,
    "mint": "J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr",
    "is_mint": true,
    "mint_authority": true,
@@ -559,7 +559,7 @@
   {
    "id": "virtual-protocol",
    "symbol": "virtual",
-   "rank": 145,
+   "rank": 139,
    "mint": "3iQL8BFS2vE7mww4ehAqQHAsbmRNCrPxizWAT2Zfyr9y",
    "is_mint": true,
    "mint_authority": true,
@@ -587,9 +587,19 @@
    "program": "spl-token"
   },
   {
+   "id": "world-liberty-financial",
+   "symbol": "wlfi",
+   "rank": 152,
+   "mint": "WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "spl-token"
+  },
+  {
    "id": "bonk",
    "symbol": "bonk",
-   "rank": 152,
+   "rank": 157,
    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
    "is_mint": true,
    "mint_authority": false,
@@ -597,10 +607,10 @@
    "program": "spl-token"
   },
   {
-   "id": "world-liberty-financial",
-   "symbol": "wlfi",
-   "rank": 154,
-   "mint": "WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g",
+   "id": "nest-blackopal-liquidstone-ii-vault",
+   "symbol": "nopal",
+   "rank": 159,
+   "mint": "GArhnnDj3GYhmQeApKVXaRv4TQFwhPcs3SNF6FXsTeXq",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -611,16 +621,6 @@
    "symbol": "lbtc",
    "rank": null,
    "mint": "LBTCgU4b3wsFKsPwBn1rRZDx5DoFutM6RPiEt1TPDsY",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
-   "id": "nest-blackopal-liquidstone-ii-vault",
-   "symbol": "nopal",
-   "rank": 156,
-   "mint": "GArhnnDj3GYhmQeApKVXaRv4TQFwhPcs3SNF6FXsTeXq",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -639,7 +639,7 @@
   {
    "id": "backpack",
    "symbol": "bp",
-   "rank": 159,
+   "rank": 163,
    "mint": "BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy",
    "is_mint": true,
    "mint_authority": true,
@@ -649,7 +649,7 @@
   {
    "id": "re-protocol-reusd",
    "symbol": "reusd",
-   "rank": 163,
+   "rank": 166,
    "mint": "2uxaYT1fVrp6Fg2BrxQcyKSW91hefM6dG9krpbeDiirT",
    "is_mint": true,
    "mint_authority": true,
@@ -659,7 +659,7 @@
   {
    "id": "nvidia-xstock",
    "symbol": "nvdax",
-   "rank": 172,
+   "rank": 168,
    "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
    "is_mint": true,
    "mint_authority": true,
@@ -669,7 +669,7 @@
   {
    "id": "zebec-network",
    "symbol": "zbcn",
-   "rank": 175,
+   "rank": 178,
    "mint": "ZBCNpuD7YMXzTHB2fhGkGi78MNsHGLRXUhRewNRm9RU",
    "is_mint": true,
    "mint_authority": false,
@@ -677,19 +677,9 @@
    "program": "spl-token"
   },
   {
-   "id": "geodnet",
-   "symbol": "geod",
-   "rank": 178,
-   "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
    "id": "cash-4",
    "symbol": "cash",
-   "rank": 180,
+   "rank": 179,
    "mint": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
    "is_mint": true,
    "mint_authority": true,
@@ -697,12 +687,12 @@
    "program": "token-2022"
   },
   {
-   "id": "collector-crypt",
-   "symbol": "cards",
-   "rank": 181,
-   "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+   "id": "geodnet",
+   "symbol": "geod",
+   "rank": 180,
+   "mint": "7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu",
    "is_mint": true,
-   "mint_authority": false,
+   "mint_authority": true,
    "freeze_authority": false,
    "program": "spl-token"
   },
@@ -717,9 +707,19 @@
    "program": "spl-token"
   },
   {
+   "id": "collector-crypt",
+   "symbol": "cards",
+   "rank": 186,
+   "mint": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
    "id": "soon-2",
    "symbol": "soon",
-   "rank": 185,
+   "rank": 188,
    "mint": "4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe",
    "is_mint": true,
    "mint_authority": true,
@@ -739,7 +739,7 @@
   {
    "id": "apyusd",
    "symbol": "apyusd",
-   "rank": 194,
+   "rank": 192,
    "mint": "Ex8hKasfFCfj3yGuN5TyYRUjHePgVs3uYUJRT8geT7rv",
    "is_mint": true,
    "mint_authority": true,
@@ -749,8 +749,28 @@
   {
    "id": "useless-3",
    "symbol": "useless",
-   "rank": 207,
+   "rank": 200,
    "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "dogwifcoin",
+   "symbol": "wif",
+   "rank": 207,
+   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "kamino",
+   "symbol": "kmno",
+   "rank": 211,
+   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
    "is_mint": true,
    "mint_authority": false,
    "freeze_authority": false,
@@ -759,7 +779,7 @@
   {
    "id": "swissborg",
    "symbol": "borg",
-   "rank": 210,
+   "rank": 215,
    "mint": "3dQTr7ror2QPKQ3GbBCokJUmjErGg8kTJzdnYjNfvi3Z",
    "is_mint": true,
    "mint_authority": true,
@@ -767,34 +787,14 @@
    "program": "spl-token"
   },
   {
-   "id": "dogwifcoin",
-   "symbol": "wif",
-   "rank": 209,
-   "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
    "id": "circle-xstock",
    "symbol": "crclx",
-   "rank": 216,
+   "rank": 218,
    "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
    "program": "token-2022"
-  },
-  {
-   "id": "socean-staked-sol",
-   "symbol": "inf",
-   "rank": null,
-   "mint": "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
   },
   {
    "id": "tether-gold-tokens",
@@ -807,19 +807,19 @@
    "program": "spl-token"
   },
   {
-   "id": "kamino",
-   "symbol": "kmno",
-   "rank": 221,
-   "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+   "id": "socean-staked-sol",
+   "symbol": "inf",
+   "rank": null,
+   "mint": "5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm",
    "is_mint": true,
-   "mint_authority": false,
+   "mint_authority": true,
    "freeze_authority": false,
    "program": "spl-token"
   },
   {
    "id": "axycoin",
    "symbol": "axyc",
-   "rank": 222,
+   "rank": 220,
    "mint": "4TaBYbgQyErDQx67rJRnbABd2tqHCzBvMN1a2M4vY8fc",
    "is_mint": true,
    "mint_authority": false,
@@ -829,7 +829,7 @@
   {
    "id": "microstrategy-xstock",
    "symbol": "mstrx",
-   "rank": 224,
+   "rank": 227,
    "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
    "is_mint": true,
    "mint_authority": true,
@@ -857,39 +857,9 @@
    "program": "spl-token"
   },
   {
-   "id": "strategy-pp-variable-xstock",
-   "symbol": "strcx",
-   "rank": 229,
-   "mint": "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
-   "id": "agora-dollar",
-   "symbol": "ausd",
-   "rank": 231,
-   "mint": "AUSD1jCcCyPLybk1YnvPWsHQSrZ46dxwoMniN4N2UEB9",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
-   "id": "instadapp",
-   "symbol": "fluid",
-   "rank": 233,
-   "mint": "DuEy8wWrzCUun5ZbbG9hkVqXqqicpTQw8gB7nEAzpCHQ",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
    "id": "debridge",
    "symbol": "dbr",
-   "rank": 235,
+   "rank": 231,
    "mint": "DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5",
    "is_mint": true,
    "mint_authority": false,
@@ -897,9 +867,19 @@
    "program": "spl-token"
   },
   {
+   "id": "instadapp",
+   "symbol": "fluid",
+   "rank": 232,
+   "mint": "DuEy8wWrzCUun5ZbbG9hkVqXqqicpTQw8gB7nEAzpCHQ",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "spl-token"
+  },
+  {
    "id": "basic-attention-token",
    "symbol": "bat",
-   "rank": 234,
+   "rank": 233,
    "mint": "EPeUFDgHRxs9xxEPVaL6kfGQvCon7jmAWKVUHuux1Tpz",
    "is_mint": true,
    "mint_authority": true,
@@ -909,7 +889,7 @@
   {
    "id": "allunity-chf",
    "symbol": "chfau",
-   "rank": 238,
+   "rank": 234,
    "mint": "3GJfXJvPcjuAu6VQZmcs9pAXQau8nz3z88CCpBztgQSv",
    "is_mint": true,
    "mint_authority": true,
@@ -917,14 +897,24 @@
    "program": "token-2022"
   },
   {
-   "id": "meteora",
-   "symbol": "met",
-   "rank": 240,
-   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
+   "id": "strategy-pp-variable-xstock",
+   "symbol": "strcx",
+   "rank": 236,
+   "mint": "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH",
    "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
+   "id": "agora-dollar",
+   "symbol": "ausd",
+   "rank": 237,
+   "mint": "AUSD1jCcCyPLybk1YnvPWsHQSrZ46dxwoMniN4N2UEB9",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
   },
   {
    "id": "wrapped-savings-rusd",
@@ -937,20 +927,30 @@
    "program": "spl-token"
   },
   {
-   "id": "yzy",
-   "symbol": "yzy",
-   "rank": 247,
-   "mint": "DrZ26cKJDksVRWib3DVVsjo9eeXccc7hKhDJviiYEEZY",
+   "id": "meteora",
+   "symbol": "met",
+   "rank": 246,
+   "mint": "METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL",
    "is_mint": true,
    "mint_authority": false,
    "freeze_authority": false,
    "program": "spl-token"
   },
   {
-   "id": "usd-infra",
-   "symbol": "usd.infra",
-   "rank": 250,
-   "mint": "dawn7ZUF7h7anFuEsDdAU1Y3HYwikwqNMAENZsQJdNL",
+   "id": "jito-governance-token",
+   "symbol": "jto",
+   "rank": 248,
+   "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "spacex-xstocks",
+   "symbol": "spcxx",
+   "rank": 249,
+   "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -969,7 +969,7 @@
   {
    "id": "frax-usd",
    "symbol": "frxusd",
-   "rank": 252,
+   "rank": 253,
    "mint": "GzX1ireZDU865FiMaKrdVB1H6AE8LAqWYCg6chrMrfBw",
    "is_mint": true,
    "mint_authority": true,
@@ -977,9 +977,29 @@
    "program": "spl-token"
   },
   {
+   "id": "yzy",
+   "symbol": "yzy",
+   "rank": 254,
+   "mint": "DrZ26cKJDksVRWib3DVVsjo9eeXccc7hKhDJviiYEEZY",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "usd-infra",
+   "symbol": "usd.infra",
+   "rank": 255,
+   "mint": "dawn7ZUF7h7anFuEsDdAU1Y3HYwikwqNMAENZsQJdNL",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
    "id": "ozapay",
    "symbol": "oza",
-   "rank": 253,
+   "rank": 257,
    "mint": "BNpRagRShfkNd9hg3QRDWuJADH7j187jViNTnHMvhWL5",
    "is_mint": true,
    "mint_authority": false,
@@ -987,40 +1007,20 @@
    "program": "token-2022"
   },
   {
-   "id": "spacex-xstocks",
-   "symbol": "spcxx",
-   "rank": 254,
-   "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+   "id": "nasdaq-xstock",
+   "symbol": "qqqx",
+   "rank": 263,
+   "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
    "program": "token-2022"
   },
   {
-   "id": "jito-governance-token",
-   "symbol": "jto",
-   "rank": 263,
-   "mint": "jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "omnibridge-bridged-zcash-solana",
-   "symbol": "zec",
-   "rank": null,
-   "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "nasdaq-xstock",
-   "symbol": "qqqx",
-   "rank": 269,
-   "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+   "id": "apollo-diversified-credit-securitize-fund",
+   "symbol": "acred",
+   "rank": 275,
+   "mint": "FubtUcvhSCr3VPXEcxouoQjKQ7NWTCzXyECe76B7L3f8",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -1037,6 +1037,26 @@
    "program": "spl-token"
   },
   {
+   "id": "zama",
+   "symbol": "zama",
+   "rank": 276,
+   "mint": "4Zp52aF4hZi9fzH19xpbWKYKQvgLyCN67KFbrQDqeTKh",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "hastra-auto",
+   "symbol": "auto",
+   "rank": 278,
+   "mint": "GNE6oDS6jHrfaV3GQVVCCp37fDnT7PiPuewMKBj2bqNm",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "spl-token"
+  },
+  {
    "id": "jpool",
    "symbol": "jsol",
    "rank": null,
@@ -1047,40 +1067,20 @@
    "program": "spl-token"
   },
   {
-   "id": "zama",
-   "symbol": "zama",
-   "rank": 273,
-   "mint": "4Zp52aF4hZi9fzH19xpbWKYKQvgLyCN67KFbrQDqeTKh",
+   "id": "non-playable-coin",
+   "symbol": "npc",
+   "rank": 287,
+   "mint": "BeGY8KqKxboEwRbJd1q9H2K829jS4Rc5dEyNMYXCbV5p",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
    "program": "spl-token"
   },
   {
-   "id": "hastra-auto",
-   "symbol": "auto",
-   "rank": 275,
-   "mint": "GNE6oDS6jHrfaV3GQVVCCp37fDnT7PiPuewMKBj2bqNm",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
-   "id": "apollo-diversified-credit-securitize-fund",
-   "symbol": "acred",
-   "rank": 279,
-   "mint": "FubtUcvhSCr3VPXEcxouoQjKQ7NWTCzXyECe76B7L3f8",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
-   "id": "non-playable-coin",
-   "symbol": "npc",
-   "rank": 281,
-   "mint": "BeGY8KqKxboEwRbJd1q9H2K829jS4Rc5dEyNMYXCbV5p",
+   "id": "omnibridge-bridged-zcash-solana",
+   "symbol": "zec",
+   "rank": null,
+   "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
@@ -1089,7 +1089,7 @@
   {
    "id": "doublezero",
    "symbol": "2z",
-   "rank": 288,
+   "rank": 289,
    "mint": "J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd",
    "is_mint": true,
    "mint_authority": true,
@@ -1099,7 +1099,7 @@
   {
    "id": "chiliz",
    "symbol": "chz",
-   "rank": 295,
+   "rank": 296,
    "mint": "6eftxVbSAunVEoxUWdGhPdxg5UdsJ8Wkwy5w5YFuxouw",
    "is_mint": true,
    "mint_authority": true,
@@ -1109,7 +1109,7 @@
   {
    "id": "wrappedm-by-m0",
    "symbol": "wm",
-   "rank": 296,
+   "rank": 297,
    "mint": "mzeroXDoBpRVhnEXBra27qzAMdxgpWVY3DzQW7xMVJp",
    "is_mint": true,
    "mint_authority": true,
@@ -1119,7 +1119,7 @@
   {
    "id": "alphabet-xstock",
    "symbol": "googlx",
-   "rank": 301,
+   "rank": 299,
    "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
    "is_mint": true,
    "mint_authority": true,
@@ -1129,7 +1129,7 @@
   {
    "id": "fartcoin",
    "symbol": "fartcoin",
-   "rank": 304,
+   "rank": 303,
    "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
    "is_mint": true,
    "mint_authority": false,
@@ -1139,7 +1139,7 @@
   {
    "id": "seeker",
    "symbol": "skr",
-   "rank": 312,
+   "rank": 309,
    "mint": "SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3",
    "is_mint": true,
    "mint_authority": true,
@@ -1147,10 +1147,20 @@
    "program": "spl-token"
   },
   {
-   "id": "circle-internet-group-ondo-tokenized-stock",
-   "symbol": "crclon",
-   "rank": 313,
-   "mint": "6xHEyem9hmkGtVq6XGCiQUGpPsHBaoYuYdFNZa5ondo",
+   "id": "ishares-core-s-p-500-etf-ondo-tokenized-etf",
+   "symbol": "ivvon",
+   "rank": 311,
+   "mint": "CqW2pd6dCPG9xKZfAsTovzDsMmAGKJSDBNcwM96ondo",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
+   "id": "matrixdock-gold",
+   "symbol": "xaum",
+   "rank": 314,
+   "mint": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -1167,29 +1177,9 @@
    "program": "spl-token"
   },
   {
-   "id": "ishares-core-s-p-500-etf-ondo-tokenized-etf",
-   "symbol": "ivvon",
-   "rank": 316,
-   "mint": "CqW2pd6dCPG9xKZfAsTovzDsMmAGKJSDBNcwM96ondo",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
-   "id": "matrixdock-gold",
-   "symbol": "xaum",
-   "rank": 318,
-   "mint": "5aLhp9VnUEKcsdtkfsf2DUgpJfomx7GmYVny24dHUZoB",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
    "id": "tesla-xstock",
    "symbol": "tslax",
-   "rank": 322,
+   "rank": 318,
    "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
    "is_mint": true,
    "mint_authority": true,
@@ -1197,19 +1187,19 @@
    "program": "token-2022"
   },
   {
-   "id": "dog-go-to-the-moon-rune",
-   "symbol": "dog",
-   "rank": 324,
-   "mint": "dog1viwbb2vWDpER5FrJ4YFG6gq6XuyFohUe9TXN65u",
+   "id": "circle-internet-group-ondo-tokenized-stock",
+   "symbol": "crclon",
+   "rank": 323,
+   "mint": "6xHEyem9hmkGtVq6XGCiQUGpPsHBaoYuYdFNZa5ondo",
    "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
   },
   {
    "id": "usdu",
    "symbol": "usdu",
-   "rank": 330,
+   "rank": 324,
    "mint": "9ckR7pPPvyPadACDTzLwK2ZAEeUJ3qGSnzPs8bVaHrSy",
    "is_mint": true,
    "mint_authority": true,
@@ -1217,24 +1207,24 @@
    "program": "token-2022"
   },
   {
+   "id": "dog-go-to-the-moon-rune",
+   "symbol": "dog",
+   "rank": 328,
+   "mint": "dog1viwbb2vWDpER5FrJ4YFG6gq6XuyFohUe9TXN65u",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
    "id": "vaneck-treasury-fund",
    "symbol": "vbill",
-   "rank": 333,
+   "rank": 329,
    "mint": "34mJztT9am2jybSukvjNqRjgJBZqHJsHnivArx1P4xy1",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
    "program": "token-2022"
-  },
-  {
-   "id": "orca",
-   "symbol": "orca",
-   "rank": 334,
-   "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
   },
   {
    "id": "wormhole-bridged-hype",
@@ -1245,6 +1235,26 @@
    "mint_authority": true,
    "freeze_authority": false,
    "program": "spl-token"
+  },
+  {
+   "id": "orca",
+   "symbol": "orca",
+   "rank": 335,
+   "mint": "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "spdr-s-p-500-etf-ondo-tokenized-etf",
+   "symbol": "spyon",
+   "rank": 340,
+   "mint": "k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
   },
   {
    "id": "bybit-staked-sol",
@@ -1267,33 +1277,13 @@
    "program": "spl-token"
   },
   {
-   "id": "spdr-s-p-500-etf-ondo-tokenized-etf",
-   "symbol": "spyon",
-   "rank": 343,
-   "mint": "k18WJUULWheRkSpSquYGdNNmtuE2Vbw1hpuUi92ondo",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
    "id": "aethir",
    "symbol": "ath",
-   "rank": 346,
+   "rank": 347,
    "mint": "Dm5BxyMetG3Aq5PaG1BrG7rBYqEMtnkjvPNMExfacVk7",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
-   "id": "fight-2",
-   "symbol": "fight",
-   "rank": 347,
-   "mint": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
    "program": "spl-token"
   },
   {
@@ -1309,30 +1299,10 @@
   {
    "id": "apecoin",
    "symbol": "ape",
-   "rank": 361,
+   "rank": 359,
    "mint": "C1MHyoTJpRTeS9AQCyspNVu2EWAYCZwmJ1jNkEArFP1f",
    "is_mint": true,
    "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "blackrock-daily-reinvestment-stablecoin-reserve-vehicle",
-   "symbol": "brsrv",
-   "rank": 365,
-   "mint": "9rX4yuAirQkm5JC26v3oSfGencsxwjB8kkmgf2dwWe9N",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
-   "id": "swop-2",
-   "symbol": "swop",
-   "rank": 370,
-   "mint": "GAehkgN1ZDNvavX81FmzCcwRnzekKMkSyUNq8WkMsjX1",
-   "is_mint": true,
-   "mint_authority": false,
    "freeze_authority": false,
    "program": "spl-token"
   },
@@ -1347,10 +1317,50 @@
    "program": "token-2022"
   },
   {
+   "id": "blackrock-daily-reinvestment-stablecoin-reserve-vehicle",
+   "symbol": "brsrv",
+   "rank": 360,
+   "mint": "9rX4yuAirQkm5JC26v3oSfGencsxwjB8kkmgf2dwWe9N",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
+   "id": "swop-2",
+   "symbol": "swop",
+   "rank": 366,
+   "mint": "GAehkgN1ZDNvavX81FmzCcwRnzekKMkSyUNq8WkMsjX1",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "fight-2",
+   "symbol": "fight",
+   "rank": 371,
+   "mint": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
    "id": "brz",
    "symbol": "brz",
-   "rank": 375,
+   "rank": 379,
    "mint": "BRZbFNQDcWLfcdHmAkqEVnLHCAWKTRf6eHyEaWdZp3JN",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
+   "id": "ondo-high-growth-powered-by-blackrock",
+   "symbol": "blkgrwon",
+   "rank": 381,
+   "mint": "qr13tSwtPWKTgYQqf6XM8YoT5LrbFgacpVUupfEondo",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -1359,7 +1369,7 @@
   {
    "id": "ordinals",
    "symbol": "ordi",
-   "rank": 381,
+   "rank": 386,
    "mint": "u9nmK5sQovm6ACVCQbbq8xUMpFqdPSYxdxVwXUX4sjY",
    "is_mint": true,
    "mint_authority": false,
@@ -1367,19 +1377,9 @@
    "program": "spl-token"
   },
   {
-   "id": "stonk-3",
-   "symbol": "stonk",
-   "rank": 392,
-   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
    "id": "invesco-qqq-etf-ondo-tokenized-etf",
    "symbol": "qqqon",
-   "rank": 394,
+   "rank": 388,
    "mint": "HrYNm6jTQ71LoFphjVKBTdAE4uja7WsmLG8VxB8ondo",
    "is_mint": true,
    "mint_authority": true,
@@ -1387,40 +1387,10 @@
    "program": "token-2022"
   },
   {
-   "id": "frax-share",
-   "symbol": "frax",
-   "rank": 395,
-   "mint": "6LX8BhMQ4Sy2otmAWj7Y5sKd9YTVVUgfMsBzT6B9W7ct",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "wormhole",
-   "symbol": "w",
-   "rank": 396,
-   "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "ondo-high-growth-powered-by-blackrock",
-   "symbol": "blkgrwon",
-   "rank": 398,
-   "mint": "qr13tSwtPWKTgYQqf6XM8YoT5LrbFgacpVUupfEondo",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
-   "id": "comedian",
-   "symbol": "ban",
-   "rank": 402,
-   "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+   "id": "stonk-3",
+   "symbol": "stonk",
+   "rank": 393,
+   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
    "is_mint": true,
    "mint_authority": false,
    "freeze_authority": false,
@@ -1429,10 +1399,50 @@
   {
    "id": "peaq-2",
    "symbol": "peaq",
-   "rank": 403,
+   "rank": 396,
    "mint": "PEAQjk7SRS6rXHVFFmpRr7zrC4g5ZuEebpwTxvaLr3b",
    "is_mint": true,
    "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "wormhole",
+   "symbol": "w",
+   "rank": 403,
+   "mint": "85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "gala",
+   "symbol": "gala",
+   "rank": 404,
+   "mint": "eEUiUs4JWYZrp72djAGF1A8PhpR6rHphGeGN7GbVLp6",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "solv-protocol-solvbtc-bbn",
+   "symbol": "xsolvbtc",
+   "rank": null,
+   "mint": "SoLvAiHLF7LGEaiTN5KGZt1bNnraoWTi5mjcvRoDAX4",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "spl-token"
+  },
+  {
+   "id": "arcium",
+   "symbol": "arx",
+   "rank": 409,
+   "mint": "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
+   "is_mint": true,
+   "mint_authority": false,
    "freeze_authority": false,
    "program": "spl-token"
   },
@@ -1441,16 +1451,6 @@
    "symbol": "gtsol",
    "rank": null,
    "mint": "gateMurAxe4YFoUR6J63gXGKtkbTfdkMdLjZrCmThFP",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "meta-2-2",
-   "symbol": "meta",
-   "rank": 409,
-   "mint": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
@@ -1467,10 +1467,10 @@
    "program": "spl-token"
   },
   {
-   "id": "arcium",
-   "symbol": "arx",
-   "rank": 414,
-   "mint": "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
+   "id": "comedian",
+   "symbol": "ban",
+   "rank": 413,
+   "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
    "is_mint": true,
    "mint_authority": false,
    "freeze_authority": false,
@@ -1487,10 +1487,10 @@
    "program": "token-2022"
   },
   {
-   "id": "gala",
-   "symbol": "gala",
-   "rank": 418,
-   "mint": "eEUiUs4JWYZrp72djAGF1A8PhpR6rHphGeGN7GbVLp6",
+   "id": "meta-2-2",
+   "symbol": "meta",
+   "rank": 416,
+   "mint": "METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
@@ -1499,7 +1499,7 @@
   {
    "id": "prize-protocol",
    "symbol": "prize",
-   "rank": 419,
+   "rank": 418,
    "mint": "9DPToU6fkfE49vM7LqjjtK6BFfKKuAVrQDaKAnwXSDy9",
    "is_mint": true,
    "mint_authority": false,
@@ -1507,9 +1507,29 @@
    "program": "token-2022"
   },
   {
+   "id": "ore",
+   "symbol": "ore",
+   "rank": 426,
+   "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "zetachain",
+   "symbol": "zeta",
+   "rank": 419,
+   "mint": "BdpN5F9DQwm3rFbzT3xJiCLeUbjQHUphLCKEKfYPtnaK",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
    "id": "baby-doge-coin",
    "symbol": "babydoge",
-   "rank": 425,
+   "rank": 423,
    "mint": "7dUKUopcNWW6CcU4eRxCHh1uiMh32zDrmGf6ufqhxann",
    "is_mint": true,
    "mint_authority": false,
@@ -1517,10 +1537,10 @@
    "program": "spl-token"
   },
   {
-   "id": "solv-protocol-solvbtc-bbn",
-   "symbol": "xsolvbtc",
-   "rank": null,
-   "mint": "SoLvAiHLF7LGEaiTN5KGZt1bNnraoWTi5mjcvRoDAX4",
+   "id": "jupusd",
+   "symbol": "jupusd",
+   "rank": 434,
+   "mint": "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -1537,24 +1557,14 @@
    "program": "spl-token"
   },
   {
-   "id": "jupusd",
-   "symbol": "jupusd",
-   "rank": 437,
-   "mint": "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
+   "id": "nvidia-ondo-tokenized-stock",
+   "symbol": "nvdaon",
+   "rank": 441,
+   "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
-   "id": "ore",
-   "symbol": "ore",
-   "rank": 440,
-   "mint": "oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
+   "program": "token-2022"
   },
   {
    "id": "okx-wrapped-btc",
@@ -1567,20 +1577,20 @@
    "program": "spl-token"
   },
   {
-   "id": "zetachain",
-   "symbol": "zeta",
-   "rank": 444,
-   "mint": "BdpN5F9DQwm3rFbzT3xJiCLeUbjQHUphLCKEKfYPtnaK",
+   "id": "sushi",
+   "symbol": "sushi",
+   "rank": 442,
+   "mint": "ChVzxWRmrTeSgwd3Ui3UumcN8KX7VK3WaD4KGeSKpypj",
    "is_mint": true,
-   "mint_authority": false,
+   "mint_authority": true,
    "freeze_authority": false,
    "program": "spl-token"
   },
   {
-   "id": "sushi",
-   "symbol": "sushi",
-   "rank": 448,
-   "mint": "ChVzxWRmrTeSgwd3Ui3UumcN8KX7VK3WaD4KGeSKpypj",
+   "id": "frax-share",
+   "symbol": "frax",
+   "rank": 444,
+   "mint": "6LX8BhMQ4Sy2otmAWj7Y5sKd9YTVVUgfMsBzT6B9W7ct",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
@@ -1589,7 +1599,7 @@
   {
    "id": "straitsx-xusd",
    "symbol": "xusd",
-   "rank": 453,
+   "rank": 447,
    "mint": "4UbvZiomFvXDnZSz6vdHiDNiHozH2ykTEqjhhbVHiv9z",
    "is_mint": true,
    "mint_authority": true,
@@ -1599,7 +1609,7 @@
   {
    "id": "threshold-network-token",
    "symbol": "t",
-   "rank": 450,
+   "rank": 456,
    "mint": "4Njvi3928U3figEF5tf8xvjLC5GqUN33oe4XTJNe7xXC",
    "is_mint": true,
    "mint_authority": true,
@@ -1607,20 +1617,20 @@
    "program": "spl-token"
   },
   {
-   "id": "nvidia-ondo-tokenized-stock",
-   "symbol": "nvdaon",
-   "rank": 459,
-   "mint": "gEGtLTPNQ7jcg25zTetkbmF7teoDLcrfTnQfmn2ondo",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
    "id": "zignaly",
    "symbol": "zig",
-   "rank": 460,
+   "rank": 450,
    "mint": "26f12PmBk77wQV1TzLe8XKkNBvMFggbuypxdtMLzNLzz",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "home",
+   "symbol": "home",
+   "rank": 460,
+   "mint": "J3umBWqhSjd13sag1E1aUojViWvPYA5dFNyqpKuX3WXj",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
@@ -1637,19 +1647,9 @@
    "program": "spl-token"
   },
   {
-   "id": "strategy-stretch-preferred-ondo-tokenized",
-   "symbol": "strcon",
-   "rank": 462,
-   "mint": "y6kSRF4i9tfMMjZziPHtQE1PeUS6bWEHTzZMFgXondo",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
    "id": "rif-token",
    "symbol": "rif",
-   "rank": 463,
+   "rank": 466,
    "mint": "AAeENcfHbTExuTvs4q7r9Bjax98Dg6BGX3aMph4bTLdK",
    "is_mint": true,
    "mint_authority": true,
@@ -1659,12 +1659,52 @@
   {
    "id": "chip-2",
    "symbol": "chip",
-   "rank": 465,
+   "rank": 467,
    "mint": "chipCAT7vi5CZtbZsn9z7iMPXvFwyAnKz3QFu8XVuHm",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
    "program": "spl-token"
+  },
+  {
+   "id": "anthropic-xstock",
+   "symbol": "antx",
+   "rank": 469,
+   "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
+   "id": "strategy-stretch-preferred-ondo-tokenized",
+   "symbol": "strcon",
+   "rank": 473,
+   "mint": "y6kSRF4i9tfMMjZziPHtQE1PeUS6bWEHTzZMFgXondo",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
+   "id": "cortex-2",
+   "symbol": "cx",
+   "rank": 476,
+   "mint": "CortexFv3fRcLKTgACr7aLqckGh5eP7TP3z9JHoKqMc6",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "ondo-magnificent-7-and-crypto-portfolio",
+   "symbol": "mag7xon",
+   "rank": 477,
+   "mint": "pvC4ogQRN4QtVwEVEB4gW1WADLCFkcTNuxvYVixondo",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
   },
   {
    "id": "mexc-staked-sol",
@@ -1677,36 +1717,6 @@
    "program": "spl-token"
   },
   {
-   "id": "infinity-gaming",
-   "symbol": "$inf8",
-   "rank": 477,
-   "mint": "J6MZ299GjaeEXMk7easK9NkpiRHKsmxnQDr2ZqiqVYUL",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
-   "id": "cortex-2",
-   "symbol": "cx",
-   "rank": 480,
-   "mint": "CortexFv3fRcLKTgACr7aLqckGh5eP7TP3z9JHoKqMc6",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "ondo-magnificent-7-and-crypto-portfolio",
-   "symbol": "mag7xon",
-   "rank": 483,
-   "mint": "pvC4ogQRN4QtVwEVEB4gW1WADLCFkcTNuxvYVixondo",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
    "id": "jl-jupusd",
    "symbol": "jljupusd",
    "rank": null,
@@ -1717,19 +1727,9 @@
    "program": "spl-token"
   },
   {
-   "id": "home",
-   "symbol": "home",
-   "rank": 491,
-   "mint": "J3umBWqhSjd13sag1E1aUojViWvPYA5dFNyqpKuX3WXj",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
    "id": "mango-markets",
    "symbol": "mngo",
-   "rank": 497,
+   "rank": 487,
    "mint": "MangoCzJ36AjZyKwVj3VnYU4GTonjfVEnJmvvWaxLac",
    "is_mint": true,
    "mint_authority": false,
@@ -1737,19 +1737,9 @@
    "program": "spl-token"
   },
   {
-   "id": "anthropic-xstock",
-   "symbol": "antx",
-   "rank": 503,
-   "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
    "id": "io",
    "symbol": "io",
-   "rank": 508,
+   "rank": 507,
    "mint": "BZLbGTNCSFfoth2GYDtwr7e4imWzpR5jqcUuGEwr646K",
    "is_mint": true,
    "mint_authority": false,
@@ -1759,7 +1749,7 @@
   {
    "id": "book-of-meme",
    "symbol": "bome",
-   "rank": 523,
+   "rank": 520,
    "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
    "is_mint": true,
    "mint_authority": false,
@@ -1767,10 +1757,10 @@
    "program": "spl-token"
   },
   {
-   "id": "neet",
-   "symbol": "neet",
-   "rank": 525,
-   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+   "id": "gohome",
+   "symbol": "gohome",
+   "rank": 535,
+   "mint": "2Wu1g2ft7qZHfTpfzP3wLdfPeV1is4EwQ3CXBfRYAciD",
    "is_mint": true,
    "mint_authority": false,
    "freeze_authority": false,
@@ -1787,40 +1777,20 @@
    "program": "spl-token"
   },
   {
-   "id": "gohome",
-   "symbol": "gohome",
-   "rank": 538,
-   "mint": "2Wu1g2ft7qZHfTpfzP3wLdfPeV1is4EwQ3CXBfRYAciD",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "holoworld",
-   "symbol": "holo",
-   "rank": 549,
-   "mint": "69RX85eQoEsnZvXGmLNjYcWgVkp9r2JjahVm99KbJETU",
+   "id": "bio-protocol",
+   "symbol": "bio",
+   "rank": 545,
+   "mint": "bioJ9JTqW62MLz7UKHU69gtKhPpGi1BQhccj2kmSvUJ",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
    "program": "token-2022"
   },
   {
-   "id": "nosana",
-   "symbol": "nos",
-   "rank": 555,
-   "mint": "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "bio-protocol",
-   "symbol": "bio",
-   "rank": 563,
-   "mint": "bioJ9JTqW62MLz7UKHU69gtKhPpGi1BQhccj2kmSvUJ",
+   "id": "holoworld",
+   "symbol": "holo",
+   "rank": 547,
+   "mint": "69RX85eQoEsnZvXGmLNjYcWgVkp9r2JjahVm99KbJETU",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
@@ -1829,7 +1799,7 @@
   {
    "id": "deapcoin",
    "symbol": "dep",
-   "rank": 565,
+   "rank": 555,
    "mint": "BgwQjVNMWvt2d8CN51CsbniwRWyZ9H9HfHkEsvikeVuZ",
    "is_mint": true,
    "mint_authority": true,
@@ -1839,7 +1809,7 @@
   {
    "id": "ondo-ai-leaders-portfolio",
    "symbol": "brainon",
-   "rank": 570,
+   "rank": 563,
    "mint": "CPcYDPoNoD42Yqvv2kKfB93RqL73vxnXEoRRgqqondo",
    "is_mint": true,
    "mint_authority": true,
@@ -1847,10 +1817,30 @@
    "program": "token-2022"
   },
   {
-   "id": "jelly-my-jelly",
-   "symbol": "jellyjelly",
-   "rank": 575,
-   "mint": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
+   "id": "nosana",
+   "symbol": "nos",
+   "rank": 564,
+   "mint": "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "ai-rig-complex",
+   "symbol": "arc",
+   "rank": 565,
+   "mint": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "neet",
+   "symbol": "neet",
+   "rank": 573,
+   "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
    "is_mint": true,
    "mint_authority": false,
    "freeze_authority": false,
@@ -1859,28 +1849,8 @@
   {
    "id": "nyc-token",
    "symbol": "nyc",
-   "rank": 577,
+   "rank": 574,
    "mint": "Ho5fkxk9uqUuVN5kt7TUFacduWCpKPAuYkM9HD3KAXA2",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "tesla-ondo-tokenized-stock",
-   "symbol": "tslaon",
-   "rank": 579,
-   "mint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
-   "id": "ai-rig-complex",
-   "symbol": "arc",
-   "rank": 588,
-   "mint": "61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump",
    "is_mint": true,
    "mint_authority": false,
    "freeze_authority": false,
@@ -1889,7 +1859,7 @@
   {
    "id": "openai-republic-pre-ipo",
    "symbol": "preopai",
-   "rank": 596,
+   "rank": 585,
    "mint": "8jo8yuaQj2t48rKKUy5V7txxVihDo1Ayb2HvuBwSisS3",
    "is_mint": true,
    "mint_authority": true,
@@ -1897,10 +1867,20 @@
    "program": "token-2022"
   },
   {
-   "id": "micron-technology-xstock",
-   "symbol": "mux",
-   "rank": 599,
-   "mint": "XsQLZycSZ7QnBBdBXQaTbQdiUcbRqjNJgyBGAMzhHav",
+   "id": "infinity-gaming",
+   "symbol": "$inf8",
+   "rank": 587,
+   "mint": "J6MZ299GjaeEXMk7easK9NkpiRHKsmxnQDr2ZqiqVYUL",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": true,
+   "program": "spl-token"
+  },
+  {
+   "id": "tesla-ondo-tokenized-stock",
+   "symbol": "tslaon",
+   "rank": 588,
+   "mint": "KeGv7bsfR4MheC1CkmnAVceoApjrkvBhHYjWb67ondo",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -1909,7 +1889,7 @@
   {
    "id": "tokenised-gbp",
    "symbol": "tgbp",
-   "rank": 603,
+   "rank": 598,
    "mint": "2zMqyX4AYCk6mgy5UZ2S7zUaLxwERhK5WjqDzkPPbSpW",
    "is_mint": true,
    "mint_authority": true,
@@ -1917,10 +1897,10 @@
    "program": "spl-token"
   },
   {
-   "id": "micron-technology-ondo-tokenized-stock",
-   "symbol": "muon",
-   "rank": 607,
-   "mint": "Fz9edBpaURPPzpKVRR1A8PENYDEgHqwx5D5th28ondo",
+   "id": "intel-xstock",
+   "symbol": "intcx",
+   "rank": 605,
+   "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -1929,7 +1909,7 @@
   {
    "id": "ishares-0-3-month-treasury-bond-etf-ondo-tokenized-etf",
    "symbol": "sgovon",
-   "rank": 613,
+   "rank": 611,
    "mint": "HjrN6ChZK2QRL6hMXayjGPLFvxhgjwKEy135VRjondo",
    "is_mint": true,
    "mint_authority": true,
@@ -1937,10 +1917,10 @@
    "program": "token-2022"
   },
   {
-   "id": "intel-xstock",
-   "symbol": "intcx",
-   "rank": 619,
-   "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
+   "id": "micron-technology-ondo-tokenized-stock",
+   "symbol": "muon",
+   "rank": 616,
+   "mint": "Fz9edBpaURPPzpKVRR1A8PENYDEgHqwx5D5th28ondo",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -1949,7 +1929,7 @@
   {
    "id": "moonbirds",
    "symbol": "birb",
-   "rank": 631,
+   "rank": 613,
    "mint": "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
    "is_mint": true,
    "mint_authority": false,
@@ -1957,9 +1937,19 @@
    "program": "spl-token"
   },
   {
+   "id": "micron-technology-xstock",
+   "symbol": "mux",
+   "rank": 617,
+   "mint": "XsQLZycSZ7QnBBdBXQaTbQdiUcbRqjNJgyBGAMzhHav",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
    "id": "cat-in-a-dogs-world",
    "symbol": "mew",
-   "rank": 634,
+   "rank": 631,
    "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
    "is_mint": true,
    "mint_authority": false,
@@ -1969,7 +1959,7 @@
   {
    "id": "moo-deng",
    "symbol": "moodeng",
-   "rank": 637,
+   "rank": 632,
    "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
    "is_mint": true,
    "mint_authority": false,
@@ -1979,7 +1969,7 @@
   {
    "id": "alphabet-class-a-ondo-tokenized-stock",
    "symbol": "googlon",
-   "rank": 639,
+   "rank": 633,
    "mint": "bbahNA5vT9WJeYft8tALrH1LXWffjwqVoUbqYa1ondo",
    "is_mint": true,
    "mint_authority": true,
@@ -1987,19 +1977,9 @@
    "program": "token-2022"
   },
   {
-   "id": "zerebro",
-   "symbol": "zerebro",
-   "rank": 642,
-   "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
    "id": "securitize-corp",
    "symbol": "secz",
-   "rank": 641,
+   "rank": 634,
    "mint": "5VzwKkvynPJzcgwhBe7ESEyNgqMbo15yBu7Sehssd9ED",
    "is_mint": true,
    "mint_authority": true,
@@ -2007,10 +1987,10 @@
    "program": "token-2022"
   },
   {
-   "id": "popcat",
-   "symbol": "popcat",
-   "rank": 644,
-   "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "id": "jelly-my-jelly",
+   "symbol": "jellyjelly",
+   "rank": 641,
+   "mint": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
    "is_mint": true,
    "mint_authority": false,
    "freeze_authority": false,
@@ -2019,7 +1999,7 @@
   {
    "id": "cad-digital",
    "symbol": "cadd",
-   "rank": 652,
+   "rank": 642,
    "mint": "Az9eyxEaiZD9AX4j5nP19Cm79eyfNriTuddMSQmLNEBm",
    "is_mint": true,
    "mint_authority": true,
@@ -2027,9 +2007,29 @@
    "program": "token-2022"
   },
   {
+   "id": "popcat",
+   "symbol": "popcat",
+   "rank": 648,
+   "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "zerebro",
+   "symbol": "zerebro",
+   "rank": 651,
+   "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
    "id": "loaded-lions",
    "symbol": "lion",
-   "rank": 678,
+   "rank": 686,
    "mint": "7kN5FQMD8ja4bzysEgc5FXmryKd6gCgjiWnhksjHCFb3",
    "is_mint": true,
    "mint_authority": false,
@@ -2037,29 +2037,19 @@
    "program": "spl-token"
   },
   {
-   "id": "sanctum-2",
-   "symbol": "sanc",
-   "rank": 690,
-   "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "wrapped-frax",
-   "symbol": "wfrax",
-   "rank": null,
-   "mint": "zZbQjiRg8uSxZaPu996XuviuZeSY6nsaMuutKZQBJga",
+   "id": "ishares-silver-trust-ondo-tokenized-stock",
+   "symbol": "slvon",
+   "rank": 683,
+   "mint": "iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
-   "program": "spl-token"
+   "program": "token-2022"
   },
   {
    "id": "sandisk-corporation-xstock",
    "symbol": "sndkx",
-   "rank": 692,
+   "rank": 685,
    "mint": "Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj",
    "is_mint": true,
    "mint_authority": true,
@@ -2067,14 +2057,14 @@
    "program": "token-2022"
   },
   {
-   "id": "ishares-silver-trust-ondo-tokenized-stock",
-   "symbol": "slvon",
-   "rank": 695,
-   "mint": "iy11ytbSGcUnrjE6Lfv78TFqxKyUESfku1FugS9ondo",
+   "id": "sanctum-2",
+   "symbol": "sanc",
+   "rank": 688,
+   "mint": "CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu",
    "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
   },
   {
    "id": "rekt-4",
@@ -2089,7 +2079,7 @@
   {
    "id": "paxos-standard",
    "symbol": "usdp",
-   "rank": 704,
+   "rank": 698,
    "mint": "HVbpJAQGNpkgBaYBZQBR1t7yFdvaYVp2vCQQfKKEN4tM",
    "is_mint": true,
    "mint_authority": true,
@@ -2099,12 +2089,42 @@
   {
    "id": "troll-2",
    "symbol": "troll",
-   "rank": 706,
+   "rank": 703,
    "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
    "is_mint": true,
    "mint_authority": false,
    "freeze_authority": false,
    "program": "spl-token"
+  },
+  {
+   "id": "anthropic-ondo-tokenized-stock",
+   "symbol": "anton",
+   "rank": 708,
+   "mint": "5Kz7Xs8iWvEZFBsyAVDVKgEzNc8KTFxE7eX2Q9jondo",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
+   "id": "defi-janus-henderson-anemoy-aaa-clo-fund",
+   "symbol": "dejaaa",
+   "rank": 709,
+   "mint": "AAASV2sCaykNGdEQzJ1mMVNfJMsgEtR7PJaqrCuk4bq6",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "spl-token"
+  },
+  {
+   "id": "spacex-ondo-tokenized-stock",
+   "symbol": "spcxon",
+   "rank": 712,
+   "mint": "wzAyQTorWyoVXuJKj2x8EqKEGJpS13z6EWE9z5Aondo",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
   },
   {
    "id": "jupiter-lend-wsol",
@@ -2117,29 +2137,9 @@
    "program": "spl-token"
   },
   {
-   "id": "zylo-ecosystem",
-   "symbol": "zylo",
-   "rank": 710,
-   "mint": "HnGCbLLonRzNRAFHqv5AbvZ4FixMkUQztE2egh4sAmqZ",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "token-2022"
-  },
-  {
-   "id": "defi-janus-henderson-anemoy-aaa-clo-fund",
-   "symbol": "dejaaa",
-   "rank": 711,
-   "mint": "AAASV2sCaykNGdEQzJ1mMVNfJMsgEtR7PJaqrCuk4bq6",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
    "id": "alchemist-ai",
    "symbol": "alch",
-   "rank": 719,
+   "rank": 722,
    "mint": "HNg5PYJmtqcmzXrv6S9zP1CDKk5BgDuyFBxbvNApump",
    "is_mint": true,
    "mint_authority": false,
@@ -2147,39 +2147,9 @@
    "program": "spl-token"
   },
   {
-   "id": "spacex-ondo-tokenized-stock",
-   "symbol": "spcxon",
-   "rank": 721,
-   "mint": "wzAyQTorWyoVXuJKj2x8EqKEGJpS13z6EWE9z5Aondo",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
-   "id": "metaplex",
-   "symbol": "mplx",
-   "rank": 724,
-   "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": false,
-   "program": "spl-token"
-  },
-  {
-   "id": "stable-coin-2",
-   "symbol": "sbc",
-   "rank": 727,
-   "mint": "DBAzBUXaLj1qANCseUPZz4sp9F8d2sc78C4vKjhbTGMA",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
    "id": "hims-hers-health-ondo-tokenized-stock",
    "symbol": "himson",
-   "rank": 738,
+   "rank": 729,
    "mint": "bdh3njeo19d2TBLAKTGvCWdSoArfVw8uZBAJHY4ondo",
    "is_mint": true,
    "mint_authority": true,
@@ -2187,9 +2157,29 @@
    "program": "token-2022"
   },
   {
+   "id": "zylo-ecosystem",
+   "symbol": "zylo",
+   "rank": 731,
+   "mint": "HnGCbLLonRzNRAFHqv5AbvZ4FixMkUQztE2egh4sAmqZ",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "token-2022"
+  },
+  {
+   "id": "metaplex",
+   "symbol": "mplx",
+   "rank": 734,
+   "mint": "METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
    "id": "neuberger-securitize-high-income-tokenized-fund",
    "symbol": "hinc",
-   "rank": 739,
+   "rank": 736,
    "mint": "EuTtCw35R3BJnTmXCREctjCU9XTkZXsQjqnoNg7NwdnZ",
    "is_mint": true,
    "mint_authority": true,
@@ -2197,19 +2187,9 @@
    "program": "token-2022"
   },
   {
-   "id": "anonymous-cat",
-   "symbol": "zcat",
-   "rank": 744,
-   "mint": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
-   "is_mint": true,
-   "mint_authority": false,
-   "freeze_authority": false,
-   "program": "token-2022"
-  },
-  {
    "id": "magic-eden",
    "symbol": "me",
-   "rank": 746,
+   "rank": 744,
    "mint": "MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u",
    "is_mint": true,
    "mint_authority": false,
@@ -2217,19 +2197,9 @@
    "program": "spl-token"
   },
   {
-   "id": "anthropic-ondo-tokenized-stock",
-   "symbol": "anton",
-   "rank": 749,
-   "mint": "5Kz7Xs8iWvEZFBsyAVDVKgEzNc8KTFxE7eX2Q9jondo",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
    "id": "ishares-20-year-treasury-bond-etf-ondo-tokenized-etf",
    "symbol": "tlton",
-   "rank": 761,
+   "rank": 753,
    "mint": "KaSLSWByKy6b9FrCYXPEJoHmLpuFZtTCJk1F1Z9ondo",
    "is_mint": true,
    "mint_authority": true,
@@ -2237,10 +2207,20 @@
    "program": "token-2022"
   },
   {
-   "id": "silencio",
-   "symbol": "slc",
-   "rank": 762,
-   "mint": "6aqQf9dsYAUwyW3jRawBBxZ1oy8ehmBYb519MhjV2eab",
+   "id": "wrapped-frax",
+   "symbol": "wfrax",
+   "rank": null,
+   "mint": "zZbQjiRg8uSxZaPu996XuviuZeSY6nsaMuutKZQBJga",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "spl-token"
+  },
+  {
+   "id": "capybobo",
+   "symbol": "pybobo",
+   "rank": 761,
+   "mint": "D6xWgRCSHoMEB5fqPwk3p6Stxirn5ytm2WwboSTTx4oE",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
@@ -2249,7 +2229,7 @@
   {
    "id": "tree-capital",
    "symbol": "tree",
-   "rank": 770,
+   "rank": 768,
    "mint": "9gaCDFUN1Kvz1YfocbcowtzZq8PCebdfgT5AmJz5yEVY",
    "is_mint": true,
    "mint_authority": true,
@@ -2257,10 +2237,20 @@
    "program": "spl-token"
   },
   {
-   "id": "capybobo",
-   "symbol": "pybobo",
-   "rank": 778,
-   "mint": "D6xWgRCSHoMEB5fqPwk3p6Stxirn5ytm2WwboSTTx4oE",
+   "id": "woo-network",
+   "symbol": "woo",
+   "rank": 777,
+   "mint": "Dz8VutERqbHR2aFL5A3s1Ky4dG1unJT1jUFXXPaY9ytX",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "spl-token"
+  },
+  {
+   "id": "silencio",
+   "symbol": "slc",
+   "rank": 784,
+   "mint": "6aqQf9dsYAUwyW3jRawBBxZ1oy8ehmBYb519MhjV2eab",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
@@ -2277,19 +2267,19 @@
    "program": "spl-token"
   },
   {
-   "id": "woo-network",
-   "symbol": "woo",
-   "rank": 793,
-   "mint": "Dz8VutERqbHR2aFL5A3s1Ky4dG1unJT1jUFXXPaY9ytX",
+   "id": "spacex-backpack-securities",
+   "symbol": "spcx",
+   "rank": 790,
+   "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
-   "program": "spl-token"
+   "program": "token-2022"
   },
   {
    "id": "ishares-core-msci-eafe-etf-ondo-tokenized-etf",
    "symbol": "iefaon",
-   "rank": 797,
+   "rank": 799,
    "mint": "C9J9vZ8N79GzzxFoRkPWCkGtMKU8akg4FhUk4r9ondo",
    "is_mint": true,
    "mint_authority": true,
@@ -2297,10 +2287,10 @@
    "program": "token-2022"
   },
   {
-   "id": "spacex-backpack-securities",
-   "symbol": "spcx",
-   "rank": 809,
-   "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "id": "ishares-us-equity-factor-rotation-active-etf-ondo-tokenized",
+   "symbol": "dynfon",
+   "rank": 810,
+   "mint": "g7vMfs5FrR8JjieeGC3c9sJaYPp4G3jGPfF4tkyondo",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -2317,14 +2307,14 @@
    "program": "spl-token"
   },
   {
-   "id": "carv",
-   "symbol": "carv",
-   "rank": 822,
-   "mint": "AFJtnuqGMaj5jAo6Pwxo28r1f7XAXXTSA8q3rG3q8b4A",
+   "id": "anonymous-cat",
+   "symbol": "zcat",
+   "rank": 816,
+   "mint": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
    "is_mint": true,
-   "mint_authority": true,
+   "mint_authority": false,
    "freeze_authority": false,
-   "program": "spl-token"
+   "program": "token-2022"
   },
   {
    "id": "jupiter-lend-usdt",
@@ -2337,19 +2327,19 @@
    "program": "spl-token"
   },
   {
-   "id": "strikecoin",
-   "symbol": "strx",
-   "rank": 831,
-   "mint": "9HCRyuqrFDt1kUrwuUF7xjb2eqCgFmC5433MjqJ3STRX",
+   "id": "carv",
+   "symbol": "carv",
+   "rank": 828,
+   "mint": "AFJtnuqGMaj5jAo6Pwxo28r1f7XAXXTSA8q3rG3q8b4A",
    "is_mint": true,
-   "mint_authority": false,
+   "mint_authority": true,
    "freeze_authority": false,
    "program": "spl-token"
   },
   {
    "id": "credible-finance",
    "symbol": "cred",
-   "rank": 834,
+   "rank": 831,
    "mint": "CREDBHvVqREBCAxMihzr8D1nepHMr2gmQoZWpmgGmeta",
    "is_mint": true,
    "mint_authority": true,
@@ -2357,39 +2347,9 @@
    "program": "spl-token"
   },
   {
-   "id": "ishares-us-equity-factor-rotation-active-etf-ondo-tokenized",
-   "symbol": "dynfon",
-   "rank": 838,
-   "mint": "g7vMfs5FrR8JjieeGC3c9sJaYPp4G3jGPfF4tkyondo",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "token-2022"
-  },
-  {
-   "id": "obligate-trade-finance-yield",
-   "symbol": "otfy",
-   "rank": 847,
-   "mint": "BwB3tNH92jKw6naNGDYDbDwRo8bvYxZVvZjRZRcoWR2h",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
-   "id": "xsgd",
-   "symbol": "xsgd",
-   "rank": 848,
-   "mint": "71S9cppWipeUEQDFngYwxjoxB6Sz1MUqX72byLsVYJqy",
-   "is_mint": true,
-   "mint_authority": true,
-   "freeze_authority": true,
-   "program": "spl-token"
-  },
-  {
    "id": "starpower",
    "symbol": "star",
-   "rank": 852,
+   "rank": 833,
    "mint": "STARqri3xhy6Pyv1EpgdjkPDVcs9FncKcaEP6527krs",
    "is_mint": true,
    "mint_authority": true,
@@ -2397,23 +2357,43 @@
    "program": "spl-token"
   },
   {
-   "id": "microstrategy-ondo-tokenized-stock",
-   "symbol": "mstron",
-   "rank": 854,
-   "mint": "FSz4ouiqXpHuGPcpacZfTzbMjScoj5FfzHkiyu2ondo",
+   "id": "strikecoin",
+   "symbol": "strx",
+   "rank": 840,
+   "mint": "9HCRyuqrFDt1kUrwuUF7xjb2eqCgFmC5433MjqJ3STRX",
+   "is_mint": true,
+   "mint_authority": false,
+   "freeze_authority": false,
+   "program": "spl-token"
+  },
+  {
+   "id": "obligate-trade-finance-yield",
+   "symbol": "otfy",
+   "rank": 842,
+   "mint": "BwB3tNH92jKw6naNGDYDbDwRo8bvYxZVvZjRZRcoWR2h",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
-   "program": "token-2022"
+   "program": "spl-token"
   },
   {
    "id": "flock-2",
    "symbol": "flock",
-   "rank": 857,
+   "rank": 847,
    "mint": "FmysnoAQ7ifx3La6C7D9cM5tcpoTxEnakbnZPhrC2pJi",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": false,
+   "program": "token-2022"
+  },
+  {
+   "id": "schuman-europ",
+   "symbol": "europ",
+   "rank": 854,
+   "mint": "euro5sNHrZC2wu2RoLvy6xxoVMc3Qnd1vjxoWf4MftA",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
    "program": "token-2022"
   },
   {
@@ -2427,20 +2407,30 @@
    "program": "token-2022"
   },
   {
-   "id": "croatian-ff-fan-token",
-   "symbol": "vatreni",
-   "rank": 866,
-   "mint": "EWhqwYvieNsYCbn5Mb71ZopXYqiMvHmSfV2dUYNpdv2M",
+   "id": "xsgd",
+   "symbol": "xsgd",
+   "rank": 867,
+   "mint": "71S9cppWipeUEQDFngYwxjoxB6Sz1MUqX72byLsVYJqy",
    "is_mint": true,
    "mint_authority": true,
-   "freeze_authority": false,
+   "freeze_authority": true,
    "program": "spl-token"
   },
   {
-   "id": "schuman-europ",
-   "symbol": "europ",
-   "rank": 883,
-   "mint": "euro5sNHrZC2wu2RoLvy6xxoVMc3Qnd1vjxoWf4MftA",
+   "id": "microstrategy-ondo-tokenized-stock",
+   "symbol": "mstron",
+   "rank": 869,
+   "mint": "FSz4ouiqXpHuGPcpacZfTzbMjScoj5FfzHkiyu2ondo",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": true,
+   "program": "token-2022"
+  },
+  {
+   "id": "ishares-international-country-rotation-active-etf-ondo-tokenized",
+   "symbol": "coroon",
+   "rank": 874,
+   "mint": "gNhrgh21pQozQoc7YtvhdKF7eJnSKwWa9dzHnaxondo",
    "is_mint": true,
    "mint_authority": true,
    "freeze_authority": true,
@@ -2449,7 +2439,7 @@
   {
    "id": "qkacoin",
    "symbol": "qka",
-   "rank": 887,
+   "rank": 884,
    "mint": "mtQ5jWgCqrgBiSut29b4HV19RkMBGA6vidwTMqhNmyy",
    "is_mint": true,
    "mint_authority": false,
@@ -2457,33 +2447,43 @@
    "program": "token-2022"
   },
   {
-   "id": "natix-network",
-   "symbol": "natix",
-   "rank": 891,
-   "mint": "FRySi8LPkuByB7VPSCCggxpewFUeeJiwEGRKKuhwpKcX",
+   "id": "croatian-ff-fan-token",
+   "symbol": "vatreni",
+   "rank": 885,
+   "mint": "EWhqwYvieNsYCbn5Mb71ZopXYqiMvHmSfV2dUYNpdv2M",
    "is_mint": true,
-   "mint_authority": false,
+   "mint_authority": true,
    "freeze_authority": false,
    "program": "spl-token"
   },
   {
    "id": "stepn",
    "symbol": "gmt",
-   "rank": 892,
+   "rank": 893,
    "mint": "7i5KKsX2weiTkry7jA4ZwSuXGhs5eJBEjY8vVxR4pfRx",
    "is_mint": true,
    "mint_authority": false,
    "freeze_authority": false,
    "program": "spl-token"
+  },
+  {
+   "id": "portal-2",
+   "symbol": "portal",
+   "rank": 894,
+   "mint": "FMQjDvT1GztVxdvYgMBEde4L54fftFGx9m5GmbqeJGM5",
+   "is_mint": true,
+   "mint_authority": true,
+   "freeze_authority": false,
+   "program": "spl-token"
   }
  ],
  "signature": {
-  "sha256": "6d93dfa74a1d76d6ab6936151e7bf38638ef563a20d8e5f925e05d00c73870ac",
+  "sha256": "c706494080a1337dacd8945a072cc90992b20c73a7133fa04e4eb556fa3257ba",
   "scheme": "ed25519+ML-DSA-87",
   "ed25519_public": "9fecd7c8ebd5fe4632530af883f6fc4cd21965723d6734d86b5220829d969ed8",
-  "ed25519_signature": "dcdaf7602dfcd14247557a0be810564f24244c213b8d8f875e6d5264a0610d2c16612e38c1b98170cebd35b608bdd7712016c7f8bde6cafcb980ff1482995007",
+  "ed25519_signature": "5c9c9bd4a03603da8cacb89d961514b183bea56e0b25cc479e1cc3addfa905655de75c83cae8e369a5cd9cad01303ba287d82094df55ebcb5d500bb747d85a06",
   "pq_alg": "ML-DSA-87",
   "pq_public_b64": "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",
-  "pq_signature_b64": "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"
+  "pq_signature_b64": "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"
  }
 }

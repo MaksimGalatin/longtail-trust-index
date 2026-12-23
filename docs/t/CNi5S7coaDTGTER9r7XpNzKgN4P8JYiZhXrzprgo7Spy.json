@@ -1,0 +1,20 @@
+{
+ "mint": "CNi5S7coaDTGTER9r7XpNzKgN4P8JYiZhXrzprgo7Spy",
+ "name": "NEOJET / SOL",
+ "dex": "pump-fun",
+ "pool": "5MngxZj3cguqBBC6JMidB7UmZEU84E9qCpx2FRsnn7iV",
+ "created": "2026-12-23T22:02:18Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 14.0172,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-23T22:03:34+00:00",
+ "snapshot_sha256": "3569dd8a66d80e308e80f23d5ef341bec3208ff0a62a478adbc71cfaeae0dace",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

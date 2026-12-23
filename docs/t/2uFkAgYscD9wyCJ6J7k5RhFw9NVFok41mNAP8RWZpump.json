@@ -1,0 +1,20 @@
+{
+ "mint": "2uFkAgYscD9wyCJ6J7k5RhFw9NVFok41mNAP8RWZpump",
+ "name": "MEMEVACCINE / MRNA",
+ "dex": "pump-fun",
+ "pool": "7pKRxszVgzRApz9de6zpnjwUWgk6jHcKrKcf5BAEiPCf",
+ "created": "2026-12-23T22:02:54Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 2606.4862,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-23T22:03:34+00:00",
+ "snapshot_sha256": "3569dd8a66d80e308e80f23d5ef341bec3208ff0a62a478adbc71cfaeae0dace",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

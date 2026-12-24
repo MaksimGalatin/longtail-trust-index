@@ -1,6 +1,6 @@
 # Long-Tail Trust Index — Solana
 
-> **Commercial use is paid.** This project is free only for personal, non-commercial use. Any business use needs a paid written licence from CODE Eternal LLC, for example using the index or its data in a paid product, a terminal or a client report. Write to contact@codeofdigitaleternity.com with your company name and what you want to use it for. [Licence text](LICENSE)
+> **Commercial use is paid.** This project is free only for personal, non-commercial use. Any business use needs a paid written licence from CODE Eternal LLC, for example using the index or its data in a paid product, a terminal or a client report. **Price: US$100 per month for one company.** Write to contact@codeofdigitaleternity.com with your company name and what you want to use it for. [Licence text](LICENSE)
 
 [![tests](https://github.com/MaksimGalatin/longtail-trust-index/actions/workflows/tests.yml/badge.svg)](https://github.com/MaksimGalatin/longtail-trust-index/actions/workflows/tests.yml)
 

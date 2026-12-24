@@ -1,0 +1,20 @@
+{
+ "mint": "G9XZxL4aY9CAq3x3jdKqdgr5K4FwYVwMWsm9YQf9G7Ty",
+ "name": "MALLARD / SOL",
+ "dex": "pump-fun",
+ "pool": "AqpaSzw6eQS8XWzjzRMhcqkHY2TUtkRuuAkj4QtqQFf8",
+ "created": "2026-12-24T22:06:56Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 44.7364,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-24T22:08:21+00:00",
+ "snapshot_sha256": "ee7f065e407eb4a793332b9e6c7a116a2faf6a3eb4d6bfdea05a0e1b68973705",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

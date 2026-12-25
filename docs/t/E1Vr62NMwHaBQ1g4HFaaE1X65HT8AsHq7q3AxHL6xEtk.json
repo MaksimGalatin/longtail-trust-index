@@ -1,0 +1,20 @@
+{
+ "mint": "E1Vr62NMwHaBQ1g4HFaaE1X65HT8AsHq7q3AxHL6xEtk",
+ "name": "DRAARIMP / SOL",
+ "dex": "pump-fun",
+ "pool": "Af5rkGHVKmwBfLA45qFbPqZicgT9ER3JSXKtg9h5P1DP",
+ "created": "2026-12-25T22:03:45Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 294.1731898127,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-25T22:05:16+00:00",
+ "snapshot_sha256": "e8e0b902ed4bab37dcef82b4a1c27f8d585a8c5dd528866dc2906ecf300fbdac",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

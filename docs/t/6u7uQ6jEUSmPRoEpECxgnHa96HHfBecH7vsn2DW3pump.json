@@ -1,0 +1,20 @@
+{
+ "mint": "6u7uQ6jEUSmPRoEpECxgnHa96HHfBecH7vsn2DW3pump",
+ "name": "CHAROC / SOL",
+ "dex": "pump-fun",
+ "pool": "AyokbcXe323axcMJnrpyxVQkyB54dpSCqr1QUT5ijWgU",
+ "created": "2026-12-25T22:05:12Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 2318.9307,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-25T22:05:16+00:00",
+ "snapshot_sha256": "e8e0b902ed4bab37dcef82b4a1c27f8d585a8c5dd528866dc2906ecf300fbdac",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

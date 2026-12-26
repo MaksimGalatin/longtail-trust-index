@@ -1,0 +1,20 @@
+{
+ "mint": "4EGFdEf83G6efYNkaHiAyHUwU2bvWNWdKk8fuCcihTMi",
+ "name": "2099 / SOL",
+ "dex": "pumpswap",
+ "pool": "4B7oAgQjJZGHp8D1qWziBPW8HYyo2JyVTbE4EeAZ9g3a",
+ "created": "2026-12-26T21:00:17Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 12003.9489,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-26T21:01:52+00:00",
+ "snapshot_sha256": "19e4581785afa0d47de4dc9ffa81c1a539e4c59e788e18c6b0cfcee64a8f76ae",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

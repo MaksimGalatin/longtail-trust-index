@@ -1,0 +1,20 @@
+{
+ "mint": "DLuMCDrtyscZbnizTXPA4yjY4Xbb93ga6mobsnKzv3LV",
+ "name": "INFR / SOL",
+ "dex": "pumpswap",
+ "pool": "6RaBZYismT9ExzKrH3NND1FS2A1t9yntftExcMDGDvpD",
+ "created": "2026-12-26T21:00:42Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 11901.3668,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-26T21:01:52+00:00",
+ "snapshot_sha256": "19e4581785afa0d47de4dc9ffa81c1a539e4c59e788e18c6b0cfcee64a8f76ae",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

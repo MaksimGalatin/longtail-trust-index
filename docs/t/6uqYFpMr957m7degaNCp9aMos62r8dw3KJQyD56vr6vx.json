@@ -1,0 +1,20 @@
+{
+ "mint": "6uqYFpMr957m7degaNCp9aMos62r8dw3KJQyD56vr6vx",
+ "name": "FlyTrader / SOL",
+ "dex": "meteora-damm-v2",
+ "pool": "7B2iyrcH8kECdPdr1DY42y9YM7Kb3MTYPV8ZXDqCkTQU",
+ "created": "2026-12-26T21:00:46Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 10725.0608,
+ "program": "spl-token",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-26T21:01:52+00:00",
+ "snapshot_sha256": "19e4581785afa0d47de4dc9ffa81c1a539e4c59e788e18c6b0cfcee64a8f76ae",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

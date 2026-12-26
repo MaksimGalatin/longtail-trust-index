@@ -1,0 +1,20 @@
+{
+ "mint": "4dsy48Y6BNmkru3aNkDE56pSN6Q8fJEWZ85SSkzGpump",
+ "name": "SATINU / SOL",
+ "dex": "pump-fun",
+ "pool": "3EWPudB5KGcqrF5c6fmn8KVESJtd1BXs57YHw2L8hNZ2",
+ "created": "2026-12-26T20:59:17Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 219.0583,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-26T21:01:52+00:00",
+ "snapshot_sha256": "19e4581785afa0d47de4dc9ffa81c1a539e4c59e788e18c6b0cfcee64a8f76ae",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

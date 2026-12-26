@@ -1,0 +1,20 @@
+{
+ "mint": "EHC92E5UaDWmyANN4Ux4zUcJf3FDa9r2xNGDUVs5kFW3",
+ "name": "BNPL / SOL",
+ "dex": "meteora-dbc",
+ "pool": "CVnJf2hXQXpFjLg7CCkkb5ps7QuhbHGFbjngn3Sr4dJQ",
+ "created": "2026-12-26T21:00:05Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 23575.6908,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-26T21:01:52+00:00",
+ "snapshot_sha256": "19e4581785afa0d47de4dc9ffa81c1a539e4c59e788e18c6b0cfcee64a8f76ae",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

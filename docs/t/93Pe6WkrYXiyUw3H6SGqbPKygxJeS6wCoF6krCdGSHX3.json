@@ -1,0 +1,20 @@
+{
+ "mint": "93Pe6WkrYXiyUw3H6SGqbPKygxJeS6wCoF6krCdGSHX3",
+ "name": "SQUIRRELV / SOL",
+ "dex": "pump-fun",
+ "pool": "HsguMo6wmaBr58z28YHfPKjQBehj4vnFmuq5wjw6sPox",
+ "created": "2026-12-27T21:30:49Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 624.2494,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-27T21:32:48+00:00",
+ "snapshot_sha256": "0fe0262c88dc7c146fa3814a4ec7062341ec7f6921f8f5a600d2384a42e81ea6",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

@@ -1,0 +1,20 @@
+{
+ "mint": "85bzUUFu5yuvfxzpfYR2PGdZLFLHevrkzG7x3U7pump",
+ "name": "JUMP / SOL",
+ "dex": "pump-fun",
+ "pool": "AevZYHECRfc9UeXYGLtGEWu6t4q9cRpEVM2QsEv6bVUE",
+ "created": "2026-12-27T21:30:47Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 43.3039,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-27T21:32:48+00:00",
+ "snapshot_sha256": "0fe0262c88dc7c146fa3814a4ec7062341ec7f6921f8f5a600d2384a42e81ea6",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

@@ -1,0 +1,20 @@
+{
+ "mint": "89Jw1492H98bg7zQX17QVqqNWq6NWyW3SkChdt6xpump",
+ "name": "GOCASHBC / SOL",
+ "dex": "pump-fun",
+ "pool": "3AHf3bP5d2xnUnn8eum2Du9Y1Zacfea68xCL1fxa3HES",
+ "created": "2026-12-27T21:31:48Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1860.0443,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-27T21:32:48+00:00",
+ "snapshot_sha256": "0fe0262c88dc7c146fa3814a4ec7062341ec7f6921f8f5a600d2384a42e81ea6",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

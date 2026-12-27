@@ -1,0 +1,20 @@
+{
+ "mint": "72qWY83rr6DPgJPmY9fbMa13KMV9f4SQnPAdg8S8pump",
+ "name": "NORTHAM / SOL",
+ "dex": "pump-fun",
+ "pool": "C6ULgN1UZvhZcidZ1h5qw4dXpkBFuKic1nN5orPLeDL2",
+ "created": "2026-12-27T21:31:34Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1350.6181,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-27T21:32:48+00:00",
+ "snapshot_sha256": "0fe0262c88dc7c146fa3814a4ec7062341ec7f6921f8f5a600d2384a42e81ea6",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

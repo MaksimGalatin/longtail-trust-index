@@ -22,15 +22,43 @@ except Exception:
 SEED = Path(os.environ.get("LTI_KEYS", Path.home() / ".lti")) / "signing_seed"
 
 
+def _save_new_key(path: Path, data: bytes) -> bytes:
+    """Write a new key in one step and return the key that is now on disk.
+
+    The file appears at its final name only when it is complete, so a second start never reads an empty key.
+    If two programs start together, the first file stays and both use it.
+    """
+    beside = path.with_name(f".{path.name}.{secrets.token_hex(8)}.tmp")
+    fd = os.open(beside, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0), 0o600)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        try:
+            os.link(beside, path)
+        except FileExistsError:
+            pass
+        except OSError:              # this disk has no hard links
+            if not path.exists():
+                os.replace(beside, path)
+    finally:
+        beside.unlink(missing_ok=True)
+    return path.read_bytes()
+
+
+def _read_key(path: Path) -> bytes:
+    raw = path.read_bytes()
+    if len(raw) < 32:   # an empty or cut file would give everyone the same weak key
+        raise ValueError(f"{path} is damaged: a signing key needs 32 bytes. Move this file away and start again.")
+    return raw[:32]
+
+
 def _seed() -> bytes:
     SEED.parent.mkdir(parents=True, exist_ok=True)
     if not SEED.exists():
-        SEED.write_bytes(secrets.token_bytes(32))
-        try:
-            os.chmod(SEED, 0o600)
-        except OSError:
-            pass
-    return SEED.read_bytes()[:32]
+        _save_new_key(SEED, secrets.token_bytes(32))
+    return _read_key(SEED)
 
 
 def canonical(snapshot: dict[str, Any]) -> bytes:

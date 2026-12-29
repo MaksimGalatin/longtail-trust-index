@@ -6,6 +6,20 @@
  "description": "Signed snapshots and survival checks of the newest Solana tokens. Data provided by CoinGecko · On-chain data provided by GeckoTerminal.",
  "items": [
   {
+   "id": "snapshot-2026-12-29T01:12:57+00:00",
+   "url": "https://maksimgalatin.github.io/longtail-trust-index/",
+   "date_published": "2026-12-29T01:12:57+00:00",
+   "title": "Snapshot 2026-12-29 01:12 UTC — 114 new Solana tokens",
+   "content_text": "Trust index mean 76.1; under $10k liquidity 95.6%; Token-2022 97.4%. Signed Ed25519 + ML-DSA-87."
+  },
+  {
+   "id": "survival-20261227T2132Z.json-27.7",
+   "url": "https://maksimgalatin.github.io/longtail-trust-index/",
+   "date_published": "2026-12-29T01:12:57+00:00",
+   "title": "Survival after 27.7 h — 24% of 75 pools dead",
+   "content_text": "Same pools as snapshot 20261227T2132Z.json; still ≥ $1,000: 57.3%. Signed."
+  },
+  {
    "id": "snapshot-2026-12-27T21:32:48+00:00",
    "url": "https://maksimgalatin.github.io/longtail-trust-index/",
    "date_published": "2026-12-27T21:32:48+00:00",

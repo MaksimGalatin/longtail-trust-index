@@ -1,0 +1,20 @@
+{
+ "mint": "ANjFmhuzJEXA4khufdRX5t3c7YkebTk4WYqayvuJUgeD",
+ "name": "WSMMDOG / SOL",
+ "dex": "pump-fun",
+ "pool": "6nTvHzp5MVGg2LsrzhkBUZcnXDWuYtaAU5Tdw1SwaqUm",
+ "created": "2026-12-29T01:11:00Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1411.946,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-29T01:12:57+00:00",
+ "snapshot_sha256": "deee931a4f176bb0f8231e95f308041b5cf50f1fbfec739d66a81da3fbb385ef",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

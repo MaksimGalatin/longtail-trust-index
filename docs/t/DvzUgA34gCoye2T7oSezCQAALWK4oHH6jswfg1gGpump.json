@@ -1,0 +1,20 @@
+{
+ "mint": "DvzUgA34gCoye2T7oSezCQAALWK4oHH6jswfg1gGpump",
+ "name": "$DONT / SOL",
+ "dex": "pump-fun",
+ "pool": "5jeqs2RMBU6TAYWLLHQ25eiQuVUnQTWCTuMdU4md2VUM",
+ "created": "2026-12-29T01:10:35Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 2458.9629,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-29T01:12:57+00:00",
+ "snapshot_sha256": "deee931a4f176bb0f8231e95f308041b5cf50f1fbfec739d66a81da3fbb385ef",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

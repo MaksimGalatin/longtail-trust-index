@@ -1,0 +1,20 @@
+{
+ "mint": "QKN1TH6uZ6VkoTwyS5a1SHiWi3tDs4YgJcBBZp7pump",
+ "name": "keith / SOL",
+ "dex": "pump-fun",
+ "pool": "GyNFdp7NV284RZvdq7V277uyfDnywFZWamX9HecbiJzx",
+ "created": "2026-12-29T01:12:11Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1052.61173650198,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-29T01:12:57+00:00",
+ "snapshot_sha256": "deee931a4f176bb0f8231e95f308041b5cf50f1fbfec739d66a81da3fbb385ef",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

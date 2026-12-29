@@ -1,0 +1,20 @@
+{
+ "mint": "4Uxf6mMsPAVCLQXKf4fkJe6i2CrJUvt32HTR71hZLPot",
+ "name": "$floaus / SOL",
+ "dex": "pump-fun",
+ "pool": "DXBQhWhrzpErw8JNRexfqrVqo3NcwfqGVZTVhwsaFGvR",
+ "created": "2026-12-29T01:10:45Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1158.1024,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-29T01:12:57+00:00",
+ "snapshot_sha256": "deee931a4f176bb0f8231e95f308041b5cf50f1fbfec739d66a81da3fbb385ef",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

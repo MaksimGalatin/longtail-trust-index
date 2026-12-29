@@ -1,0 +1,20 @@
+{
+ "mint": "4sG6w9TqoVoS1TkRE7vy6xuSPC52BnRgmTRE9Z3LKKiR",
+ "name": "TWINE / CLANK",
+ "dex": "pump-fun",
+ "pool": "85f3B61BvjwFmSfxhK1xjDnfD5hXD8kNKECHX76NgaYu",
+ "created": "2026-12-29T01:11:03Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 832.939475132154,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-29T01:12:57+00:00",
+ "snapshot_sha256": "deee931a4f176bb0f8231e95f308041b5cf50f1fbfec739d66a81da3fbb385ef",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

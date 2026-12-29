@@ -1,0 +1,20 @@
+{
+ "mint": "4mjVxFtKw6hidbDaPJXfV9cQBF3STfQaMwjhG487pump",
+ "name": "ALONLIVE / SOL",
+ "dex": "pump-fun",
+ "pool": "E6X2V3p5mDmeNDsM8rSz1wNMubshmCgyEeP54kRs8way",
+ "created": "2026-12-29T01:11:21Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1336.35467181992,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-29T01:12:57+00:00",
+ "snapshot_sha256": "deee931a4f176bb0f8231e95f308041b5cf50f1fbfec739d66a81da3fbb385ef",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

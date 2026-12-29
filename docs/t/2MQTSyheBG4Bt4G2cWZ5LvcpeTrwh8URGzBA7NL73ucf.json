@@ -1,0 +1,20 @@
+{
+ "mint": "2MQTSyheBG4Bt4G2cWZ5LvcpeTrwh8URGzBA7NL73ucf",
+ "name": "milk / USD1",
+ "dex": "raydium-launchlab",
+ "pool": "8UHcZELVtD5mZ83FbyT6hDQWK4osN1ysMgmLXvWYqkcd",
+ "created": "2026-12-29T22:47:25Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 10422.8066,
+ "program": "spl-token",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-29T22:48:23+00:00",
+ "snapshot_sha256": "9090d2b7d568e56690352793550bb05827440b05fedf00cbafed8531e55b0bef",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

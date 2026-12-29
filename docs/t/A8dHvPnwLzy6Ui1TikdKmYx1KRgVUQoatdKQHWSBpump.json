@@ -1,0 +1,20 @@
+{
+ "mint": "A8dHvPnwLzy6Ui1TikdKmYx1KRgVUQoatdKQHWSBpump",
+ "name": "HIVE / SOL",
+ "dex": "pump-fun",
+ "pool": "7QidpGt7fFrTaNmaSrxo8nj9joqfT2T1rSsiZWzNUcxD",
+ "created": "2026-12-29T22:47:58Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1316.3003,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-29T22:48:23+00:00",
+ "snapshot_sha256": "9090d2b7d568e56690352793550bb05827440b05fedf00cbafed8531e55b0bef",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

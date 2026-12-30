@@ -1,0 +1,20 @@
+{
+ "mint": "BoLKAKemNQr6yy5mE1CZQnw3soBCTnr54wASxWpmpvrU",
+ "name": "DESCLO / SOL",
+ "dex": "pump-fun",
+ "pool": "HEZMGBsKw1rhnMqLRiZZfWJ6XjUMQXcBBDkrUH7tUm7V",
+ "created": "2026-12-30T22:51:30Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1677.72847742094,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-30T22:53:06+00:00",
+ "snapshot_sha256": "9d07ca8619cc1e810d1b24985278d1976cb8f910f58c6272c8e2e5a5d3dd90cd",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

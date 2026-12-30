@@ -1,0 +1,20 @@
+{
+ "mint": "5XepjCopZ541rMdRdA72g3M9iMgEGT5WkZ3pZfFro74r",
+ "name": "TEST / SOL",
+ "dex": "raydium-launchlab",
+ "pool": "DpQB9AAVs2idNSPVuU1G9n5kkwcWUikMWfMhAcNusJtV",
+ "created": "2026-12-30T22:52:00Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1737.81815949823,
+ "program": "spl-token",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-30T22:53:06+00:00",
+ "snapshot_sha256": "9d07ca8619cc1e810d1b24985278d1976cb8f910f58c6272c8e2e5a5d3dd90cd",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

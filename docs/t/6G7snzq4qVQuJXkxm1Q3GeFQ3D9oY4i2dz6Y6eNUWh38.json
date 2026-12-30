@@ -1,0 +1,20 @@
+{
+ "mint": "6G7snzq4qVQuJXkxm1Q3GeFQ3D9oY4i2dz6Y6eNUWh38",
+ "name": "GOLCOM / SOL",
+ "dex": "pump-fun",
+ "pool": "9Xa69LkRnqkhwZKDbpRhNLUWmJJNzZfVyre3w77ErQ2f",
+ "created": "2026-12-30T22:51:41Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1589.09601191468,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-30T22:53:06+00:00",
+ "snapshot_sha256": "9d07ca8619cc1e810d1b24985278d1976cb8f910f58c6272c8e2e5a5d3dd90cd",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

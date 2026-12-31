@@ -1,0 +1,20 @@
+{
+ "mint": "53FLbDgmc1WkXKEJiRKdQH8MbF6Rh3je643vYtiQpump",
+ "name": "Coma / SOL",
+ "dex": "pump-fun",
+ "pool": "9TS5QLTU73zCA1PKer8EQ4HMHtT7ffDEPnSWJWDs3owQ",
+ "created": "2026-12-31T22:46:19Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1687.1013,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-31T22:47:52+00:00",
+ "snapshot_sha256": "385b48982fd5caa7e30ee6ac93279e950916e5cd0cb058bab7b112b8bbfc455a",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

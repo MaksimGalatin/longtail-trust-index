@@ -1,0 +1,20 @@
+{
+ "mint": "HhgxnGVqeoFJc7bCCtGC9kGwyKapFE7scrULjb4xJ84u",
+ "name": "XPAY / SOL",
+ "dex": "pump-fun",
+ "pool": "361bzS7nwvHT4dobyfv2qeP1LDuZoD2M4aYKC1Rhjffe",
+ "created": "2026-12-31T22:45:39Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1351.6078,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-31T22:47:52+00:00",
+ "snapshot_sha256": "385b48982fd5caa7e30ee6ac93279e950916e5cd0cb058bab7b112b8bbfc455a",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

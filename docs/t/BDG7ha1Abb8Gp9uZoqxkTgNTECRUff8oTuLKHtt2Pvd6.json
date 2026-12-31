@@ -1,0 +1,20 @@
+{
+ "mint": "BDG7ha1Abb8Gp9uZoqxkTgNTECRUff8oTuLKHtt2Pvd6",
+ "name": "FROSTYRO / SOL",
+ "dex": "pump-fun",
+ "pool": "3uJM6dt7BZ7WrZUPtntVzCaPCBa5axetWSXZ2aVVvobN",
+ "created": "2026-12-31T22:46:14Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 781.6388,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-31T22:47:52+00:00",
+ "snapshot_sha256": "385b48982fd5caa7e30ee6ac93279e950916e5cd0cb058bab7b112b8bbfc455a",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

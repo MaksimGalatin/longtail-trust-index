@@ -1,0 +1,20 @@
+{
+ "mint": "Wms6UENykn4docbJZy1CBM4Bs5Xt3AJ9NeU9Huxpump",
+ "name": "MAYBENOW / SOL",
+ "dex": "pump-fun",
+ "pool": "5z6TzC5S2tGdT51egymTwFiHDt5NhgNENcM3DdefyXGG",
+ "created": "2026-12-31T22:47:40Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1305.0898,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-31T22:47:52+00:00",
+ "snapshot_sha256": "385b48982fd5caa7e30ee6ac93279e950916e5cd0cb058bab7b112b8bbfc455a",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

@@ -1,0 +1,20 @@
+{
+ "mint": "D7vfTMrjaJ26j6LPMJ2r7Na3gFCBej6pgu41U6BRfoYY",
+ "name": "$TRADERS / SOL",
+ "dex": "pumpswap",
+ "pool": "DoiPN1CGFhL1kTcEV7eek9wuPR8eE8VQpRrC4VHt8XFs",
+ "created": "2026-12-31T22:46:49Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 17690.7888,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-31T22:47:52+00:00",
+ "snapshot_sha256": "385b48982fd5caa7e30ee6ac93279e950916e5cd0cb058bab7b112b8bbfc455a",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

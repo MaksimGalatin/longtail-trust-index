@@ -1,0 +1,20 @@
+{
+ "mint": "53Jc6bvbnyR1bwX2BFHWTrTREz6ETfsZAec1ZxSMHyac",
+ "name": "NOVALUE / 10M",
+ "dex": "pump-fun",
+ "pool": "2oZyT4tocp9uGMmYr2SJwEPvh88FuGQQfh4GDEvNTj3L",
+ "created": "2026-12-31T22:45:40Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 992.4941,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2026-12-31T22:47:52+00:00",
+ "snapshot_sha256": "385b48982fd5caa7e30ee6ac93279e950916e5cd0cb058bab7b112b8bbfc455a",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

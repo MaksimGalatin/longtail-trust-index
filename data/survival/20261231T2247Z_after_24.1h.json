@@ -1,0 +1,1230 @@
+{
+ "snapshot": "20261231T2247Z.json",
+ "checked_at": "2027-01-01T22:52:33+00:00",
+ "hours_later": 24.1,
+ "pools_checked": 151,
+ "pools_not_returned": 0,
+ "share_dead": 27.8,
+ "share_alive": 49.0,
+ "trust_dead_vs_alive": "79.8 vs 75.7",
+ "data_attribution": "On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)",
+ "rows": [
+  {
+   "pool": "136pEXKzHeDjuhQmis4fkRnwTNhRWJXxnh3yc2mB3M3u",
+   "trust": 75,
+   "before": 34.6577554000452,
+   "after": 4.7111,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "2cQ6TH9AzhuCPY2f5vRUYjnEeSSyYi63MDUAec1QTUpg",
+   "trust": 75,
+   "before": 1095.9165,
+   "after": 953.506,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "7eTLVdzbotHatGutqJSzeEDVGQ633HmJzgpDzj1RqaPZ",
+   "trust": 75,
+   "before": 1662.5826,
+   "after": 71.8214,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "6HjJTn8f8LLCLNjpWr54p78fN8GksXYfCVeqgTBLk1Dj",
+   "trust": 75,
+   "before": 1602.2443,
+   "after": 55.9906,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "6LbkjhvJ9z5zWE9nBJmRw8xGAce6DgrKtts6nKncUuNE",
+   "trust": 75,
+   "before": 1057.35646350896,
+   "after": 1834.7241,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "5z6TzC5S2tGdT51egymTwFiHDt5NhgNENcM3DdefyXGG",
+   "trust": 75,
+   "before": 1305.0898,
+   "after": 151.8071,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "AtEnugMmTdYm8yi4EksadhKntQu84gzbA4kHmCRAT4Fa",
+   "trust": 75,
+   "before": 2193.3545,
+   "after": 502.7273,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "3pdwDhG7qYCfHxAjikKThpgeW5PKQ5LAYQLYqXkCxXqJ",
+   "trust": 75,
+   "before": 1084.7578,
+   "after": 11.474,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "F1Z58NV9bKZJS7TRWLycWUfMBXFqWKAYHR8P9BfNHSKk",
+   "trust": 75,
+   "before": 1832.4493,
+   "after": 803.9811,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "7Q4g9VuaP6yXv6b7jhcigSkaz3L16FWzxfa5mXJcbZTu",
+   "trust": 75,
+   "before": 1185.294,
+   "after": 789.321,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "9aoKb5crHBcbZHDFTcDTEdvGsH7bRiYtXcFm52uxHwWP",
+   "trust": 75,
+   "before": 2427.48677178357,
+   "after": 2374.4403,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "9wkymSvyWBCZAMDKGfTqgmQiMyR4vW2KwaRhmjh4yt9u",
+   "trust": 75,
+   "before": 18.7108,
+   "after": 6.5411,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "AGQHYvZkMBLuV2eBnjMSc8gW51wYosqRKx4g9EEyBVkH",
+   "trust": 75,
+   "before": 1527.9514,
+   "after": 23.3541,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "FS8mHTEJv64N7QkKiDCd9tBsp9VBoyeFWhARe3RJ3uas",
+   "trust": 75,
+   "before": 250.419,
+   "after": 40.812,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "74h8iTtF3BmcvDSsV7TGv69hvYaeAoJB1ByorbFAuutz",
+   "trust": 75,
+   "before": 1909.9363,
+   "after": 1873.6684,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "8F6SNyvWkMYtS1y4H8LTDDQ5tRDc4gDqbhiZfgAvJ1bj",
+   "trust": 75,
+   "before": 2084.8647,
+   "after": 1.2192,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "7MCeDV9o8Rx5Bj7nbEMLDyN8C5zta4rkPcBw3xpUtNxe",
+   "trust": 75,
+   "before": 116.0311,
+   "after": 4.5949,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "C4hci8L6QV72V4FiCpQiy9THoDC3wgYswdr5HW3fiGb3",
+   "trust": 75,
+   "before": 1112.5611,
+   "after": 7.8342,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "9Dz3Vnv4EoxNtKyTibSKoK7ggjQ91jGzAPFqY8tuNBhF",
+   "trust": 75,
+   "before": 2479.9074,
+   "after": 2386.798,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "37aQmBhiqsrnnBvcaL8yEhrjbYaBsRCpR8dRYFrnxspx",
+   "trust": 100,
+   "before": 14544.5095,
+   "after": 0.002942894591,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "4wz4YoeM7NLfvL1x3ugTdnG3Y1aFNsPvCQvx9dknjy4R",
+   "trust": 75,
+   "before": 1127.87,
+   "after": 538.089,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "CZT5qMG6sYnCL8KP3kZCBU7vTjVWA635fTVEHAdhzHM9",
+   "trust": 75,
+   "before": 2719.2002,
+   "after": 2686.8633,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "DoiPN1CGFhL1kTcEV7eek9wuPR8eE8VQpRrC4VHt8XFs",
+   "trust": 100,
+   "before": 17690.7888,
+   "after": 0.000573254858402688,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "HxuUmZvftbdTqNSaVD3TKHLeMyz1gYxZcn1AMPEZWt4x",
+   "trust": 75,
+   "before": 65.709,
+   "after": 6.226,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "BaFF51LkNT2KxtFqp5poxiWFvj2du4PQyybV6TRnzrSd",
+   "trust": 75,
+   "before": 1098.4842,
+   "after": 266.9983,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "ENbcJPkjhqxUyJGJuwRPZok6KNEf5aq67brBepeGxf7A",
+   "trust": 75,
+   "before": 1093.3528,
+   "after": 2.7554,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "2ZvpVgXbJMnC65o55gKFh9ufTkvoUZnTL4TRvyYAXzpZ",
+   "trust": 75,
+   "before": 1414.869,
+   "after": 1331.4855,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "5RhS6DBiwVVhQet6KgPHjVwLqAF9HKwkY9AAFHNbvHvP",
+   "trust": 75,
+   "before": 1681.0659,
+   "after": 1660.2809,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "At8uSAiGZvdiVTy5T2kdGTU2oMAxfAmJwhXuE7VgKB2W",
+   "trust": 75,
+   "before": 2086.7708,
+   "after": 2043.2924,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "rCffCyVT4jo1wqXboxeqdwMott9Bb3dPCQZNWMK2qZr",
+   "trust": 75,
+   "before": 2470.8863,
+   "after": 2.5441,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "5qyQZt9N6h5cxUoFr2zEzz5c6EUZgeLx6KQg9eBeeJJv",
+   "trust": 75,
+   "before": 803.2546,
+   "after": 25.0743,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "9TS5QLTU73zCA1PKer8EQ4HMHtT7ffDEPnSWJWDs3owQ",
+   "trust": 75,
+   "before": 1687.1013,
+   "after": 1421.5975,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "J7ikckF46XJ8p8XAtwzBf8yndxHYdXvGQtNskZ9nHwGS",
+   "trust": 100,
+   "before": 12524.1787,
+   "after": 8.48485956878199e-05,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "6cNWxRiApEHzCxXYY3ni1UP9rEmf6K7VJaHDv33weJgv",
+   "trust": 75,
+   "before": 1529.5658,
+   "after": 1311.5527,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "CdACYGjaXgxt22Ex6HvhMyuBdec67ah66ZpvQbMHs1DC",
+   "trust": 75,
+   "before": 751.620611081323,
+   "after": 25.1091,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "HWMaXoXrfU9yiCczLosDVhb81j5imETMCuvvUdzbU1v",
+   "trust": 75,
+   "before": 709.1196,
+   "after": 73.564,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "8uGZ9smj6f4cGPiPdkJTm26sx3hkuv6hUyA94kcsk5Q1",
+   "trust": 75,
+   "before": 2983.2894,
+   "after": 2692.8658,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "AAkSUVJWs13rVxMGWqPztnimeJwwbogc1n82nR8vWYZM",
+   "trust": 75,
+   "before": 357.2527,
+   "after": 8.7296,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "4LHDCiByuDq3kowjJLaoegz3x6yD9gCy7FTHzJgcFGN4",
+   "trust": 100,
+   "before": 10942.7052,
+   "after": 1114.4121,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "GRmkpAKQww7jtKxKAuckxc35sFmX9H1TkxvCJ1UQQ4sz",
+   "trust": 75,
+   "before": 1022.6375,
+   "after": 1039.9177,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "AEHFRSDRhTtGib15Bhq19PFJBVzHjw6Ggm41WEvtQwsL",
+   "trust": 75,
+   "before": 1336.33169513377,
+   "after": 1319.8074,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "4uJt9qUCL1hxnk3Vve1uhjofveigvFrm3KqgfzQ11jtE",
+   "trust": 75,
+   "before": 1766.6367,
+   "after": 1703.2023,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "JAmabMp5rn2Hjh2PxaQQo1fHfkFmNkHEaNs24F1Va6rM",
+   "trust": 75,
+   "before": 1940.7739,
+   "after": 970.3064,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "Ai7XXYiS6eLSw2ajk8fzwcG4vURSFpsozDgBd1e6xj7z",
+   "trust": 75,
+   "before": 5824.5689,
+   "after": 29.9568,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "EDLjMgFn8xnLwgsUkdPJqwUoruyN3C7GUSZBFhFhET6d",
+   "trust": 75,
+   "before": 319.2912,
+   "after": 496.8468,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "GMrvBeCmQ495ZXf5xq7fG4XAR6CzwmDxPPdUPf5wa2PR",
+   "trust": 75,
+   "before": 769.3585,
+   "after": 919.1039,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "FC3FBpm8Y7dN855KMmVQPozB6k2L8xN4WgXWSzRP47Ht",
+   "trust": 75,
+   "before": 2350.9375,
+   "after": 1334.8004,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "51grGYTjYEM2pzH92gtoSSUmR6zJN49aCqbABpmdyLgB",
+   "trust": 75,
+   "before": 1351.9275,
+   "after": 1318.8148,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "a2MdQB8UTM5burAyUvg7CaSABDiSvF3H9E4YXYJjvH3",
+   "trust": 75,
+   "before": 1366.5137,
+   "after": 1350.4154,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "BCdDiGtnHFwRt9auaoXibuXq2k1cBtQSUEnUYrE6fPwg",
+   "trust": 75,
+   "before": 1058.4515,
+   "after": 1044.152,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "EYkG3som1Cpmku3vLYfTpieDnRSiK7ww9NMZk86DCWWV",
+   "trust": 75,
+   "before": 1157.7442,
+   "after": 1142.6564,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "EDDmVs37amtDFgbnPuUQFGGUS3wP7yFzstZmv1oxLmt8",
+   "trust": 75,
+   "before": 2462.367,
+   "after": 2444.5237,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "DEmdA3Ak3EnnEwiXu75Uh2itGcmMDkJ23gGttsrMCFn4",
+   "trust": 75,
+   "before": 1337.1281,
+   "after": 1320.6237,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "4eCXKksey4B7NHdAuEKtJHTJjmMJqaVgsEcqMoCMYjhM",
+   "trust": 75,
+   "before": 2927.1736,
+   "after": 1313.2344,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "E2o92BqySPLWoVC37DfqfMs4jpa1HuoeTCXP2NaXdk4",
+   "trust": 75,
+   "before": 2384.2924,
+   "after": 2357.7078,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "ChHWPtY49pxT8U5Az1GBSGbRMN6XNibrdHdQpqVdtos2",
+   "trust": 75,
+   "before": 605.0037,
+   "after": 327.143,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "9jfgm5ezRWfx8ZFBDDaweBbfyDvgF3cf2xZfQzNj9GvY",
+   "trust": 75,
+   "before": 2090.7082,
+   "after": 2062.78,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "FGc5Eqzk1U1neYEK9nWjoh4B3xDJGWq5pAkDyRbLbAM8",
+   "trust": 75,
+   "before": 995.2397,
+   "after": 79.0182,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "ARUNZHmyPLjKHyR2FPYZU1bC1bvYuyADmFkDwwoDAUhq",
+   "trust": 75,
+   "before": 829.4106,
+   "after": 818.9474,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "84so2zkATUVT57Mix6mQwGTU7pZMox9PTuizBTjHJ3Th",
+   "trust": 75,
+   "before": 1357.1597,
+   "after": 1339.0717,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "2bZidLMttkV4d4Rhpvw22hXsSAag5iyB9LSMa1wdc641",
+   "trust": 75,
+   "before": 7420.8921,
+   "after": 7262.0277,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "KECzQNweHTPZo2hZ2JEJNjyAqShRNzMQ9cYruMUHGZN",
+   "trust": 75,
+   "before": 1447.4835,
+   "after": 1318.0769,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "6rwJ5NYUus9puWGY8DtreMFR4eTXDZoT3X2JQFCJNvp3",
+   "trust": 75,
+   "before": 1105.7076,
+   "after": 899.7796,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "6qqXMRG18TWYTa6UzQzPVjjm9MhwxBwGo5CQ5zAMhB56",
+   "trust": 75,
+   "before": 3973.9613,
+   "after": 1340.5867,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "3guaMVRaZ2XaZqhjXNijBto4MGC5KtLEYoXLjBf4CzWG",
+   "trust": 75,
+   "before": 1717.097,
+   "after": 1319.5982,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "DpWFu9YwrA8N7KJw6uM4eSVowN1EiZKyG52G8s2H8FyS",
+   "trust": 100,
+   "before": 13396.3958,
+   "after": 0.000100978890059582,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "7BnUNd6DbbAjmoUBkRK5VTzRSmFDSyqVZta4LmcyM9zE",
+   "trust": 75,
+   "before": 43.3929,
+   "after": 12.0833,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "9xwbvmgZUrsYaZeW78kr1PyBLttFVfCjY57Ye4S2V1ex",
+   "trust": 75,
+   "before": 926.7748,
+   "after": 717.7961,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "2p4NtbbKeeLXHUw6BhuP2k7ftxT98xNTLBNTpnrca11g",
+   "trust": 75,
+   "before": 4.5786,
+   "after": 0.0,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "8cSceMmYiU25zCmR9hx9xUd98G16LEtLV52MsWy5n9Et",
+   "trust": 75,
+   "before": 137.0847,
+   "after": 3.1682,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "9gvGWbiLq8TnR1h9cs53ApL5EbNa2D1Che66ZKHNRCCh",
+   "trust": 75,
+   "before": 601.2031,
+   "after": 594.1197,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "7xPpezn7pSzUAu9TnA5Ekeom4qQ5S5pdx29qGEX2tus5",
+   "trust": 75,
+   "before": 433.1585,
+   "after": 7.5698,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "FFDYwNLhDGCeB4xzLvDaLJTUxgYdc2oofQfF8ZxSezHG",
+   "trust": 75,
+   "before": 1373.9559,
+   "after": 1356.9788,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "FTudc9UzDKoEHF3WRQ8Yedz316px6MFdsbDhKKjqkk8T",
+   "trust": 75,
+   "before": 895.4074,
+   "after": 884.9709,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "BdQeSfdBx7E62hpDzGhzyHhSoTKcMEdDkiNdyZ7dmwpG",
+   "trust": 75,
+   "before": 1154.8837,
+   "after": 1294.3697,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "Dy24nhQ3oUP1ZeRFkAKt3nhgNCK99D7Yoa3qsNnCjdJN",
+   "trust": 75,
+   "before": 1224.3096,
+   "after": 1209.0969,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "3coPvQjKNsvkj4GQgWLyQqZgLzg6wwCMJx4cL9EYAqjK",
+   "trust": 75,
+   "before": 1341.3541,
+   "after": 1324.2242,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "G3SiARFoUy6bvScdHWzqPXPWqkkw8p19mPVHf1mgnvpC",
+   "trust": 75,
+   "before": 1728.5092,
+   "after": 1707.6463,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "575jqULRVXDckqS6nwAGg2TSCM5f2TmF9Lct6RjJBj1x",
+   "trust": 75,
+   "before": 751.6604,
+   "after": 23.5162,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "J378YqscqChZTjU33FKNiAbmTcxkShnSsX7mYBZHMy1X",
+   "trust": 75,
+   "before": 360.9131,
+   "after": 621.9903,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "Fmri4gBUQ3jinWoyG86VZ17pdywVHLcjXXMkfeEGEimh",
+   "trust": 75,
+   "before": 1336.9868,
+   "after": 1320.9915,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "BVwtm9jsqH5tZrFMakSAFdFibKPnsnjhmk3vmMawdmb1",
+   "trust": 75,
+   "before": 124.0626,
+   "after": 10.9912,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "37dHcMqDndzcd5AjWnSMKwHjeauCEcWq4TDYkhrvD7Sj",
+   "trust": 75,
+   "before": 446.1715,
+   "after": 429.4118,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "3uJM6dt7BZ7WrZUPtntVzCaPCBa5axetWSXZ2aVVvobN",
+   "trust": 75,
+   "before": 781.6388,
+   "after": 201.5911,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "26CczgcHBL4sB18CuFRJYVzKJwwKxwM5dSLH53L8FeMA",
+   "trust": 75,
+   "before": 1416.6898,
+   "after": 1332.7846,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "Sea4ejHfdKncvykqZDj94J3M88D6VVtJh6GxGU5g9zt",
+   "trust": 75,
+   "before": 1540.5062,
+   "after": 1334.6528,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "D464hKJjNfhjugPiwfGJRSHx9dtTATswqFjorudakXrR",
+   "trust": 100,
+   "before": 16841.2537,
+   "after": 0.0001064662832,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "6fZUDu5UfhyFanCiGBjXNybJEkJqHGQoas11MqUkQ5ar",
+   "trust": 75,
+   "before": 314.8442,
+   "after": 71.2188,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "3Ab9Ym1PLsFggChL7WgWQPx7uxdExWvaBK3SNDG4oUTE",
+   "trust": 75,
+   "before": 1365.9521,
+   "after": 1348.7362,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "8RNLph7sZLTUEK1VnqCbG2bZj1oGdVLNELMiqmPVproE",
+   "trust": 75,
+   "before": 2334.1881,
+   "after": 770.8999,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "4v6hgj2rCb5D68WqoNNN6K3A7VGsBvkX2GdtqsZxjm9k",
+   "trust": 75,
+   "before": 2966.8699,
+   "after": 2930.2493,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "5Qt1BGvMdTuUzBge9gCkTnTZeohFagY6BhfZ2ioLsXbe",
+   "trust": 75,
+   "before": 1551.7179,
+   "after": 1532.8254,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "HAfX31hHK7Q3rtyRAywhcrFmZKRcxNgQN3Mdp7hH6wcQ",
+   "trust": 75,
+   "before": 1149.3474,
+   "after": 1125.8298,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "5zHA9vCVwhpSRsqiTCrTTiCS4zXXojScZkfFA42V8gPV",
+   "trust": 75,
+   "before": 1436.8613,
+   "after": 1331.188,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "5AcFxkaJ3eYArDWmTa8xe8JYDSp8CS89MJQah1pquSzB",
+   "trust": 75,
+   "before": 1384.0157,
+   "after": 1309.998,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "4MtU7iRnYGv4XqUX7b9amMbkFRYdbrCGvx4pwFXx441T",
+   "trust": 75,
+   "before": 840.1879,
+   "after": 810.0453,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "GQFh2fmRBUr7ZfGp2rs8XKX2Wn71CRu8eSdrV7tF1ZDd",
+   "trust": 75,
+   "before": 1225.8742,
+   "after": 1210.8014,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "2ywMSFVNsT9GR8BJf6uDRD5Ks1hie2JKiteGsTLV4nZA",
+   "trust": 75,
+   "before": 1592.2953,
+   "after": 1573.359,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "TJ7xDw4CBhbkoZUERAkMnMy5Td52Mh4UBrb7gkTQsgF",
+   "trust": 75,
+   "before": 9.6776,
+   "after": 10.5625,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "F4WhjDDPgtDJpKwQZqs7sDVgsH3QRTk1faArMG9Pzn84",
+   "trust": 75,
+   "before": 1829.3063,
+   "after": 1743.5068,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "BLuiC99fLALZYLXiiNJT1cndNYJivQkLsFCExgishdnM",
+   "trust": 75,
+   "before": 1123.3283,
+   "after": 1109.2863,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "H47ppErHkCjt7mVSdZ6GH9nZdXrUgQYkRAJZzKcKeSLk",
+   "trust": 75,
+   "before": 12.9248,
+   "after": 12.5315,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "5Zt2Cib8ef2ZphCfPEquhVHGJuYpV1QqQG9bH4DvZku9",
+   "trust": 75,
+   "before": 0.002565716428,
+   "after": 0.002565716428,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "5NyW9pSqnsWX3vcTgb9x5qMsZYdxH9x7RHptvaTbNreA",
+   "trust": 75,
+   "before": 772.7517,
+   "after": 914.009,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "fSy76nMWJH8dgySarEq6kJg3y5HHUV4qe3eAxvEfvsA",
+   "trust": 75,
+   "before": 1408.6563,
+   "after": 3167.0907,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "J3Xaid71wvwtXQWYsSkzawiEtSHK2QxNumqzCiR9H5WK",
+   "trust": 75,
+   "before": 1339.8543,
+   "after": 1320.2037,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "7AiCzWAR3Gfc1ETGyGtApsaynrfrV2jY4uYmf1bmKBXd",
+   "trust": 75,
+   "before": 697.6002,
+   "after": 689.3234,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "8nr1mxELHQTWvFA6uZFmYyiSGujsMRBrEpNKJRdsXTUA",
+   "trust": 75,
+   "before": 1841.204,
+   "after": 1819.2735,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "7rozrnFULRMp3cwWv7o4ps3TeKhC97hmtpZM9WRqajri",
+   "trust": 75,
+   "before": 1335.122,
+   "after": 1307.0458,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "9R5aCbBigHbwsQkbNJoX6DuKrsETJYca42ZZSYzMjqjm",
+   "trust": 75,
+   "before": 1197.2467,
+   "after": 1182.5496,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "2oZyT4tocp9uGMmYr2SJwEPvh88FuGQQfh4GDEvNTj3L",
+   "trust": 75,
+   "before": 992.4941,
+   "after": 447.9643,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "361bzS7nwvHT4dobyfv2qeP1LDuZoD2M4aYKC1Rhjffe",
+   "trust": 75,
+   "before": 1351.6078,
+   "after": 1310.8559,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "Di9qQk2XA4CCwikciLS2XR43GzitasHbGNrVwv1mS19B",
+   "trust": 100,
+   "before": 22898.0725,
+   "after": 0.0,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "5Y2Bwf6PPb5mnyT6APze3c6tXU6aW17nyKoxMWVr7LTz",
+   "trust": 75,
+   "before": 3355.9356,
+   "after": 3285.364,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "FA9Htxk6D24DvJ4BnebaxDTzqQeBBjkVYrZAMeJjyDqF",
+   "trust": 75,
+   "before": 841.0053,
+   "after": 484.3054,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "67d4mJpSQTemxgUKKgbtHhVmbmc6YDMt5vwNBZGQag3J",
+   "trust": 75,
+   "before": 67.7472,
+   "after": 8.9295,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "3Zr8mVREM7zTCgwNnddoRLqXazYqdb4qxd3ywAeveaVG",
+   "trust": 75,
+   "before": 1087.5584,
+   "after": 772.1191,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "AEJeLDnWX25PZHyFXHYfH7JS146L6SKvfNNbkGJeckDg",
+   "trust": 75,
+   "before": 736.9966,
+   "after": 588.512,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "Bdr5GC8BZ62fVMy6G7jWMcMpwPeam7wVydXc6ShzzmcX",
+   "trust": 75,
+   "before": 791.3513,
+   "after": 699.9617,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "CjUso3kqXrUT2AEcMD5EpgfgqQpeJ2Xyof9YXZCahEKQ",
+   "trust": 75,
+   "before": 2779.0591,
+   "after": 2746.5811,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "995uzGArMJpVTcN4uYTKKhzWRRyVJymfT9EuEMbD914N",
+   "trust": 75,
+   "before": 1335.3042,
+   "after": 1319.6181,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "3tjzrrpHPsf1tEStrejzgeLbHenrFmBaw4GU36SggZjW",
+   "trust": 75,
+   "before": 1503.4158,
+   "after": 1485.7549,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "A2PbuywPtk3PyeDudE639yMmYfUfLGzNc6as7xMHpcra",
+   "trust": 75,
+   "before": 1179.9665,
+   "after": 1165.0076,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "8KAeyAeGKCEb8bJX9BKxU41YsyjDDSZccYb1UXj3SUXV",
+   "trust": 75,
+   "before": 1349.3651,
+   "after": 1347.955,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "8NCjC4iuvwTFtrbHgYuKijoideXBYUhKMJAUUCJss14b",
+   "trust": 100,
+   "before": 32699.1802,
+   "after": 0.00109339766277297,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "7J8xN9gYmPkLEQF7tvmQJcYc56RBsg8Na8N7rdsozg9B",
+   "trust": 75,
+   "before": 1093.1764,
+   "after": 1078.9912,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "HN3KtAtJupmHonMfqTrjp1meG3pPC7zQ32gnHzFbkzJV",
+   "trust": 75,
+   "before": 1357.803,
+   "after": 1340.4541,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "5ToS6q68Vs2tV7hjQFJd7r4eNxutQX4nkXuG4SfACLVf",
+   "trust": 75,
+   "before": 1389.6258,
+   "after": 1373.0761,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "GM3V7TCoJRcdhYu6HxeokAvBxy169ivi1hHpgRWp1Ecm",
+   "trust": 75,
+   "before": 2039.4471,
+   "after": 2014.3709,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "3j5qagSfyq8jDpSvXQKA5GAHC8WAtFd5fz4rFNUcpDEM",
+   "trust": 75,
+   "before": 634.0489,
+   "after": 4.0674,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "2djcJFzkJ675RSdxk5tqBf6EGLdhZekVEgMy3UF9CyJx",
+   "trust": 75,
+   "before": 213.017,
+   "after": 8.2749,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "5XimD8WiuY1xxgejZ4UwFZXU7DxQ5ddUM7TLLoYGyWTe",
+   "trust": 75,
+   "before": 2731.0288,
+   "after": 2615.0929,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "7aCgNmzjuprvM5BWJKhk9tzMWHm6AeHHhp7VpZwvHEwQ",
+   "trust": 75,
+   "before": 1376.3466,
+   "after": 2247.3684,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "2axLvqvJBUUeBy4kBYWr8fhHK2egzwKUF89CaZA7LYB7",
+   "trust": 75,
+   "before": 1022.1865,
+   "after": 441.0814,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "HTgywZBn4eKoTCxor8T2RJuKvRAxpbK1ARgEAMoJ8EH9",
+   "trust": 75,
+   "before": 1360.2955,
+   "after": 1320.3158,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "4aKejHyZF3J3BiAat1cSNq29dmNrWNLKPwgWhGEWTAhb",
+   "trust": 75,
+   "before": 1469.3217,
+   "after": 1452.714,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "DiebAZz92kaAvLAK18JNa2sXwxFJA4tPtByXJwdNH9nQ",
+   "trust": 75,
+   "before": 1346.6332,
+   "after": 1309.7973,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "HR79sWbUEKbv4DjjqUyETrEakanPD6jthTLXVgPd7Rwz",
+   "trust": 75,
+   "before": 2800.1541,
+   "after": 2456.0725,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "24tqLu3NQM5RWdKLJWX72GL1CBFn57cVRGnZSi8oreXG",
+   "trust": 75,
+   "before": 933.7928,
+   "after": 907.5313,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "EBPdtLtZv5eFVsjesTrxLdYiYbsNFRUknQSt1eENgLPu",
+   "trust": 75,
+   "before": 1092.4351,
+   "after": 853.0114,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "2aBBkWAsp8zQqsA5eaiLSxLg1BLCa3s8TvLfbDGVNDWa",
+   "trust": 75,
+   "before": 334.2216,
+   "after": 3.9267,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "3LErPZ3yey7EdcQL9qYudNMqtVjYzc7gZvGQgTxrvZti",
+   "trust": 75,
+   "before": 1028.6533,
+   "after": 1180.9893,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "C8k5HLdfCrpmfTZ9koVdE3KmNqdo7WLtBrhVohobCYzU",
+   "trust": 75,
+   "before": 1707.2777,
+   "after": 1440.4449,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "82w1m1KXJVwFM4ZXfa7Utswy26FAGAKAGRa2pxmz1Gdk",
+   "trust": 75,
+   "before": 1089.3326,
+   "after": 603.2286,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "HaSyvR61AGGbC32bcn2VGQryqatMmvwEMPBtT8fdxBBp",
+   "trust": 75,
+   "before": 910.1216,
+   "after": 1309.3161,
+   "dead": false,
+   "alive": true
+  },
+  {
+   "pool": "648ggcodbSBWV3fpbkx2hThULNFa3eWHvXzgDwYYRSZd",
+   "trust": 75,
+   "before": 526.2745,
+   "after": 521.8985,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "73A63UKmhkC9acn7dNKwd6vVZm6PGbVkFMPK9iHqX18C",
+   "trust": 75,
+   "before": 860.7985,
+   "after": 850.0158,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "9TpiGrv9Z2WDwHLcpBtRNnLPsAYVHbLN7ve5NHNZcc9w",
+   "trust": 75,
+   "before": 873.2306,
+   "after": 862.4927,
+   "dead": false,
+   "alive": false
+  },
+  {
+   "pool": "9iNvTPcxtpx5VR7Toie5VxQMHz8pJHNsuVfr3rpMaKvK",
+   "trust": 100,
+   "before": 11722.0076,
+   "after": 1120.0032,
+   "dead": true,
+   "alive": true
+  },
+  {
+   "pool": "J2aWt5BRbFdweKr4sxkjBbPkhzroiQMs9CsKiARJeAkx",
+   "trust": 75,
+   "before": 1.7953,
+   "after": 1.772,
+   "dead": true,
+   "alive": false
+  },
+  {
+   "pool": "BUHdrF1ULaRFJUgQfuFymgjGGe5BwCHEoZb3rZnq53vY",
+   "trust": 75,
+   "before": 685.2029,
+   "after": 317.3093,
+   "dead": false,
+   "alive": false
+  }
+ ],
+ "signature": {
+  "sha256": "c0401de4c0d1ac47421ef40784738b6453671d783cb6a584305507c77d47838c",
+  "scheme": "ed25519+ML-DSA-87",
+  "ed25519_public": "9fecd7c8ebd5fe4632530af883f6fc4cd21965723d6734d86b5220829d969ed8",
+  "ed25519_signature": "15f3bccbc2922e9cefab7e3f8e75168bd961302443e31a412b3a15f8ef5d366a06ded381b9762dffb7751ce0778e870246c06f02e342d9fdeb799339e47f1509",
+  "pq_alg": "ML-DSA-87",
+  "pq_public_b64": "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",
+  "pq_signature_b64": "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"
+ }
+}

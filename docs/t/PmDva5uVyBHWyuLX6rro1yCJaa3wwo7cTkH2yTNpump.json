@@ -1,0 +1,20 @@
+{
+ "mint": "PmDva5uVyBHWyuLX6rro1yCJaa3wwo7cTkH2yTNpump",
+ "name": "FCR / SOL",
+ "dex": "pumpswap",
+ "pool": "DByuUrAaAW9Fz8omDRuEUjLxJZCfzxa2uBAnC8sR92yD",
+ "created": "2027-01-01T22:51:19Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 1196254.7481,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2027-01-01T22:52:34+00:00",
+ "snapshot_sha256": "2e44cc46a592c088507558348b83254e65b18ee2d9cfa90f465f0e8895de6495",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

@@ -1,0 +1,20 @@
+{
+ "mint": "AgZ5P1WuMCE5de5Q4vB6ug8n6SANS2MKsE2u4gyQpump",
+ "name": "P27 / SOL",
+ "dex": "pump-fun",
+ "pool": "9VbS52i1TyyNaimRWxmPDbEDn2MFwTr4kbHhQ9fF8TAH",
+ "created": "2027-01-01T22:51:10Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 300.1097,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2027-01-01T22:52:34+00:00",
+ "snapshot_sha256": "2e44cc46a592c088507558348b83254e65b18ee2d9cfa90f465f0e8895de6495",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

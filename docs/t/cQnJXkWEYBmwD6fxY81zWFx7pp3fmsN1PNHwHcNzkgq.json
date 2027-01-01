@@ -1,0 +1,20 @@
+{
+ "mint": "cQnJXkWEYBmwD6fxY81zWFx7pp3fmsN1PNHwHcNzkgq",
+ "name": "WAR / SOL",
+ "dex": "pumpswap",
+ "pool": "4goA6uTGfouSTvKhb6yjavheGMiWzvNcRSP2hZATVaVD",
+ "created": "2027-01-01T22:51:42Z",
+ "trust": 100,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": true,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 14101.1126,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2027-01-01T22:52:34+00:00",
+ "snapshot_sha256": "2e44cc46a592c088507558348b83254e65b18ee2d9cfa90f465f0e8895de6495",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

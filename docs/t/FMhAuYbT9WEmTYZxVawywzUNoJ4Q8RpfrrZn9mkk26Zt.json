@@ -1,0 +1,20 @@
+{
+ "mint": "FMhAuYbT9WEmTYZxVawywzUNoJ4Q8RpfrrZn9mkk26Zt",
+ "name": "test / RONALDO",
+ "dex": "pump-fun",
+ "pool": "9um8TJmWnSqtqGeoXDFHgGvSGhEFFmKx3crjLdDQH8xA",
+ "created": "2027-01-01T22:50:41Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 780.457,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2027-01-01T22:52:34+00:00",
+ "snapshot_sha256": "2e44cc46a592c088507558348b83254e65b18ee2d9cfa90f465f0e8895de6495",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}

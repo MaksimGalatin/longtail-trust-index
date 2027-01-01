@@ -1,0 +1,20 @@
+{
+ "mint": "Asz9G4q8josNiBdyNxa4gTcEctkfYeksH7Wdc9Zf81Dp",
+ "name": "DINOSAUR / SOL",
+ "dex": "pump-fun",
+ "pool": "7foZvL5ZBFyv4hL47ccYtyAtRahBZzFxDsHzzk8N3AKn",
+ "created": "2027-01-01T22:51:20Z",
+ "trust": 75,
+ "checks": {
+  "mint_authority_revoked": true,
+  "freeze_authority_revoked": true,
+  "liquidity_at_least_10k": false,
+  "sells_seen_with_many_buys": true
+ },
+ "liquidity_usd": 500.6959,
+ "program": "token-2022",
+ "survival": null,
+ "snapshot_taken_at": "2027-01-01T22:52:34+00:00",
+ "snapshot_sha256": "2e44cc46a592c088507558348b83254e65b18ee2d9cfa90f465f0e8895de6495",
+ "data_attribution": "Data provided by CoinGecko (https://www.coingecko.com) · On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)"
+}
